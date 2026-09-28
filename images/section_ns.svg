@@ -1,0 +1,36 @@
+<svg viewBox="0 0 610 543" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="610" height="543" fill="white"/>
+<line x1="53.6" y1="411.4" x2="401.5" y2="411.4" stroke="#111" stroke-width="1.5" stroke-dasharray="2,2"/>
+<text x="50.8" y="415.4" font-size="8.5" fill="#333" text-anchor="end">grade (z=0)</text>
+<rect x="90.0" y="411.4" width="290.5" height="42.0" fill="#e0e0e0" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="430.4" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">GARAGE</text>
+<text x="235.2" y="443.4" font-size="8.5" fill="#555" text-anchor="middle">unconditioned, 2 ACH</text>
+<rect x="90.0" y="358.2" width="290.5" height="53.2" fill="#fdf1d8" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="382.8" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">RETAIL</text>
+<text x="235.2" y="395.8" font-size="8.5" fill="#555" text-anchor="middle">heated + cooled</text>
+<rect x="90.0" y="320.4" width="290.5" height="37.8" fill="#dbe9f6" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="337.3" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 1</text>
+<rect x="90.0" y="282.6" width="290.5" height="37.8" fill="#e3f0fb" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="299.5" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 2</text>
+<rect x="90.0" y="244.8" width="290.5" height="37.8" fill="#dbe9f6" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="261.7" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 3</text>
+<rect x="90.0" y="207.0" width="290.5" height="37.8" fill="#e3f0fb" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="223.9" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 4</text>
+<text x="235.2" y="236.9" font-size="8.5" fill="#555" text-anchor="middle">apartments, heated only</text>
+<rect x="90.0" y="169.2" width="290.5" height="37.8" fill="#dbe9f6" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="186.1" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 5</text>
+<rect x="90.0" y="131.4" width="290.5" height="37.8" fill="#e3f0fb" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="148.3" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 6</text>
+<rect x="90.0" y="93.6" width="290.5" height="37.8" fill="#dbe9f6" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="110.5" font-size="10.5" fill="#222" text-anchor="middle" font-weight="600">FLOOR 7</text>
+<polygon points="90.0,93.6 380.5,93.6 235.2,50.0" fill="#f3e6c8" stroke="#333" stroke-width="1.2"/>
+<text x="235.2" y="87.8" font-size="8.5" fill="#555" text-anchor="middle">attic void, unconditioned</text>
+<text x="162.6" y="71.8" font-size="8.5" fill="#7a5c00" text-anchor="middle" transform="rotate(-16 162.6 71.8)">30% slope</text>
+<line x1="420.5" y1="411.4" x2="420.5" y2="50.0" stroke="#666" stroke-width="0.8"/>
+<line x1="416.5" y1="411.4" x2="424.5" y2="411.4" stroke="#666" stroke-width="0.8"/>
+<line x1="416.5" y1="50.0" x2="424.5" y2="50.0" stroke="#666" stroke-width="0.8"/>
+<text x="436.5" y="230.7" font-size="9.5" fill="#444" text-anchor="middle" transform="rotate(90 436.5 230.7)">25.81 m (grade to ridge)</text>
+<line x1="450.5" y1="358.2" x2="450.5" y2="320.4" stroke="#999" stroke-width="0.7"/>
+<text x="464.5" y="339.3" font-size="8" fill="#777" text-anchor="middle" transform="rotate(90 464.5 339.3)">2.7 m</text>
+<text x="235.2" y="30" font-size="14" fill="#111" font-weight="700" text-anchor="middle">North-South Section</text>
+</svg>

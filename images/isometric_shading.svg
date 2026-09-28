@@ -1,0 +1,22 @@
+<svg viewBox="0 0 716 702" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="716" height="702" fill="white"/>
+<polygon points="358.5,176.6 870.5,472.2 358.5,767.8 -153.5,472.2" fill="#f7f7f7" stroke="none"/>
+<polygon points="209.5,647.4 55.0,558.2 55.0,336.2 209.5,425.4" fill="#ffd873" fill-opacity="0.5" stroke="#9c7300" stroke-width="1"/>
+<text x="132.3" y="491.8" font-size="9" fill="#6b5200" text-anchor="middle" font-weight="600">North shade</text>
+<polygon points="209.5,297.0 55.0,386.2 55.0,164.2 209.5,75.0" fill="#ffd873" fill-opacity="0.5" stroke="#9c7300" stroke-width="1"/>
+<text x="132.3" y="230.6" font-size="9" fill="#6b5200" text-anchor="middle" font-weight="600">West shade</text>
+<polygon points="358.5,383.0 513.0,472.2 513.0,277.0 358.5,187.8" fill="#5b8fc7" stroke="#16324f" stroke-width="1.4"/>
+<polygon points="513.0,472.2 358.5,561.4 358.5,366.2 513.0,277.0" fill="#4a7bb0" stroke="#16324f" stroke-width="1.4"/>
+<polygon points="358.5,187.8 513.0,277.0 358.5,250.2" fill="#c9a86a" stroke="#16324f" stroke-width="1.2"/>
+<polygon points="513.0,277.0 358.5,366.2 358.5,250.2" fill="#b8945a" stroke="#16324f" stroke-width="1.2"/>
+<polygon points="358.5,561.4 204.0,472.2 204.0,277.0 358.5,366.2" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="3,2"/>
+<polygon points="507.5,297.0 662.0,386.2 662.0,164.2 507.5,75.0" fill="#ffd873" fill-opacity="0.5" stroke="#9c7300" stroke-width="1"/>
+<text x="584.7" y="230.6" font-size="9" fill="#6b5200" text-anchor="middle" font-weight="600">South shade</text>
+<polygon points="507.5,647.4 662.0,558.2 662.0,336.2 507.5,425.4" fill="#ffd873" fill-opacity="0.5" stroke="#9c7300" stroke-width="1"/>
+<text x="584.7" y="491.8" font-size="9" fill="#6b5200" text-anchor="middle" font-weight="600">East shade</text>
+<text x="466.7" y="403.9" font-size="10.5" fill="white" font-weight="700" text-anchor="middle">BUILDING</text>
+<line x1="358.5" y1="383.0" x2="507.5" y2="297.0" stroke="#666" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="433.0" y="354.0" font-size="8.5" fill="#555" text-anchor="middle">20 m</text>
+<text x="55" y="26" font-size="14" fill="#111" font-weight="700">Isometric View - Building and Context Shading</text>
+<text x="55" y="42" font-size="9.5" fill="#555">4 shading planes at 20 m offset, height = building ridge height (25.81 m)</text>
+</svg>
