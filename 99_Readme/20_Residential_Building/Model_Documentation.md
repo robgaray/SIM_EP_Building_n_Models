@@ -2,7 +2,7 @@
 
 **Location:** Bilbao, Spain (CTE climate zone C1)
 **Simulation engine:** EnergyPlus 26.1
-**Model file:** `20_Simulation/05_Models/01_Residential_Building/Residential_Building.idf`
+**Model file:** `20_Residential_Building/05_Models/Residential_Building.idf`
 
 ---
 

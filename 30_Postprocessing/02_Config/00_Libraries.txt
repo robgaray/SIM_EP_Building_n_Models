@@ -1,8 +1,0 @@
-# 00_Libraries.txt
-# Configuration file: R libraries of the project
-# -------------------------------------------------------------
-# One package per line. The initiation script installs the ones
-# that are missing and loads all of them, and the SessionStart hook
-# installs them in cloud sessions. Only what the code actually
-# calls is listed, each one with a comment that says what for.
-# -------------------------------------------------------------

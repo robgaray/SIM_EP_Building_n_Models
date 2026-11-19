@@ -7,7 +7,7 @@
 # Overall description
 # Builds the list paths, with every file and folder that the
 # analysis reads and writes, from the table of paths of
-# 30_Postprocessing/02_Config/05_File_paths.csv. Each path of
+# 20_Residential_Building/02_Config/05_File_paths.csv. Each path of
 # the table is split at its / and rebuilt with file.path(), so
 # that it suits the system the code runs on.
 # The paths marked to be checked must exist before the run starts.
@@ -32,7 +32,9 @@
 # Usage instructions
 # paths <- build_paths(
 #   paths_table = read_config_table(
-#     file = file.path("30_Postprocessing", "02_Config", "05_File_paths.csv")
+#     file = file.path("20_Residential_Building",
+#                      "02_Config",
+#                      "05_File_paths.csv")
 #   )
 # )
 # -------------------------------------------------------------

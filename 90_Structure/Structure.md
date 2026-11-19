@@ -1,36 +1,36 @@
 # Structure of the repository
 
-The repository is a heavy project with two parts. Each part has its own `Main.R`, run from the root of the repository.
+The repository is a heavy project: each EnergyPlus building model is a part of its own, which runs on its own. Only the weather files and the documentation are shared.
 
-## 20_Simulation
+## Shared folders
 
-Runs EnergyPlus for each combination of building model and weather file.
+- `11_Input/01_Weather/`: the weather files that every model may use, one subfolder per location (`.epw`, `.stat`, `.ddy`).
+- `99_Readme/`: one readme folder per model, with the same number and name as the folder of the model (for example `99_Readme/20_Residential_Building/`).
 
-- `01_Input/01_Weather/`: the weather files, one subfolder per location (`.epw`, `.stat`, `.ddy`).
-- `02_Config/`: the configuration of the part, with its table of paths.
-- `03_Functions/`: the functions of the part, one per file.
-- `04_Scripts/`: the scripts, in the order `20_Simulation/Main.R` runs them.
-- `05_Models/`: the EnergyPlus building models, one numbered subfolder per model (for example `01_Residential_Building/Residential_Building.idf`).
-- `90_Output/`: the simulation results. Not committed.
+There is no shared code and no shared postprocessing. Everything a model needs, apart from the weather files, is inside its own folder.
 
-Status: only the initiation script exists. The scripts that call EnergyPlus are pending.
+## Folder of a model
 
-## 30_Postprocessing
+Each model has a numbered folder of its own, from `20_` on (`20_Residential_Building/`, then `21_...`, `22_...`, and so on), with:
 
-Reads the results of `20_Simulation/90_Output/` and turns them into the series and summaries used to test the automated validation of models.
+- `Main.R`: the entry point of the model, run from the root of the repository (`Rscript 20_Residential_Building/Main.R`).
+- `01_Input/`: inputs of this model only, other than the shared weather files. Only when needed.
+- `02_Config/`: the configuration of the model, with its table of paths.
+- `03_Functions/`: the functions of the model, one per file.
+- `04_Scripts/`: the scripts, in the order `Main.R` runs them: the simulation with EnergyPlus and the treatment of its results.
+- `05_Models/`: the EnergyPlus model (`.idf`).
+- `90_Output/`: the results of the simulation and of their treatment. Not committed.
 
-- `02_Config/`, `03_Functions/`, `04_Scripts/` and `90_Output/`, as above.
+## Models
 
-Status: only the initiation script exists.
+| Folder | Model | Status |
+| --- | --- | --- |
+| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Only the initiation script exists. The simulation and the treatment of the results are pending. |
 
-## Relations between the parts
+## Relations between the folders
 
 ```
-20_Simulation/05_Models/*.idf  ─┐
-                                ├─> EnergyPlus ─> 20_Simulation/90_Output/ ─> 30_Postprocessing ─> 30_Postprocessing/90_Output/
-20_Simulation/01_Input/01_Weather/*.epw ─┘
+11_Input/01_Weather/*.epw ──┐
+                            ├─> EnergyPlus ─> 20_Residential_Building/90_Output/
+20_Residential_Building/05_Models/*.idf ──┘
 ```
-
-## Documentation of the models
-
-Each model of `20_Simulation/05_Models/NN_Name/` has its documentation in `99_Readme/NN_Name/`, with the same number and name.

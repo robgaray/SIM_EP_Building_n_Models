@@ -5,12 +5,15 @@
 # Developed by Roberto Garay Martinez
 # -------------------------------------------------------------
 # Overall description
-# Entry point of the postprocessing part. It runs the scripts of
-# 30_Postprocessing/04_Scripts/ in order. The scripts that read
-# the results of 20_Simulation/ are not written yet.
+# Entry point of the part of the residential building of Bilbao.
+# It runs the scripts of 20_Residential_Building/04_Scripts/ in
+# order: the simulation of the EnergyPlus model of the part with
+# the weather files of 11_Input/01_Weather/, and the treatment of
+# its results. Only the initiation is written yet.
 # -------------------------------------------------------------
 # Inputs
-#   30_Postprocessing/02_Config/: the configuration files of the part
+#   20_Residential_Building/02_Config/: the configuration files of
+#     the part
 # -------------------------------------------------------------
 # Outputs
 #   The outputs of the scripts it runs.
@@ -21,9 +24,9 @@
 # Usage instructions
 # Run from the root of the repository, which is the working
 # directory when the RStudio project of the repository is open:
-#   source(file.path("30_Postprocessing", "Main.R"))
+#   source(file.path("20_Residential_Building", "Main.R"))
 # or, from a terminal:
-#   Rscript 30_Postprocessing/Main.R
+#   Rscript 20_Residential_Building/Main.R
 # -------------------------------------------------------------
 
 # -------------------------------------------------------------
@@ -32,5 +35,5 @@
 # validates the configuration, and loads the libraries.
 # -------------------------------------------------------------
 {
-  source(file.path("30_Postprocessing", "04_Scripts", "01_initiation.R"), echo = TRUE)
+  source(file.path("20_Residential_Building", "04_Scripts", "01_initiation.R"), echo = TRUE)
 }

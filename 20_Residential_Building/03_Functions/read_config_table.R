@@ -28,7 +28,9 @@
 # -------------------------------------------------------------
 # Usage instructions
 # variables_table <- read_config_table(
-#   file = file.path("20_Simulation", "02_Config", "01_Variables.csv")
+#   file = file.path("20_Residential_Building",
+#                    "02_Config",
+#                    "01_Variables.csv")
 # )
 # -------------------------------------------------------------
 read_config_table <- function(file

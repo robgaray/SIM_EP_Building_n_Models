@@ -5,12 +5,12 @@
 # Developed by Roberto Garay Martinez
 # -------------------------------------------------------------
 # Overall description
-# Prepares the session for the part 20_Simulation: the paths of
-# the files it reads and writes, the functions, the configuration
+# Prepares the session for the part 20_Residential_Building: the
+# paths of the files it reads and writes, the functions, the configuration
 # and the R libraries. It is the first script that
-# 20_Simulation/Main.R runs.
+# 20_Residential_Building/Main.R runs.
 # The paths come from the table of paths of
-# 20_Simulation/02_Config/, and the ones that must exist are
+# 20_Residential_Building/02_Config/, and the ones that must exist are
 # checked before anything else is done.
 # The functions are loaded in the global environment, which is the
 # handiest for an interactive analysis. If the code grows much,
@@ -22,11 +22,11 @@
 # (for example on a supercomputer).
 # -------------------------------------------------------------
 # Inputs
-#   20_Simulation/02_Config/05_File_paths.csv:
+#   20_Residential_Building/02_Config/05_File_paths.csv:
 #     the table of paths
-#   20_Simulation/03_Functions/ and 05_Models/: the functions of
-#     the part. 05_Models/ also holds the EnergyPlus models (.idf),
-#     which are not sourced.
+#   20_Residential_Building/03_Functions/ and 05_Models/: the functions of
+#     the part. 05_Models/ also holds the EnergyPlus model
+#     (.idf), which is not sourced.
 #   The configuration files that the table of paths names:
 #   - 00_Libraries.txt: the R libraries
 #   - 06_Computing.csv: the installation of the libraries
@@ -48,8 +48,11 @@
 # 5. Libraries
 # -------------------------------------------------------------
 # Usage instructions
-# Run by 20_Simulation/Main.R, from the root of the repository:
-#   source(file.path("20_Simulation", "04_Scripts", "01_initiation.R"))
+# Run by 20_Residential_Building/Main.R, from the root of the
+# repository:
+#   source(file.path("20_Residential_Building",
+#                    "04_Scripts",
+#                    "01_initiation.R"))
 # -------------------------------------------------------------
 
 # -------------------------------------------------------------
@@ -60,12 +63,12 @@
 # a file or folder that must exist is missing.
 # -------------------------------------------------------------
 {
-  source(file.path("20_Simulation", "03_Functions", "read_config_table.R"))
-  source(file.path("20_Simulation", "03_Functions", "build_paths.R"))
+  source(file.path("20_Residential_Building", "03_Functions", "read_config_table.R"))
+  source(file.path("20_Residential_Building", "03_Functions", "build_paths.R"))
 
   paths <- build_paths(
     paths_table = read_config_table(
-      file = file.path("20_Simulation", "02_Config", "05_File_paths.csv")
+      file = file.path("20_Residential_Building", "02_Config", "05_File_paths.csv")
     )
   )
 }

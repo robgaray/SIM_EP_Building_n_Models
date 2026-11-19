@@ -28,7 +28,9 @@
 # -------------------------------------------------------------
 # Usage instructions
 # preprocessing_parameters <- read_config_parameters(
-#   file = file.path("30_Postprocessing", "02_Config", "02_Preprocessing.csv")
+#   file = file.path("20_Residential_Building",
+#                    "02_Config",
+#                    "02_Preprocessing.csv")
 # )
 # -------------------------------------------------------------
 read_config_parameters <- function(file

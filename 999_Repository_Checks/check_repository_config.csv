@@ -43,12 +43,10 @@ general,code_extension,.sh
 general,code_extension,.py
 general,config_extension,.csv
 general,config_extension,.txt
-general,config_folder,20_Simulation/02_Config
-general,config_folder,30_Postprocessing/02_Config
-general,function_folder,20_Simulation/03_Functions
-general,function_folder,20_Simulation/05_Models
-general,function_folder,30_Postprocessing/03_Functions
-general,paths_table,20_Simulation/02_Config/05_File_paths.csv
+general,config_folder,20_Residential_Building/02_Config
+general,function_folder,20_Residential_Building/03_Functions
+general,function_folder,20_Residential_Building/05_Models
+general,paths_table,20_Residential_Building/02_Config/05_File_paths.csv
 #
 # -------------------------------------------------------------
 # Limits

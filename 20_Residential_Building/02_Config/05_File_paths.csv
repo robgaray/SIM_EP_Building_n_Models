@@ -15,16 +15,16 @@ key,path,check
 -,-(text),-(boolean 0/1)
 #
 # Configuration
-libraries_file,20_Simulation/02_Config/00_Libraries.txt,1
-computing_file,20_Simulation/02_Config/06_Computing.csv,1
-parameter_ranges_file,20_Simulation/02_Config/08_Parameter_ranges.csv,1
+libraries_file,20_Residential_Building/02_Config/00_Libraries.txt,1
+computing_file,20_Residential_Building/02_Config/06_Computing.csv,1
+parameter_ranges_file,20_Residential_Building/02_Config/08_Parameter_ranges.csv,1
 #
 # Code
-functions_folder,20_Simulation/03_Functions,1
-models_folder,20_Simulation/05_Models,1
+functions_folder,20_Residential_Building/03_Functions,1
+models_folder,20_Residential_Building/05_Models,1
 #
 # Data
-weather_folder,20_Simulation/01_Input/01_Weather,1
+weather_folder,11_Input/01_Weather,1
 #
 # Outputs
-output_folder,20_Simulation/90_Output,0
+output_folder,20_Residential_Building/90_Output,0

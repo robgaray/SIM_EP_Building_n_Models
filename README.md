@@ -3,9 +3,19 @@ Automatically generated (LLM) Energy Plus simulation files for reference, and te
 
 ## Content
 
-- `20_Simulation/`: the EnergyPlus building models (`05_Models/`, one subfolder per model) and the weather files (`01_Input/01_Weather/`), with the code that simulates them. The simulation results are written to `20_Simulation/90_Output/`.
-- `30_Postprocessing/`: the treatment of the simulation results.
-- `90_Structure/`: the parts of the repository and how they relate.
-- `99_Readme/`: the documentation of each building model, for example `99_Readme/01_Residential_Building/Model_Documentation.md`.
+- `11_Input/01_Weather/`: the weather files shared by every simulation, one subfolder per location (`.epw`, `.stat`, `.ddy`).
+- One folder per EnergyPlus building model, numbered from `20_` on. Each folder holds the model, its configuration, its scripts and its results. For now there is one: `20_Residential_Building/`, a residential building in Bilbao.
+- `90_Structure/`: the folders of the repository and how they relate.
+- `99_Readme/`: one readme folder per building model, with the same number and name as the model folder. For example, `99_Readme/20_Residential_Building/Model_Documentation.md`.
+
+## How to run a model
+
+Each model folder has its own `Main.R`, which is run from the root of the repository:
+
+```bash
+Rscript 20_Residential_Building/Main.R
+```
+
+The results are written to the `90_Output/` folder of the model, and are not kept in git.
 
 The models are written for EnergyPlus 26.1.
