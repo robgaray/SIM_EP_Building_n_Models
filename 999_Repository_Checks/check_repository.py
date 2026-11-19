@@ -114,9 +114,10 @@ def setting(config, check, name):
 # -------------------------------------------------------------
 # Function: list_files, private_folders, list_folders, read_lines
 # Overall description: list the files that git tracks or would
-#   track, without the forbidden folders; find the private
-#   folders; list the folders on disk for the .gitkeep check; and
-#   read a text file.
+#   track, without the forbidden and the private folders, which
+#   git itself leaves out; find the private folders; list the
+#   folders on disk for the .gitkeep check, with / as separator on
+#   every system; and read a text file.
 # Inputs: the configuration; a path.
 # Outputs: lists of paths, relative to the root; lines of text.
 # Code outline: git ls-files, then filters by path and name.
@@ -131,14 +132,28 @@ def is_excluded(path, config):
     return any(part in names for part in parts[:-1]) or parts[0] in names
 
 
+def excluded_pathspecs(config):
+    specs = [f":(exclude){path}"
+             for path in settings(config, "general", "excluded_path")]
+    specs += [f":(exclude,glob)**/{name}/**"
+              for name in settings(config, "general",
+                                   "excluded_folder_name")]
+    specs += [f":(exclude){path}" for path in private_folders()]
+    return specs
+
+
 def list_files(config):
+    # The forbidden and private folders are left out by git itself,
+    # so that not even the names of their files are listed, and each
+    # remaining path is tested against the exclusions before the
+    # file system is asked about it.
     output = subprocess.run(
         ["git", "ls-files", "-z", "--cached", "--others",
-         "--exclude-standard"],
+         "--exclude-standard", "--", "."] + excluded_pathspecs(config),
         capture_output=True, text=True, check=True).stdout
     files = [name for name in output.split("\0") if name]
     return sorted(path for path in files
-                  if os.path.isfile(path) and not is_excluded(path, config))
+                  if not is_excluded(path, config) and os.path.isfile(path))
 
 
 def private_folders():
@@ -165,7 +180,11 @@ def list_folders(config):
     for root, dirs, _ in os.walk("."):
         kept = []
         for name in sorted(dirs):
-            path = os.path.normpath(os.path.join(root, name))
+            # The separators are always /, also on Windows, so that
+            # the exclusions and the private folders, written with /,
+            # are matched on every system.
+            path = os.path.normpath(os.path.join(root, name)).replace(
+                os.sep, "/")
             if name.startswith(".") or is_excluded(path + "/x", config):
                 continue
             if path in private:
@@ -263,7 +282,11 @@ def check_agent_references(config, files):
             continue
         for number, line in enumerate(read_lines(path), 1):
             if pattern.search(line):
-                findings.append(f"{path}:{number}: {line.strip()[:70]}")
+                # Only the place is reported, never the text of the
+                # line, so that a real identifier is not copied to the
+                # output of the checks or to the context of a session.
+                findings.append(f"{path}:{number}: matches an identifier "
+                                "form")
     return findings
 
 
@@ -298,7 +321,11 @@ def check_identifiers(config, files):
             continue
         for number, line in enumerate(read_lines(path), 1):
             if pattern.search(line):
-                findings.append(f"{path}:{number}: {line.strip()[:70]}")
+                # Only the place is reported, never the text of the
+                # line, so that a real identifier is not copied to the
+                # output of the checks or to the context of a session.
+                findings.append(f"{path}:{number}: matches an identifier "
+                                "form")
     return findings
 
 
