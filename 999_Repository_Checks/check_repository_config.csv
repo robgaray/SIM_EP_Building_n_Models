@@ -1,0 +1,74 @@
+# check_repository_config.csv
+# Configuration file: settings of the repository checks
+# -------------------------------------------------------------
+# One row per setting, as check,setting,value. A setting may take
+# several rows (for example one per folder). The folders and files
+# are relative to the root of the repository. The forms of the
+# identifiers of the private data are not here: they are read from
+# "Identifier forms" in 00_Core_Agent_Instructions/10_Project.md.
+# -------------------------------------------------------------
+check,setting,value
+-,-,-
+#
+# -------------------------------------------------------------
+# General settings
+# - excluded_path: a folder that is never read, listed or checked.
+# - excluded_folder_name: a folder name excluded at any depth.
+# - agent_folder: a folder of the conversation with the agents.
+# - project_file: the rules of this repository.
+# - max_listed: the findings listed per check; the rest are counted.
+# -------------------------------------------------------------
+general,excluded_path,05_Notas
+general,excluded_folder_name,old_DO_NOT_READ
+general,excluded_folder_name,.git
+general,agent_folder,00_Core_Agent_Instructions
+general,agent_folder,01_Instructions_to_Agents
+general,agent_folder,02_Answers_from_Agents
+general,agent_folder,03_Agent_Reports
+general,agent_folder,04_Consolidated_Decisions
+general,project_file,00_Core_Agent_Instructions/10_Project.md
+general,max_listed,25
+#
+# -------------------------------------------------------------
+# Files by kind
+# - code_extension: a code file, which carries a header.
+# - config_extension: a configuration file of a configuration
+#   folder.
+# - config_folder: a folder of configuration files of the project.
+# - function_folder: a folder of files of one function each.
+# - paths_table: the table of paths of the project.
+# -------------------------------------------------------------
+general,code_extension,.R
+general,code_extension,.sh
+general,code_extension,.py
+general,config_extension,.csv
+general,config_extension,.txt
+general,config_folder,20_Simulation/02_Config
+general,config_folder,30_Postprocessing/02_Config
+general,function_folder,20_Simulation/03_Functions
+general,function_folder,20_Simulation/05_Models
+general,function_folder,30_Postprocessing/03_Functions
+general,paths_table,20_Simulation/02_Config/05_File_paths.csv
+#
+# -------------------------------------------------------------
+# Limits
+# -------------------------------------------------------------
+comment_length,max_length,80
+file_size,max_megabytes,50
+#
+# -------------------------------------------------------------
+# Code headers: the titles that every header holds
+# -------------------------------------------------------------
+code_headers,section,Overall description
+code_headers,section,Inputs
+code_headers,section,Outputs
+code_headers,section,Code outline
+code_headers,section,Usage instructions
+#
+# -------------------------------------------------------------
+# Files that are never committed
+# -------------------------------------------------------------
+backup_files,pattern,*.bak
+backup_files,pattern,*.backup
+backup_files,pattern,.RData
+backup_files,pattern,.Rhistory

@@ -1,0 +1,30 @@
+# 05_File_paths.csv
+# Configuration file: paths of the files and folders of the project
+# -------------------------------------------------------------
+# The single list of the paths that the code reads and writes.
+# The code reads each one as paths$<key>, and never writes a path
+# of its own. The paths are relative to the root of the repository.
+# - key: the name of the path in the list paths
+# - path: the path, with / between folders
+# - check: 1 when the file or folder must exist before the run
+#   starts; 0 for what the run itself creates
+# This file itself, and read_config_table.R and build_paths.R,
+# which read it, are the only paths written in the code.
+# -------------------------------------------------------------
+key,path,check
+-,-(text),-(boolean 0/1)
+#
+# Configuration
+libraries_file,20_Simulation/02_Config/00_Libraries.txt,1
+computing_file,20_Simulation/02_Config/06_Computing.csv,1
+parameter_ranges_file,20_Simulation/02_Config/08_Parameter_ranges.csv,1
+#
+# Code
+functions_folder,20_Simulation/03_Functions,1
+models_folder,20_Simulation/05_Models,1
+#
+# Data
+weather_folder,20_Simulation/01_Input/01_Weather,1
+#
+# Outputs
+output_folder,20_Simulation/90_Output,0

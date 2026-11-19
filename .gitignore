@@ -1,0 +1,11 @@
+# R and RStudio session files
+.Rproj.user
+.Rhistory
+.RData
+# Graphs that R draws on its default device when run with Rscript
+Rplots.pdf
+# Backup files, which the repository rules ask to remove
+*.bak
+*.backup
+# Temporary git worktrees of Claude Code agents
+.claude/worktrees/
