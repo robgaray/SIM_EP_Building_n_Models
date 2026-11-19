@@ -1,0 +1,849 @@
+ -EnergyPlus Weather Converter Version 2026.03.17
+ Statistics for AUT_WI_Wien-Hohe.Warte.110350_TMYx.2009-2023
+ Location -- Wien-Hohe.Warte WI AUT  
+      {N 48° 14.92'} {E 16° 21.38'} {GMT +1.0 Hours}
+ Elevation --   209 m above sea level
+ Standard Pressure at Elevation --  98839 Pa
+ Data Source -- SRC-TMYx
+
+ WMO Station 110350
+ -alternate WMO Station same
+
+ Comment 1: NCEI ISD/ERA5 - #years=[15] Period of Record=2009-2023; Jan=2011; 
+ Feb=2021; Mar=2011; Apr=2013; May=2016; Jun=2016; Jul=2017; Aug=2023; Sep=2012; 
+ Oct=2013; Nov=2009; Dec=2017
+
+ Comment 2: Downloaded from Climate.Onebuilding.org -- Ground temps represent 
+ undisturbed earth temperatures - calculated from this weather data.
+
+ - Actual Data Years for Monthly Data**
+         Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+         2011	2021	2011	2013	2016	2016	2017	2023	2012	2013	2009	2017	
+ - ** Not all weather data sources represent contiguous years.
+ - ** Monthly data values may come from different years.
+
+ ========================= Handbook Conditions for Design =========================
+ - Displaying Design Conditions from "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+ - ASHRAE design conditions are carefully generated from a period of record 
+ - (typically 30 years) to be representative of that location and to be suitable
+ - for use in heating/cooling load calculations.
+
+    	DesignStat	Coldest Month	Heating DB		Humidification DP/MC						Coldest Month WS/MCD				MCWS/PCWD to 99.6% D		Wind Shelter Factor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+    	Units	{}	{°C}	{°C}	{°C}	{}	{°C}	{°C}	{}	{°C}	{m/s}	{°C}	{m/s}	{°C}	{m/s}	{deg}	{}                                                                                                                                                                                                                                                                                                                                                                                                                                   
+    	Heating	1	-8.2	-6.1	-12.4	1.3	-6.0	-10.2	1.6	-4.1	12.4	5.5	11.4	5.5	2.5	330	0.500                                                                                                                                                                                                                                                                                                                                                                                                                                   
+
+    	DesignStat	HottestMonth		Cooling DB/MCWB						Evaporation WB/MCDB						MCWS/PCWD to 0.4% DB		Dehumidification DP/							                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+    	Units	{}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{°C}	{m/s}	{deg}	{°C}	{}	{°C}	{°C}	{}	{°C}	{°C}	{}                                                                                                                                                                                                                                                                                                                                                                                             
+    	Cooling	7	9.8	32.1	21.6	30.2	20.9	28.5	20.1	22.5	30.2	21.5	28.8	20.7	27.3	3.5	120	19.7	14.8	26.5	18.9	14.0	25.5	18.1	13.4                                                                                                                                                                                                                                                                                                                                                                                           
+
+    	DesignStat	Extreme Annual WS			Extreme Annual DB		Extreme Annual WB			                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+    	Units	{m/s}	{m/s}	{m/s}	{°C}	{°C}	{°C}	{°C}                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+    	Extremes	9.8	8.4	7.4	-9.9	35.1	-10.6	24.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+
+ - Monthly Optical Sky Depth Beam (taub) and Diffuse (taud)
+ 	                        	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	             taub (beam)	0.315	0.335	0.363	0.404	0.419	0.435	0.433	0.426	0.399	0.366	0.346	0.315	
+ 	          taud (diffuse)	2.466	2.415	2.342	2.233	2.235	2.238	2.258	2.280	2.335	2.397	2.437	2.507	
+
+ 	                    taub	 - Clear Sky Optical Depth for Beam Irradiance
+ 	                    taud	 - Clear Sky Optical Depth for Diffuse Irradiance
+
+ - Monthly Solar Irradiance Wh/m² (noon on 21st of month)
+ 	               ib (beam)	  756	  816	  846	  841	  840	  827	  823	  811	  796	  764	  703	  710	
+ 	            id (diffuse)	   64	   83	  104	  128	  133	  134	  129	  121	  104	   84	   66	   55	
+
+ 	                      ib	 - Clear Sky Noon Beam Normal Irradiance on 21st Day
+ 	                      id	 - Clear Sky Noon Diffuse Horizontal Irradiance on 21st Day
+
+ - Average Monthly Mean Daily All-Sky Radiation Wh/m²
+ 	                Avg Rad 	  970	 1820	 3090	 4520	 5150	 5820	 5670	 4860	 3610	 2200	 1090	  760	
+
+ - Monthly Drybulb and Mean Coincident Wetbulb Temperatures [C]
+ 	                        	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	            Drybulb 0.4%	 14.0	 16.0	 20.5	 25.8	 28.4	 32.7	 34.5	 34.8	 29.1	 23.6	 18.2	 13.5	
+ 	 Coincident Wetbulb 0.4%	  9.9	  9.5	 12.3	 16.1	 19.2	 22.2	 21.6	 21.3	 19.5	 16.4	 13.2	  9.5	
+ 	            Drybulb 2.0%	 11.4	 13.5	 17.9	 23.0	 26.2	 30.6	 32.1	 32.1	 26.6	 20.7	 15.9	 11.1	
+ 	 Coincident Wetbulb 2.0%	  8.0	  8.8	 11.0	 14.8	 18.3	 21.3	 21.5	 21.3	 18.5	 15.0	 11.8	  8.0	
+ 	            Drybulb 5.0%	  9.0	 11.5	 15.5	 20.9	 24.5	 28.6	 30.1	 30.0	 24.5	 18.7	 13.6	  9.1	
+ 	 Coincident Wetbulb 5.0%	  6.5	  7.5	  9.8	 13.7	 17.2	 20.3	 20.9	 20.8	 17.7	 14.2	 10.8	  6.6	
+ 	            Drybulb 10.%	  6.9	  9.3	 13.3	 18.8	 22.6	 26.8	 28.4	 27.9	 22.6	 16.9	 11.7	  7.4	
+ 	 Coincident Wetbulb 10.%	  4.7	  6.1	  8.7	 12.4	 15.9	 19.3	 20.1	 19.9	 16.7	 13.5	  9.4	  5.3	
+
+ 	            Drybulb 0.4%	 - 0.4% Monthly Design Drybulb Temperature
+ 	 Coincident Wetbulb 0.4%	 - 0.4% Monthly Mean Coincident Wetbulb Temperature
+ 	            Drybulb 2.0%	 - 2.0% Monthly Design Drybulb Temperature
+ 	 Coincident Wetbulb 2.0%	 - 2.0% Monthly Mean Coincident Wetbulb Temperature
+ 	            Drybulb 5.0%	 - 5.0% Monthly Design Drybulb Temperature
+ 	 Coincident Wetbulb 5.0%	 - 5.0% Monthly Mean Coincident Wetbulb Temperature
+ 	            Drybulb 10.%	 - 10.% Monthly Design Drybulb Temperature
+ 	 Coincident Wetbulb 10.%	 - 10.% Monthly Mean Coincident Wetbulb Temperature
+
+ - Monthly Wetbulb and Mean Coincident Drybulb Temperatures [C]
+ 	                        	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	            Wetbulb 0.4%	 10.2	 10.4	 13.1	 16.9	 20.3	 23.3	 23.8	 23.2	 20.3	 17.2	 13.8	 10.1	
+ 	 Coincident Drybulb 0.4%	 13.5	 14.7	 19.5	 24.4	 27.3	 30.7	 31.7	 31.7	 27.3	 22.0	 16.7	 12.9	
+ 	            Drybulb 2.0%	  8.2	  9.0	 11.5	 15.3	 18.9	 22.2	 22.5	 22.0	 19.1	 15.9	 12.3	  8.3	
+ 	 Coincident Wetbulb 2.0%	 10.8	 12.8	 16.8	 22.2	 25.4	 29.3	 30.4	 30.0	 25.5	 19.7	 15.2	 10.7	
+ 	            Drybulb 5.0%	  6.6	  7.7	 10.3	 14.1	 17.7	 20.9	 21.5	 21.2	 18.2	 14.8	 11.0	  6.6	
+ 	 Coincident Wetbulb 5.0%	  8.9	 11.2	 14.7	 19.7	 23.4	 27.4	 28.6	 28.5	 23.5	 17.8	 13.3	  8.6	
+ 	            Drybulb 10.%	  6.9	  9.3	 13.3	 18.8	 22.6	 26.8	 28.4	 27.9	 22.6	 16.9	 11.7	  7.4	
+ 	 Coincident Wetbulb 10.%	  6.8	  9.1	 12.8	 18.0	 21.6	 25.9	 27.0	 26.9	 21.6	 16.2	 11.6	  7.2	
+
+ 	            Wetbulb 0.4%	 - 0.4% Monthly Design Wetbulb Temperature
+ 	 Coincident Drybulb 0.4%	 - 0.4% Monthly Mean Coincident Drybulb Temperature
+ 	            Wetbulb 2.0%	 - 2.0% Monthly Design Wetbulb Temperature
+ 	 Coincident Drybulb 2.0%	 - 2.0% Monthly Mean Coincident Drybulb Temperature
+ 	            Wetbulb 5.0%	 - 5.0% Monthly Design Wetbulb Temperature
+ 	 Coincident Drybulb 5.0%	 - 5.0% Monthly Mean Coincident Drybulb Temperature
+ 	            Wetbulb 10.%	 - 10.% Monthly Design Wetbulb Temperature
+ 	 Coincident Drybulb 10.%	 - 10.% Monthly Mean Coincident Drybulb Temperature
+
+ - Monthly Drybulb and Wetbulb Daily Ranges [deltaC]
+ 	                        	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	                 Drybulb	  4.4	  5.8	  7.8	  9.4	  9.1	  9.5	  9.8	  9.7	  8.4	  6.8	  4.7	  4.1	
+ 	   Drybulb range - DB 5%	  6.8	  9.0	 12.2	 13.1	 12.5	 12.6	 13.1	 13.3	 12.0	  9.8	  7.2	  7.0	
+ 	   Wetbulb range - DB 5%	  4.7	  5.6	  6.8	  6.5	  6.1	  5.4	  5.1	  5.0	  5.2	  5.1	  4.4	  4.8	
+
+ 	                 Drybulb	 - Mean Daily Dry Bulb Temperature Range
+ 	   Drybulb range - DB 5%	 - Mean Daily Dry Bulb Temperature Range Coincident with 5% Design Dry Bulb Temperature
+ 	   Wetbulb range - DB 5%	 - Mean Daily Wet Bulb Temperature Range Coincident with 5% Design Dry Bulb Temperature
+
+ - Monthly Standard Heating/Cooling Degree Days
+ 	                    	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	        HDD base 10C	  276	  195	  112	   27	    1	    0	    0	    0	    1	   28	  113	  238	
+ 	      HDD base 18.3C	  533	  426	  354	  198	   90	   22	    7	    9	   69	  217	  352	  496	
+
+ 	        CDD base 10C	    1	    3	   16	   81	  184	  300	  368	  356	  201	   69	   12	    1	
+ 	      CDD base 18.3C	    0	    0	    0	    2	   15	   72	  117	  107	   20	    1	    0	    0	
+
+    - 1592 annual (standard) cooling degree-days (10C baseline)
+    -  991 annual (standard) heating degree-days (10C baseline)
+
+    -  333 annual (standard) cooling degree-days (18.3C baseline)
+    - 2773 annual (standard) heating degree-days (18.3C baseline)
+
+ - Monthly Standard Average Liquid Precipitation mm
+ 	                    	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	             Average	     44	     38	     49	     42	     77	     69	     80	     71	     65	     45	     43	     45	
+ 	             Maximum	    103	    112	    142	    111	    189	    144	    244	    207	    196	    130	     75	    112	
+ 	             Minimum	      8	      1	     12	      2	     22	      8	     11	     19	     17	      3	      0	     14	
+
+    -    668 annual (standard) average liquid precipitation
+    -    900 annual (standard) maximum liquid precipitation
+    -    447 annual (standard) minimum liquid precipitation
+
+ - Monthly Standard Average Temperature [C]
+ 	                    	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	             Average	    1.1	    3.1	    6.9	   11.8	   15.9	   20.0	   21.9	   21.5	   16.7	   11.3	    6.6	    2.3	
+
+    -   11.6 annual (standard) average temperature
+
+ - Monthly Standard Average WindSpeed m/s
+ 	                    	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	             Average	    3.7	    3.9	    3.7	    3.5	    3.6	    3.2	    3.4	    3.0	    3.0	    3.0	    3.3	    3.4	
+
+    -    3.4 annual (standard) wind speed
+
+ - Climate Zone "4A" (ASHRAE Standard 169-2021)
+ - Mixed - Humid, Probable Köppen classification=Cfa/Dfa, Humid Subtropical/Humid Continental (Warm Summer)
+ - Climate Zone is listed in ASHRAE design conditions based on algorithm from indicated standard (169-2021)
+
+ - Period for Design Conditions= 99-23 Grade for Location= A
+
+ ========================= Source Weather Data Statistics =========================
+ - The following information is derived directly from the source weather data.
+ - It may not be indicative of the long term climate for this location.
+
+ - Monthly Statistics for Dry Bulb temperatures [C]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Maximum 	 12.2	 19.9	 20.2	 27.1	 27.7	 32.9	 34.3	 35.2	 30.2	 21.2	 16.0	 13.7	
+ 	 Day:Hour	14:14	26:16	14:14	26:17	29:16	25:17	20:16	25:15	12:17	21:14	19:14	31:16	
+
+ 	Minimum 	 -7.9	 -9.4	 -6.2	 -0.5	  3.7	 11.3	 12.0	 10.9	  4.4	  0.4	  0.1	 -4.6	
+ 	 Day:Hour	29:08	11:03	 8:08	 1:08	 1:03	 9:06	14:06	11:06	22:07	 3:05	 1:11	 2:07	
+
+ 	Daily Avg	0.9  	2.5  	6.2  	11.6 	15.3 	20.0 	22.0 	21.5 	16.8 	11.1 	6.5  	3.0  	
+
+ 	Daily Range	3.9  	7.0  	9.7  	9.6  	9.2  	9.5  	10.8 	9.3  	9.1  	7.3  	5.7  	5.0  	
+
+ 	DayTime Max	12.2 	19.9 	20.2 	27.1 	27.7 	32.9 	34.3 	35.2 	30.2 	21.2 	16.0 	13.7 	
+
+ 	DayTime Min	-7.9 	-7.9 	-6.2 	-0.5 	4.5  	14.4 	14.3 	11.9 	4.4  	1.6  	0.1  	-4.6 	
+
+ 	DayTime Avg	1.3  	3.2  	7.6  	13.2 	16.9 	21.7 	23.9 	23.1 	18.1 	12.2 	7.2  	3.4  	
+
+ 	NightTime Max	11.6 	15.0 	16.9 	25.3 	26.9 	31.3 	31.9 	32.7 	27.1 	18.3 	14.5 	11.6 	
+
+ 	NightTime Min	-7.4 	-9.4 	-5.3 	-0.4 	3.7  	11.3 	12.0 	10.9 	4.9  	0.4  	0.5  	-3.7 	
+
+ 	NightTime Avg	0.6  	1.7  	4.8  	10.1 	13.7 	18.2 	20.2 	20.0 	15.6 	10.1 	5.8  	2.6  	
+
+   - Maximum Dry Bulb temperature of  35.2C on Aug 25
+   - Minimum Dry Bulb temperature of  -9.4C on Feb 11
+
+ - Monthly Statistics for Extreme Dry Bulb temperatures [C]
+ 	  #Days  	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Max >= 32	     	     	     	     	     	    2	    4	    4	     	     	     	     	
+ 	Max <=  0	    7	    3	     	     	     	     	     	     	     	     	     	     	
+ 	Min <=  0	   18	   13	    9	    1	     	     	     	     	     	     	     	   12	
+ 	Min <=-18	     	     	     	     	     	     	     	     	     	     	     	     	
+
+ - Monthly Statistics for Dew Point temperatures [C]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Maximum 	8.6  	7.2  	9.9  	14.2 	18.1 	22.0 	20.1 	20.2 	17.3 	14.4 	10.1 	7.1  	
+ 	 Day:Hour	14:11	26:13	17:14	19:08	30:11	26:10	10:15	22:12	 3:20	24:11	18:05	11:20	
+
+ 	Minimum 	-9.2 	-13.0	-11.7	-5.1 	-1.2 	2.8  	3.3  	6.5  	3.2  	-1.6 	-1.7 	-8.0 	
+ 	 Day:Hour	23:08	11:03	 7:20	 1:17	16:20	 8:17	13:20	 8:17	22:03	 3:17	12:19	10:13	
+
+ 	Daily Avg	-1.8 	-1.1 	0.0  	5.4  	9.0  	13.5 	13.0 	14.9 	11.5 	7.6  	4.1  	-0.8 	
+
+   - Maximum Dew Point temperature of  22.0C on Jun 26
+   - Minimum Dew Point temperature of -13.0C on Feb 11
+
+ - Average Hourly Statistics for Dry Bulb temperatures [C]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	  0.5	  1.5	  4.0	  9.4	 12.9	 17.2	 19.2	 19.3	 15.3	  9.8	  5.4	  2.5	
+ 	 1:01- 2:00	  0.4	  1.1	  3.4	  8.7	 12.4	 16.9	 18.7	 18.9	 14.7	  9.5	  5.4	  2.4	
+ 	 2:01- 3:00	  0.4	  0.8	  3.2	  8.3	 11.9	 16.5	 18.1	 18.5	 14.4	  9.2	  5.5	  2.3	
+ 	 3:01- 4:00	  0.3	  0.5	  2.8	  7.6	 11.6	 16.1	 17.8	 18.1	 14.0	  8.9	  5.4	  2.1	
+ 	 4:01- 5:00	  0.3	  0.4	  2.5	  7.3	 11.3	 15.8	 17.5	 17.7	 13.6	  8.6	  5.4	  2.1	
+ 	 5:01- 6:00	  0.1	  0.4	  2.3	  7.2	 11.2	 16.1	 17.4	 17.6	 13.7	  8.6	  5.4	  1.9	
+ 	 6:01- 7:00	  0.0	  0.2	  2.2	  7.8	 12.0	 17.3	 18.4	 17.9	 13.9	  8.6	  5.4	  1.7	
+ 	 7:01- 8:00	 -0.1	  0.2	  2.5	  9.2	 13.4	 18.5	 19.8	 19.3	 14.3	  8.6	  5.3	  1.7	
+ 	 8:01- 9:00	  0.1	  0.4	  3.8	 10.4	 14.5	 19.4	 21.1	 20.5	 15.4	  9.6	  5.5	  1.7	
+ 	 9:01-10:00	  0.4	  1.4	  5.9	 11.8	 15.5	 20.4	 22.2	 21.6	 16.4	 10.6	  6.3	  2.3	
+ 	10:01-11:00	  0.6	  2.5	  7.1	 13.0	 16.5	 21.5	 23.4	 22.8	 17.5	 11.6	  6.6	  3.1	
+ 	11:01-12:00	  1.5	  3.7	  8.4	 13.9	 17.3	 22.2	 24.5	 23.7	 18.4	 12.5	  7.6	  3.8	
+ 	12:01-13:00	  2.0	  4.4	  9.4	 14.6	 18.1	 22.8	 25.4	 24.6	 19.4	 13.4	  8.2	  4.4	
+ 	13:01-14:00	  2.4	  5.0	 10.3	 15.4	 19.0	 23.3	 26.0	 25.2	 20.4	 14.4	  9.0	  4.9	
+ 	14:01-15:00	  2.4	  5.5	 10.5	 15.5	 19.2	 23.7	 26.5	 25.7	 20.5	 14.3	  8.8	  4.8	
+ 	15:01-16:00	  2.3	  5.6	 10.7	 15.7	 19.4	 23.7	 26.7	 25.7	 20.6	 14.3	  8.5	  4.7	
+ 	16:01-17:00	  2.0	  5.3	 10.8	 15.7	 19.3	 24.1	 26.5	 25.4	 20.7	 14.4	  8.1	  4.2	
+ 	17:01-18:00	  1.6	  4.7	 10.0	 15.0	 18.9	 23.8	 26.1	 24.9	 19.7	 13.5	  7.4	  3.7	
+ 	18:01-19:00	  1.3	  3.7	  8.9	 14.2	 18.0	 22.7	 25.2	 23.9	 18.7	 12.7	  6.8	  3.4	
+ 	19:01-20:00	  1.1	  3.2	  7.6	 13.4	 16.8	 21.8	 24.0	 22.8	 17.8	 11.8	  6.4	  3.3	
+ 	20:01-21:00	  0.9	  2.7	  6.8	 12.6	 15.7	 20.4	 22.5	 21.7	 17.2	 11.4	  6.2	  3.1	
+ 	21:01-22:00	  0.7	  2.3	  6.0	 11.6	 14.8	 19.2	 21.4	 21.1	 16.5	 10.8	  6.0	  2.9	
+ 	22:01-23:00	  0.6	  2.2	  5.4	 10.8	 14.3	 18.4	 20.7	 20.4	 15.8	 10.3	  5.9	  2.7	
+ 	23:01-24:00	  0.6	  1.8	  4.6	 10.1	 13.7	 17.7	 20.0	 19.7	 15.2	  9.9	  5.8	  2.6	
+ 	 Max Hour  	  15 	  16 	  17 	  17 	  16 	  17 	  16 	  16 	  17 	  17 	  14 	  14 	
+ 	 Min Hour  	   8 	   8 	   7 	   6 	   6 	   5 	   6 	   6 	   5 	   7 	   8 	   8 	
+
+ - Average Hourly Statistics for Dew Point temperatures [C]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	 -1.7	 -1.4	 -0.5	  5.0	  8.7	 13.2	 13.3	 14.9	 11.5	  7.5	  3.8	 -0.8	
+ 	 1:01- 2:00	 -2.0	 -1.6	 -0.5	  5.0	  8.7	 13.3	 13.3	 14.8	 11.5	  7.2	  3.8	 -0.9	
+ 	 2:01- 3:00	 -2.0	 -1.9	 -0.7	  5.0	  8.6	 13.2	 13.1	 14.8	 11.4	  7.3	  3.8	 -1.1	
+ 	 3:01- 4:00	 -2.0	 -1.9	 -0.7	  4.8	  8.5	 13.2	 12.9	 14.7	 11.3	  7.3	  3.8	 -1.2	
+ 	 4:01- 5:00	 -2.1	 -2.1	 -0.7	  4.6	  8.4	 13.1	 12.8	 14.7	 11.1	  7.3	  3.8	 -1.4	
+ 	 5:01- 6:00	 -2.2	 -1.9	 -0.7	  4.5	  8.5	 13.3	 12.9	 14.6	 11.3	  7.3	  3.7	 -1.3	
+ 	 6:01- 7:00	 -2.2	 -2.0	 -0.9	  5.0	  8.7	 13.7	 13.3	 14.8	 11.4	  7.3	  3.5	 -1.3	
+ 	 7:01- 8:00	 -2.2	 -2.1	 -0.6	  5.8	  9.0	 13.8	 13.6	 15.0	 11.8	  7.3	  3.4	 -1.2	
+ 	 8:01- 9:00	 -2.2	 -1.8	 -0.1	  5.8	  9.2	 13.9	 13.6	 15.3	 11.8	  7.5	  3.6	 -1.0	
+ 	 9:01-10:00	 -1.9	 -1.3	  0.6	  5.9	  9.3	 14.0	 13.4	 15.5	 11.9	  7.6	  4.0	 -0.9	
+ 	10:01-11:00	 -1.7	 -0.8	  1.0	  5.9	  9.5	 14.0	 13.4	 15.6	 11.8	  7.8	  4.2	 -0.6	
+ 	11:01-12:00	 -1.6	 -0.6	  0.9	  5.9	  9.4	 13.9	 13.2	 15.2	 11.8	  7.7	  4.6	 -0.6	
+ 	12:01-13:00	 -1.5	 -0.4	  0.9	  5.9	  9.5	 13.8	 12.9	 15.2	 11.8	  7.8	  4.8	 -0.6	
+ 	13:01-14:00	 -1.3	 -0.4	  0.9	  5.9	  9.3	 13.5	 12.7	 15.0	 11.7	  7.8	  5.0	 -0.6	
+ 	14:01-15:00	 -1.4	 -0.3	  0.8	  5.8	  9.3	 13.4	 12.4	 14.7	 11.7	  7.8	  4.8	 -0.6	
+ 	15:01-16:00	 -1.4	 -0.4	  0.7	  5.7	  9.0	 13.3	 12.4	 14.3	 11.7	  7.8	  4.7	 -0.6	
+ 	16:01-17:00	 -1.5	 -0.5	  0.5	  5.6	  8.9	 13.3	 12.3	 14.1	 11.7	  7.8	  4.5	 -0.5	
+ 	17:01-18:00	 -1.6	 -0.6	  0.3	  5.5	  9.2	 13.0	 12.0	 14.2	 11.5	  7.9	  4.4	 -0.6	
+ 	18:01-19:00	 -1.8	 -0.4	  0.2	  5.3	  9.0	 13.0	 12.3	 14.4	 11.3	  8.0	  4.1	 -0.5	
+ 	19:01-20:00	 -1.8	 -0.5	  0.1	  5.4	  9.0	 13.1	 12.5	 14.9	 11.1	  8.1	  4.2	 -0.4	
+ 	20:01-21:00	 -1.9	 -0.6	 -0.1	  5.5	  9.3	 13.6	 13.1	 15.2	 11.2	  8.0	  4.1	 -0.5	
+ 	21:01-22:00	 -1.9	 -0.8	 -0.2	  5.3	  9.4	 13.5	 13.5	 15.2	 11.3	  7.9	  4.0	 -0.7	
+ 	22:01-23:00	 -2.0	 -0.7	 -0.1	  5.3	  9.2	 13.6	 13.7	 15.1	 11.3	  7.7	  4.1	 -0.6	
+ 	23:01-24:00	 -1.8	 -1.1	 -0.4	  5.1	  9.2	 13.2	 13.7	 14.9	 11.2	  7.5	  3.9	 -0.7	
+ 	 Max Hour  	  14 	  15 	  11 	  11 	  13 	  11 	  23 	  11 	  10 	  20 	  14 	  20 	
+ 	 Min Hour  	   6 	   5 	   7 	   6 	   5 	  19 	  18 	  17 	  20 	   2 	   8 	   5 	
+
+ - Monthly Statistics for Relative Humidity [%]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Maximum  	98   	100  	97   	98   	98   	96   	96   	96   	100  	99   	99   	99   	
+ 	 Day:Hour 	 9:05	 7:08	10:23	 6:05	13:22	 7:04	10:23	17:01	 1:23	11:08	21:05	 8:08	
+
+ 	Minimum  	47   	35   	25   	36   	29   	27   	24   	25   	36   	37   	53   	43   	
+ 	 Day:Hour 	23:14	26:18	24:16	11:14	 1:18	 8:17	 5:16	25:15	12:17	 8:14	19:14	10:14	
+
+ 	Daily Avg	81   	78   	65   	67   	68   	68   	59   	68   	73   	80   	85   	75   	
+
+ 	DayTime Avg	79   	75   	62   	62   	63   	62   	53   	63   	69   	76   	82   	73   	
+
+ 	NightTime Avg	82   	80   	69   	72   	74   	74   	66   	74   	77   	85   	87   	77   	
+
+ - Average Hourly Relative Humidity [%]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	   84	   80	   70	   74	   77	   78	   70	   77	   79	   85	   89	   77	
+ 	 1:01- 2:00	   82	   82	   73	   77	   79	   80	   71	   78	   82	   86	   89	   78	
+ 	 2:01- 3:00	   83	   82	   73	   78	   81	   81	   73	   79	   83	   88	   89	   77	
+ 	 3:01- 4:00	   83	   83	   76	   80	   82	   82	   74	   81	   84	   89	   89	   77	
+ 	 4:01- 5:00	   83	   83	   78	   82	   83	   84	   75	   83	   86	   91	   88	   77	
+ 	 5:01- 6:00	   83	   84	   79	   81	   84	   83	   76	   83	   86	   91	   88	   77	
+ 	 6:01- 7:00	   84	   84	   79	   80	   81	   80	   73	   82	   85	   92	   88	   79	
+ 	 7:01- 8:00	   84	   85	   79	   79	   75	   75	   68	   77	   86	   92	   88	   79	
+ 	 8:01- 9:00	   83	   84	   74	   73	   71	   72	   63	   72	   80	   87	   87	   79	
+ 	 9:01-10:00	   83	   82	   69	   68	   68	   68	   59	   69	   75	   82	   85	   77	
+ 	10:01-11:00	   82	   78	   65	   63	   65	   64	   55	   65	   70	   79	   84	   75	
+ 	11:01-12:00	   79	   74	   61	   60	   62	   60	   51	   61	   67	   74	   82	   72	
+ 	12:01-13:00	   77	   72	   57	   57	   59	   58	   47	   58	   63	   70	   80	   69	
+ 	13:01-14:00	   74	   70	   54	   55	   55	   55	   45	   56	   59	   67	   78	   67	
+ 	14:01-15:00	   75	   69	   53	   54	   55	   54	   43	   54	   59	   67	   78	   68	
+ 	15:01-16:00	   76	   67	   52	   53	   53	   54	   43	   53	   59	   66	   78	   69	
+ 	16:01-17:00	   77	   68	   51	   53	   53	   52	   43	   53	   59	   67	   79	   70	
+ 	17:01-18:00	   78	   71	   53	   55	   56	   52	   44	   54	   61	   70	   81	   72	
+ 	18:01-19:00	   79	   76	   55	   57	   58	   55	   47	   58	   64	   75	   83	   74	
+ 	19:01-20:00	   80	   77	   59	   60	   62	   59	   51	   63	   67	   79	   84	   75	
+ 	20:01-21:00	   81	   79	   60	   63	   67	   66	   57	   68	   69	   81	   85	   76	
+ 	21:01-22:00	   81	   79	   64	   66	   71	   70	   62	   70	   72	   82	   86	   76	
+ 	22:01-23:00	   82	   81	   67	   70	   72	   74	   66	   73	   75	   84	   87	   77	
+ 	23:01-24:00	   83	   80	   68	   71	   75	   75	   68	   75	   77	   85	   88	   77	
+ 	 Max Hour  	   8 	   8 	   8 	   5 	   6 	   5 	   6 	   6 	   8 	   8 	   2 	   8 	
+ 	 Min Hour  	  14 	  16 	  17 	  17 	  16 	  17 	  16 	  16 	  17 	  16 	  14 	  14 	
+
+ - Monthly Statistics for Enthalpy [kJ/kg]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Daily Avg	10   	12   	16   	27   	35   	45   	47   	50   	39   	28   	20   	12   	
+
+ - Average Hourly Enthalpy [kJ/kg]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	    9	   11	   14	   24	   32	   42	   44	   47	   38	   27	   18	   12	
+ 	 1:01- 2:00	    9	   10	   13	   23	   31	   42	   44	   47	   37	   26	   18	   12	
+ 	 2:01- 3:00	    9	   10	   13	   23	   30	   41	   43	   46	   37	   26	   18	   11	
+ 	 3:01- 4:00	    9	    9	   12	   22	   30	   41	   42	   46	   36	   26	   18	   11	
+ 	 4:01- 5:00	    9	    9	   12	   22	   30	   41	   42	   45	   35	   25	   18	   11	
+ 	 5:01- 6:00	    8	    9	   12	   21	   30	   41	   42	   45	   36	   25	   18	   11	
+ 	 6:01- 7:00	    8	    9	   12	   23	   31	   43	   44	   46	   36	   25	   18	   11	
+ 	 7:01- 8:00	    8	    9	   12	   25	   32	   44	   45	   48	   37	   25	   18	   11	
+ 	 8:01- 9:00	    8	    9	   14	   26	   34	   46	   47	   49	   38	   27	   18	   11	
+ 	 9:01-10:00	    9	   10	   16	   27	   35	   47	   48	   51	   39	   28	   19	   11	
+ 	10:01-11:00	    9	   12	   18	   29	   36	   48	   49	   52	   40	   29	   20	   13	
+ 	11:01-12:00	   10	   13	   19	   30	   37	   48	   50	   53	   41	   30	   21	   13	
+ 	12:01-13:00	   11	   14	   20	   30	   38	   49	   50	   53	   42	   31	   22	   14	
+ 	13:01-14:00	   11	   15	   21	   31	   39	   49	   51	   53	   43	   32	   23	   14	
+ 	14:01-15:00	   11	   15	   21	   31	   39	   49	   51	   54	   43	   32	   23	   14	
+ 	15:01-16:00	   11	   15	   21	   31	   39	   49	   51	   53	   43	   32	   22	   14	
+ 	16:01-17:00	   11	   15	   21	   31	   38	   50	   50	   52	   43	   32	   22	   14	
+ 	17:01-18:00	   10	   14	   20	   30	   38	   49	   50	   52	   42	   31	   21	   13	
+ 	18:01-19:00	   10	   13	   19	   29	   37	   47	   49	   51	   41	   31	   20	   13	
+ 	19:01-20:00	   10	   13	   18	   28	   36	   47	   48	   51	   40	   30	   20	   13	
+ 	20:01-21:00	    9	   12	   17	   28	   35	   46	   48	   50	   39	   29	   19	   12	
+ 	21:01-22:00	    9	   12	   16	   27	   34	   45	   47	   50	   39	   28	   19	   12	
+ 	22:01-23:00	    9	   12	   15	   26	   34	   44	   47	   49	   38	   28	   19	   12	
+ 	23:01-24:00	    9	   11	   14	   25	   33	   43	   46	   48	   37	   27	   19	   12	
+ 	 Max Hour  	  15 	  16 	  17 	  15 	  15 	  17 	  16 	  15 	  17 	  17 	  14 	  14 	
+ 	 Min Hour  	   8 	   8 	   7 	   6 	   5 	   5 	   5 	   6 	   5 	   8 	   8 	   7 	
+
+ - Monthly Indicators for Precipitation/Moisture [kPa]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	         	  0.6	  0.6	  0.7	  1.0	  1.2	  1.6	  1.5	  1.7	  1.4	  1.1	  0.9	  0.6	
+
+ - Monthly Statistics for Wind Chill/HeatIndex temperatures [C] **
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Minimum WC	  -16	  -27	   -9	  -10	   -2	     	     	     	    1	   -6	   -9	  -14	
+ 	 Day:Hour	30:11	11:03	 3:08	 3:08	18:03	     	     	     	14:05	 4:07	11:02	 4:08	
+
+ 	Average WC	   -5	   -3	   -1	    0	    3	     	     	     	    4	    4	    2	   -3	
+ 	Avg Del WC	    5	    4	    4	    4	    6	     	     	     	    4	    3	    3	    6	
+
+ 	Maximum HI	     	     	     	     	   28	   35	   33	   34	   29	     	     	     	
+ 	 Day:Hour	     	     	     	     	29:16	25:17	10:15	22:13	12:14	     	     	     	
+
+ 	Average HI	     	     	     	     	   28	   31	   29	   30	   28	     	     	     	
+ 	Avg Del HI	     	     	     	     	    0	    1	    0	    1	    0	     	     	     	
+
+   - **WindChill/HeatIndex Temps -- statistics...only those different from Air Temps
+
+ - Monthly Statistics for WindChill Cautions
+ 	  #Hours  	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	No Caution	  713	  633	  744	  720	  744	  720	  744	  744	  720	  744	  720	  744	
+ 	Very Cold	   31	   35	     	     	     	     	     	     	     	     	     	     	
+ 	Bitter Cold	     	    4	     	     	     	     	     	     	     	     	     	     	
+ 	Dangerous 1	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Dangerous 2	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Dangerous 3	     	     	     	     	     	     	     	     	     	     	     	     	
+
+   -  8690 annual No Caution Cold hours [>-14C]
+   -    66 annual Very Cold hours [-14C,-22C]
+   -     4 annual Bitterly Cold hours [-22C,-30C]
+   -     0 annual Dangerous 1: Exposed flesh freezes (within 1 hour) hours [-30C,-45C]
+   -     0 annual Dangerous 2: Exposed flesh freezes (within 1 minute) hours [-45C,-61C]
+   -     0 annual Dangerous 3: Exposed flesh freezes (within 30 seconds) hours [<-61C]
+
+ - Monthly Statistics for HeatIndex Cautions
+ 	  #Hours  	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	No Caution	  744	  672	  744	  719	  738	  672	  608	  607	  707	  744	  720	  744	
+ 	Caution	     	     	     	    1	    6	   31	  121	  109	   13	     	     	     	
+ 	Extreme Caution	     	     	     	     	     	   17	   15	   28	     	     	     	     	
+ 	Dangerous	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Extreme Danger	     	     	     	     	     	     	     	     	     	     	     	     	
+
+   -  8419 annual No Caution Heat hours [<27C]
+   -   281 annual Caution Heat hours {27C,32C]
+   -    60 annual Extreme Caution Heat hours [32C,41C]
+   -     0 annual Dangerous Heat hours [41C,54C]
+   -     0 annual Extreme Danger Heat hours [>54C]
+
+
+ - Monthly Statistics for Humidex Discomfort Calculation (HeatIndex) [HumidexValue]
+ 	  #Hours  	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Extreme Danger	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Extreme Heat	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Severe Heat	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Some Heat	     	     	     	     	     	   24	   50	   64	    1	     	     	     	
+ 	Comfortable	  744	  672	  744	  720	  744	  696	  694	  680	  719	  744	  720	  744	
+
+   -     0 annual Heatstroke Imminent Discomfort hours (very dangerous) [>54]
+   -     0 annual Dangerous Heat Discomfort hours (dangerous) [45,54]
+   -     0 annual Severe Heat Discomfort hours [40,45]
+   -   139 annual Some Heat Discomfort hours [30,40]
+   -  8621 annual Comfortable hours [<30]
+
+
+ - Monthly Statistics for UTCI - Universal Thermal Climate Index [Stress] [Calc Value]
+ 	  #Hours  	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Extreme Heat	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	V Strong Heat	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	Strong Heat	     	     	     	     	     	     	    5	   15	     	     	     	     	
+ 	Moderate Heat	     	     	     	     	     	   24	   49	   55	     	     	     	     	
+ 	Slight Heat	     	     	     	     	     	   27	   49	   48	    5	     	     	     	
+ 	Comfort	    2	   24	   82	  318	  426	  623	  580	  566	  539	  302	   24	     	
+ 	Slight Cold	  118	  222	  271	  219	  220	   46	   61	   51	  164	  331	  433	   89	
+ 	Moderate Cold	  441	  342	  359	  158	   98	     	     	    9	   12	  111	  242	  543	
+ 	Strong Cold	  183	   69	   32	   25	     	     	     	     	     	     	   21	  112	
+ 	V Strong Cold	     	   15	     	     	     	     	     	     	     	     	     	     	
+ 	Extreme Cold	     	     	     	     	     	     	     	     	     	     	     	     	
+
+   -     0 annual Extreme Heat Stress hours [>46]
+   -     0 annual Very Strong Heat Stress hours [38,46]
+   -    20 annual Strong Heat Stress hours [32,38]
+   -   128 annual Moderate Heat Stress hours [28,32]
+   -   129 annual Slight Heat Stress hours [26,28]
+   -  3486 annual Comfort [no thermal Heat Stress] hours [9,26]
+   -  2225 annual Slight Cold Stress hours [0,9]
+   -  2315 annual Moderate Cold Stress hours [-13,0]
+   -   442 annual Strong Cold Stress hours [-27,-13]
+   -    15 annual Very Strong Cold Stress hours [-40,-27]
+   -     0 annual Extreme Cold Stress hours [<-40]
+
+ - Monthly Wind Direction {Interval 11.25 deg from displayed deg) [%]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	N (0)      	    5	    6	    5	    7	    4	    6	    3	    3	    5	    3	    2	    2	
+ 	ENE (22.5) 	    1	    6	    4	    4	    4	    5	    3	    2	    1	    3	    2	    1	
+ 	NE (45)    	    2	    6	    2	    2	    3	    4	    2	    2	    1	    3	    2	    1	
+ 	ENE (67.5) 	    3	    5	    2	    2	    3	    4	    3	    3	    2	    2	    1	    1	
+ 	E (90)     	    8	   10	    4	    6	    9	    4	    5	    9	    3	    3	    3	    2	
+ 	ESE (112.5)	    8	   10	    9	    6	   12	    2	    4	    4	    3	   10	    7	    1	
+ 	SE (135)   	   12	    7	   13	    9	    8	    4	    3	    4	    9	   20	   20	    4	
+ 	SSE (157.5)	    3	    5	    6	    9	    6	    3	    4	    5	   10	    7	   13	    8	
+ 	S (180)    	    2	    4	    5	    4	    2	    3	    3	    6	    5	    5	    6	    5	
+ 	SSW (202.5)	    3	    3	    2	    3	    1	    2	    2	    3	    2	    2	    5	    2	
+ 	SW (225)   	    2	    1	    3	    3	    1	    2	    2	    4	    1	    2	    5	    3	
+ 	WSW (247.5)	    6	    1	    4	    5	    1	    4	    4	    5	    2	    3	    6	    4	
+ 	W (270)    	   18	    7	    9	   12	   20	   26	   35	   26	   14	   11	   12	   22	
+ 	WNW (292.5)	   13	    9	   10	    7	   13	   18	   14	   13	   16	   13	    9	   27	
+ 	NW (315)   	    7	   11	   11	   10	    7	    9	    8	    7	   13	    7	    5	   14	
+ 	NNW (337.5)	    7	    7	   11	   10	    6	    4	    5	    4	   12	    5	    2	    2	
+
+ - Monthly Statistics for Wind Speed [m/s]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Maximum 	10.0 	11.0 	12.0 	8.0  	12.0 	12.0 	12.0 	13.0 	8.0  	9.0  	10.0 	14.0 	
+ 	 Day:Hour 	 1:20	 4:06	18:05	13:05	24:23	18:11	20:22	 7:09	28:08	18:05	11:02	23:23	
+
+ 	Minimum 	0.0  	0.0  	0.0  	0.0  	1.0  	1.0  	1.0  	0.0  	0.0  	1.0  	0.0  	1.0  	
+ 	 Day:Hour 	 4:08	24:05	12:02	 6:23	 1:07	 2:10	 3:24	 1:18	27:05	 1:08	20:02	 1:10	
+
+ 	Daily Avg	3.6  	2.9  	3.4  	3.2  	4.1  	3.1  	3.5  	3.0  	3.3  	3.1  	3.2  	4.4  	
+
+   - Maximum Wind Speed of  14.0 m/s on Dec 23
+   - Minimum Wind Speed of   0.0 m/s on Jan  4
+
+ - Average Hourly Statistics for Wind Speed [m/s]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	  3.2	  2.8	  2.9	  2.9	  3.9	  2.7	  3.2	  3.0	  3.3	  2.7	  2.8	  4.0	
+ 	 1:01- 2:00	  3.5	  3.1	  2.8	  2.9	  3.8	  2.7	  2.9	  2.8	  3.2	  2.4	  2.7	  3.8	
+ 	 2:01- 3:00	  3.5	  3.3	  2.9	  2.9	  3.6	  2.7	  2.8	  2.7	  3.1	  2.5	  2.9	  3.8	
+ 	 3:01- 4:00	  3.5	  2.9	  2.9	  2.8	  3.6	  2.7	  3.0	  2.7	  3.0	  2.6	  3.2	  3.8	
+ 	 4:01- 5:00	  3.5	  2.6	  3.0	  2.8	  3.3	  2.5	  3.0	  2.4	  2.9	  2.7	  3.4	  3.8	
+ 	 5:01- 6:00	  3.5	  2.6	  2.9	  2.8	  3.4	  2.4	  3.1	  2.2	  3.0	  2.7	  3.3	  3.9	
+ 	 6:01- 7:00	  3.5	  2.8	  2.9	  2.9	  3.4	  2.8	  3.2	  2.0	  3.1	  2.6	  3.1	  3.9	
+ 	 7:01- 8:00	  3.5	  2.8	  2.9	  2.9	  3.6	  3.2	  3.4	  2.2	  3.1	  2.5	  3.0	  4.0	
+ 	 8:01- 9:00	  3.6	  2.7	  3.2	  3.1	  3.8	  3.4	  3.7	  2.7	  3.2	  2.8	  3.1	  4.1	
+ 	 9:01-10:00	  3.8	  2.8	  3.5	  3.3	  4.2	  2.8	  3.8	  3.0	  3.3	  3.1	  3.2	  4.3	
+ 	10:01-11:00	  3.9	  3.2	  3.8	  3.5	  4.4	  3.5	  3.8	  3.0	  3.4	  3.3	  3.3	  4.4	
+ 	11:01-12:00	  3.9	  3.3	  4.0	  3.6	  4.6	  3.5	  3.8	  3.2	  3.4	  3.5	  3.4	  4.8	
+ 	12:01-13:00	  4.0	  3.4	  4.1	  3.7	  4.3	  3.5	  4.1	  3.5	  3.5	  3.6	  3.5	  5.0	
+ 	13:01-14:00	  4.0	  3.4	  4.2	  3.8	  4.7	  3.7	  4.2	  3.5	  3.5	  3.8	  3.6	  5.3	
+ 	14:01-15:00	  3.8	  3.2	  4.2	  3.9	  4.7	  3.9	  3.8	  3.5	  3.5	  3.7	  3.5	  5.3	
+ 	15:01-16:00	  3.6	  3.1	  4.2	  4.0	  4.8	  3.8	  4.1	  3.7	  3.5	  3.6	  3.4	  5.0	
+ 	16:01-17:00	  3.5	  3.3	  4.2	  4.2	  4.8	  3.6	  3.9	  3.7	  3.6	  3.6	  3.3	  4.9	
+ 	17:01-18:00	  3.5	  2.8	  3.9	  3.8	  4.7	  3.7	  3.8	  3.6	  3.5	  3.4	  3.3	  4.7	
+ 	18:01-19:00	  3.6	  2.9	  3.6	  3.5	  4.2	  3.4	  3.6	  3.2	  3.4	  3.2	  3.2	  4.5	
+ 	19:01-20:00	  3.6	  2.8	  3.4	  3.1	  4.2	  3.3	  3.5	  3.3	  3.4	  3.0	  3.2	  4.4	
+ 	20:01-21:00	  3.7	  2.5	  3.3	  3.0	  3.7	  3.0	  3.4	  3.2	  3.4	  3.0	  3.2	  4.4	
+ 	21:01-22:00	  3.7	  2.5	  3.2	  2.9	  4.0	  2.7	  3.5	  3.4	  3.4	  3.1	  3.1	  4.3	
+ 	22:01-23:00	  3.7	  2.5	  3.1	  2.8	  4.0	  3.0	  3.6	  3.1	  3.5	  3.2	  3.0	  4.2	
+ 	23:01-24:00	  3.5	  2.9	  3.0	  2.8	  3.9	  2.6	  3.2	  2.9	  3.3	  2.9	  2.9	  4.0	
+ 	 Max Hour  	  14 	  13 	  14 	  17 	  17 	  15 	  14 	  17 	  17 	  14 	  14 	  14 	
+ 	 Min Hour  	   1 	  21 	   2 	   5 	   5 	   6 	   3 	   7 	   5 	   2 	   2 	   4 	
+
+ - Average Hourly Statistics for Wind Direction [Degrees] {N=0,E=90,S=180,W=270}
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	  224	  205	  204	  226	  209	  249	  236	  224	  250	  223	  215	  239	
+ 	 1:01- 2:00	  215	  194	  232	  224	  205	  223	  247	  257	  247	  206	  217	  242	
+ 	 2:01- 3:00	  234	  173	  219	  223	  194	  216	  237	  237	  251	  234	  195	  253	
+ 	 3:01- 4:00	  225	  204	  229	  214	  209	  232	  257	  246	  252	  224	  207	  253	
+ 	 4:01- 5:00	  206	  210	  205	  240	  195	  219	  258	  245	  246	  177	  207	  261	
+ 	 5:01- 6:00	  221	  206	  215	  234	  194	  227	  245	  263	  258	  195	  201	  249	
+ 	 6:01- 7:00	  208	  205	  212	  248	  202	  223	  242	  217	  248	  210	  215	  251	
+ 	 7:01- 8:00	  200	  185	  203	  198	  189	  220	  201	  199	  235	  171	  196	  245	
+ 	 8:01- 9:00	  211	  192	  199	  213	  201	  218	  211	  186	  239	  193	  204	  257	
+ 	 9:01-10:00	  209	  169	  195	  200	  206	  207	  219	  169	  246	  200	  203	  247	
+ 	10:01-11:00	  209	  172	  176	  200	  205	  201	  209	  180	  224	  186	  175	  253	
+ 	11:01-12:00	  227	  141	  183	  213	  197	  208	  219	  206	  224	  202	  198	  258	
+ 	12:01-13:00	  228	  145	  208	  210	  209	  205	  223	  191	  226	  184	  197	  260	
+ 	13:01-14:00	  195	  173	  195	  214	  204	  209	  218	  208	  210	  188	  180	  244	
+ 	14:01-15:00	  220	  158	  210	  212	  198	  194	  208	  196	  227	  182	  185	  249	
+ 	15:01-16:00	  217	  168	  212	  213	  207	  220	  232	  204	  238	  178	  171	  247	
+ 	16:01-17:00	  207	  150	  209	  199	  175	  227	  234	  205	  222	  176	  196	  244	
+ 	17:01-18:00	  217	  206	  198	  179	  191	  228	  237	  209	  222	  177	  166	  242	
+ 	18:01-19:00	  217	  177	  212	  154	  206	  212	  250	  231	  228	  175	  154	  240	
+ 	19:01-20:00	  212	  189	  230	  196	  204	  222	  238	  227	  256	  210	  202	  255	
+ 	20:01-21:00	  205	  185	  221	  212	  198	  224	  243	  237	  239	  187	  178	  236	
+ 	21:01-22:00	  209	  198	  215	  212	  209	  245	  246	  251	  239	  188	  180	  256	
+ 	22:01-23:00	  221	  166	  239	  237	  217	  265	  243	  242	  260	  206	  218	  239	
+ 	23:01-24:00	  211	  214	  210	  221	  209	  252	  224	  225	  253	  211	  214	  252	
+ 	 Max Hour  	   3 	  24 	  23 	   7 	  23 	  23 	   5 	   6 	  23 	   3 	  23 	   5 	
+ 	 Min Hour  	  14 	  12 	  11 	  19 	  17 	  15 	   8 	  10 	  14 	   8 	  19 	  21 	
+
+ - Wind Frequency (m/s) by Direction {Interval 11.25 deg from displayed deg) [%]
+ 	           	<=.5 	<=2  	<=4  	<=6  	<=8  	<=10 	<=12 	<=14 	<=16 	<=18 	>18  	Total	
+ 	N (0)      	  0.0	  1.9	  1.7	  0.5	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  4.2	
+ 	ENE (22.5) 	  0.0	  1.7	  1.0	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  2.9	
+ 	NE (45)    	  0.0	  1.8	  0.7	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  2.5	
+ 	ENE (67.5) 	  0.0	  2.1	  0.5	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  2.7	
+ 	E (90)     	  0.0	  3.2	  2.2	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  5.6	
+ 	ESE (112.5)	  0.0	  2.7	  3.1	  0.5	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  6.4	
+ 	SE (135)   	  0.1	  3.0	  3.9	  2.2	  0.4	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  9.6	
+ 	SSE (157.5)	  0.0	  2.4	  2.8	  1.1	  0.3	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  6.6	
+ 	S (180)    	  0.0	  2.1	  1.4	  0.4	  0.2	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  4.1	
+ 	SSW (202.5)	  0.0	  1.4	  0.8	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  2.4	
+ 	SW (225)   	  0.1	  1.7	  0.7	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  2.6	
+ 	WSW (247.5)	  0.0	  2.1	  1.2	  0.4	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  3.9	
+ 	W (270)    	  0.1	  3.5	  5.7	  4.7	  2.6	  0.9	  0.4	  0.1	  0.0	  0.0	  0.0	 17.9	
+ 	WNW (292.5)	  0.1	  2.6	  4.6	  4.5	  1.3	  0.4	  0.1	  0.0	  0.0	  0.0	  0.0	 13.5	
+ 	NW (315)   	  0.1	  1.8	  3.7	  2.6	  0.7	  0.1	  0.0	  0.0	  0.0	  0.0	  0.0	  9.0	
+ 	NNW (337.5)	  0.1	  1.7	  2.8	  1.6	  0.2	  0.0	  0.0	  0.0	  0.0	  0.0	  0.0	  6.3	
+
+ 	  Total    	  0.7	 35.7	 36.8	 18.9	  5.7	  1.6	  0.5	  0.1	  0.0	  0.0	  0.0	100.0	
+
+ - Monthly Statistics for Liquid Precipitation [mm]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	  Total   	31   	33   	34   	37   	89   	76   	60   	82   	76   	37   	49   	36   	
+ 	Max Hourly	1    	2    	1    	2    	3    	3    	4    	3    	3    	2    	1    	2    	
+
+    -    640 annual liquid precipitation
+
+ - Monthly Statistics for Snow Depth [cm]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Average 	1    	0    	0    	0    	0    	0    	0    	0    	0    	0    	0    	0    	
+ 	Max Hourly	11   	6    	0    	7    	0    	0    	0    	0    	0    	0    	1    	6    	
+
+ - Monthly Statistics for Albedo []
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Average 	0.190	0.153	0.143	0.184	0.176	0.179	0.170	0.162	0.149	0.137	0.126	0.148	
+
+ - Monthly Statistics for Solar Radiation  (Direct Normal, Diffuse, Global Horizontal) [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Direct Avg 	1571 	2796 	4348 	4588 	5112 	5619 	5599 	4882 	4066 	3020 	1972 	1657 	
+
+ 	Direct Max 	3276 	5897 	7724 	8737 	9122 	9500 	8516 	8663 	7498 	6728 	4366 	3748 	
+ 	    Day    	  17 	  15 	  29 	  15 	  23 	   8 	  31 	  14 	   8 	   4 	  15 	   7 	
+
+ 	Diffuse Avg	627  	873  	1265 	1826 	2077 	2168 	1966 	1658 	1368 	925  	649  	510  	
+
+ 	Global Avg 	1083 	1976 	3437 	4611 	5368 	6019 	5750 	4649 	3573 	2252 	1266 	971  	
+
+ - Maximum Direct Normal Solar of  9500 Wh/m² on Jun  8
+
+ - Global Horizontal Solar Radiation  1248 kWh/m²-yr
+ - Direct Normal Solar Radiation  1377 kWh/m²-yr
+ - Diffuse Horizontal Solar Radiation   484 kWh/m²-yr
+
+ - Average Hourly Statistics for Direct Normal Solar Radiation [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 1:01- 2:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 2:01- 3:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 3:01- 4:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 4:01- 5:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 5:01- 6:00	    0	    0	    0	   10	  111	  167	  124	   24	    0	    0	    0	    0	
+ 	 6:01- 7:00	    0	    0	   19	  182	  259	  272	  270	  222	   78	    0	    0	    0	
+ 	 7:01- 8:00	    0	   17	  209	  316	  355	  370	  371	  323	  245	  113	    4	    0	
+ 	 8:01- 9:00	   39	  174	  370	  422	  416	  435	  423	  392	  331	  225	  120	   52	
+ 	 9:01-10:00	  162	  288	  465	  482	  446	  485	  459	  455	  397	  304	  213	  181	
+ 	10:01-11:00	  221	  340	  508	  493	  452	  524	  492	  476	  434	  359	  270	  257	
+ 	11:01-12:00	  260	  368	  519	  479	  438	  526	  522	  466	  464	  402	  309	  300	
+ 	12:01-13:00	  270	  398	  517	  462	  424	  504	  551	  460	  474	  411	  320	  315	
+ 	13:01-14:00	  244	  389	  490	  431	  440	  485	  550	  460	  453	  401	  305	  299	
+ 	14:01-15:00	  209	  351	  449	  387	  445	  479	  503	  446	  414	  373	  262	  241	
+ 	15:01-16:00	  166	  294	  392	  349	  421	  441	  434	  403	  355	  308	  169	   13	
+ 	16:01-17:00	    0	  177	  306	  316	  379	  379	  373	  353	  293	  124	    0	    0	
+ 	17:01-18:00	    0	    0	  106	  260	  316	  318	  306	  289	  129	    0	    0	    0	
+ 	18:01-19:00	    0	    0	    0	    0	  210	  235	  221	  112	    0	    0	    0	    0	
+ 	19:01-20:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	20:01-21:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	21:01-22:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	22:01-23:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	23:01-24:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 Max Hour*	  13 	  13 	  12 	  11*	  11*	  12 	  13 	  11*	  13 	  13 	  13 	  13 	
+ 	 Min Hour  	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	
+
+ - Average Hourly Statistics for Diffuse Horizontal Solar Radiation [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 1:01- 2:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 2:01- 3:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 3:01- 4:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 4:01- 5:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 5:01- 6:00	    0	    0	    0	    2	   28	   40	   30	    5	    0	    0	    0	    0	
+ 	 6:01- 7:00	    0	    0	    3	   42	   68	   81	   70	   44	   19	    0	    0	    0	
+ 	 7:01- 8:00	    0	    3	   39	   86	  105	  116	  103	   85	   62	   27	    1	    0	
+ 	 8:01- 9:00	   11	   37	   78	  125	  138	  143	  133	  118	   99	   64	   33	   11	
+ 	 9:01-10:00	   49	   74	  107	  159	  171	  167	  159	  143	  129	   97	   68	   45	
+ 	10:01-11:00	   82	  106	  134	  188	  197	  187	  182	  163	  152	  118	   96	   73	
+ 	11:01-12:00	  104	  127	  154	  210	  218	  204	  196	  175	  164	  128	  108	   91	
+ 	12:01-13:00	  111	  134	  162	  218	  231	  217	  194	  180	  168	  131	  108	   95	
+ 	13:01-14:00	  105	  129	  164	  214	  224	  218	  187	  175	  162	  122	  100	   86	
+ 	14:01-15:00	   87	  112	  152	  193	  203	  209	  179	  164	  145	  105	   77	   66	
+ 	15:01-16:00	   55	   85	  126	  159	  174	  190	  167	  148	  120	   79	   44	   35	
+ 	16:01-17:00	   21	   50	   90	  117	  139	  160	  144	  122	   86	   43	   14	    8	
+ 	17:01-18:00	    2	   16	   45	   74	  101	  120	  112	   84	   47	   12	    1	    0	
+ 	18:01-19:00	    0	    1	   11	   32	   59	   77	   72	   41	   14	    0	    0	    0	
+ 	19:01-20:00	    0	    0	    0	    6	   20	   34	   31	   10	    1	    0	    0	    0	
+ 	20:01-21:00	    0	    0	    0	    0	    2	    6	    5	    0	    0	    0	    0	    0	
+ 	21:01-22:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	22:01-23:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	23:01-24:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 Max Hour  	  13 	  13 	  14 	  13 	  13 	  14 	  12 	  13 	  13 	  13 	  13 	  13 	
+ 	 Min Hour  	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	
+
+ - Average Hourly Statistics for Global Horizontal Solar Radiation [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 1:01- 2:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 2:01- 3:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 3:01- 4:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 4:01- 5:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 5:01- 6:00	    0	    0	    0	    3	   49	   68	   52	    8	    0	    0	    0	    0	
+ 	 6:01- 7:00	    0	    0	    5	   79	  142	  168	  147	   90	   32	    0	    0	    0	
+ 	 7:01- 8:00	    0	    5	   82	  194	  259	  291	  265	  199	  123	   48	    2	    0	
+ 	 8:01- 9:00	   16	   70	  194	  331	  379	  409	  377	  315	  232	  128	   54	   17	
+ 	 9:01-10:00	   78	  158	  314	  453	  483	  523	  484	  430	  338	  219	  121	   76	
+ 	10:01-11:00	  142	  239	  412	  538	  556	  619	  577	  509	  422	  293	  185	  138	
+ 	11:01-12:00	  189	  297	  472	  580	  590	  668	  647	  544	  480	  343	  224	  181	
+ 	12:01-13:00	  206	  329	  493	  583	  599	  670	  682	  554	  496	  354	  230	  194	
+ 	13:01-14:00	  187	  314	  467	  544	  593	  642	  663	  537	  463	  324	  205	  173	
+ 	14:01-15:00	  145	  260	  402	  463	  546	  598	  584	  487	  392	  264	  148	  121	
+ 	15:01-16:00	   88	  183	  305	  365	  456	  507	  474	  399	  295	  177	   77	   57	
+ 	16:01-17:00	   31	   94	  191	  260	  344	  384	  361	  296	  190	   84	   21	   13	
+ 	17:01-18:00	    3	   27	   83	  153	  225	  262	  246	  185	   89	   19	    1	    0	
+ 	18:01-19:00	    0	    1	   17	   58	  112	  147	  136	   79	   21	    1	    0	    0	
+ 	19:01-20:00	    0	    0	    0	    8	   32	   55	   49	   16	    1	    0	    0	    0	
+ 	20:01-21:00	    0	    0	    0	    0	    2	    9	    7	    0	    0	    0	    0	    0	
+ 	21:01-22:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	22:01-23:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	23:01-24:00	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	    0	
+ 	 Max Hour  	  13 	  13 	  13 	  13 	  13 	  13 	  13 	  13 	  13 	  13 	  13 	  13 	
+ 	 Min Hour  	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	   1 	
+
+ - Monthly Sunshine/Daylight (Daily Average) [hours]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	  Sunshine 	  1.6	  2.8	  4.3	  4.6	  5.1	  5.6	  5.6	  4.9	  4.1	  3.0	  2.0	  1.7	
+ 	  Daylight 	  8.8	 10.2	 11.9	 13.6	 15.2	 16.0	 15.7	 14.3	 12.6	 10.9	  9.3	  8.4	
+
+ - Estimated Sunshine Hours per year  1431
+
+ - Monthly Statistics for Horizontal Infrared Radiation Intensity from Sky [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	IR Sky Avg 	6492 	6605 	6529 	7320 	7791 	8393 	8665 	8834 	8087 	7566 	7120 	6531 	
+
+ - Average Hourly Statistics for Horizontal Infrared Radiation Intensity from Sky [Wh/m²]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	  275	  280	  271	  303	  326	  354	  363	  370	  341	  321	  304	  280	
+ 	 1:01- 2:00	  274	  281	  268	  303	  328	  353	  361	  369	  338	  319	  303	  278	
+ 	 2:01- 3:00	  275	  283	  269	  300	  324	  349	  359	  366	  337	  319	  305	  278	
+ 	 3:01- 4:00	  274	  281	  268	  298	  323	  349	  357	  366	  336	  320	  304	  280	
+ 	 4:01- 5:00	  275	  284	  269	  298	  323	  347	  355	  364	  336	  322	  303	  283	
+ 	 5:01- 6:00	  275	  283	  268	  296	  320	  347	  353	  364	  332	  321	  305	  285	
+ 	 6:01- 7:00	  279	  285	  268	  298	  321	  348	  356	  364	  333	  322	  304	  286	
+ 	 7:01- 8:00	  279	  281	  267	  299	  323	  352	  360	  367	  335	  321	  306	  282	
+ 	 8:01- 9:00	  280	  281	  273	  304	  330	  356	  366	  373	  344	  326	  306	  280	
+ 	 9:01-10:00	  282	  282	  277	  308	  334	  362	  374	  377	  349	  329	  308	  280	
+ 	10:01-11:00	  285	  285	  282	  315	  341	  364	  376	  383	  352	  329	  308	  280	
+ 	11:01-12:00	  286	  289	  288	  324	  345	  370	  381	  390	  356	  333	  310	  281	
+ 	12:01-13:00	  289	  290	  293	  330	  351	  373	  384	  396	  360	  336	  312	  283	
+ 	13:01-14:00	  290	  291	  295	  334	  355	  377	  386	  398	  364	  338	  312	  284	
+ 	14:01-15:00	  292	  294	  298	  337	  353	  379	  389	  399	  367	  338	  314	  285	
+ 	15:01-16:00	  291	  294	  302	  340	  352	  376	  393	  401	  367	  340	  314	  285	
+ 	16:01-17:00	  285	  296	  302	  339	  350	  377	  393	  398	  367	  334	  310	  282	
+ 	17:01-18:00	  276	  292	  300	  335	  348	  376	  391	  395	  363	  330	  305	  280	
+ 	18:01-19:00	  274	  287	  293	  328	  343	  372	  387	  392	  358	  324	  302	  281	
+ 	19:01-20:00	  273	  284	  287	  324	  338	  368	  384	  388	  352	  321	  303	  281	
+ 	20:01-21:00	  275	  282	  280	  317	  333	  363	  375	  381	  349	  320	  305	  277	
+ 	21:01-22:00	  274	  282	  279	  314	  332	  358	  370	  377	  345	  318	  308	  279	
+ 	22:01-23:00	  273	  282	  276	  310	  330	  357	  368	  372	  344	  317	  308	  279	
+ 	23:01-24:00	  275	  281	  275	  307	  330	  355	  366	  370	  342	  318	  308	  280	
+ 	 Max Hour*	  15 	  17 	  16 	  16 	  14 	  15 	  17 	  16 	  16 	  16 	  16 	   7 	
+ 	 Min Hour  	  20 	   1 	   8 	   6 	   6 	   6 	   6 	   6 	   6 	  23 	  19 	  21 	
+
+ - Monthly Statistics for Illuminance  (Direct Normal, Diffuse, Global Horizontal) [kLux]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Direct Avg 	164  	290  	448  	470  	507  	544  	547  	491  	418  	317  	207  	188  	
+
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Diffuse Avg 	84   	112  	164  	233  	271  	291  	267  	223  	183  	125  	85   	69   	
+
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	Global Avg 	122  	216  	374  	505  	587  	660  	632  	518  	398  	250  	141  	109  	
+
+ - Monthly Statistics for Zenith Luminance [kCD/m²] **
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	ZenLum Avg 	47   	50   	59   	70   	79   	77   	75   	65   	62   	53   	46   	43   	
+ 	**Missed Hrs 	    8	   11	   21	   23	   16	   19	    8	   17	    9	    5	    4	    1	
+
+ - Average Hourly Statistics for Total Sky Cover [%]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	   78	   66	   45	   55	   62	   63	   54	   61	   64	   74	   89	   70	
+ 	 1:01- 2:00	   82	   73	   41	   54	   55	   63	   51	   56	   53	   73	   75	   68	
+ 	 2:01- 3:00	   77	   73	   47	   63	   64	   70	   62	   66	   71	   80	   89	   66	
+ 	 3:01- 4:00	   78	   75	   55	   62	   64	   64	   60	   67	   73	   82	   89	   63	
+ 	 4:01- 5:00	   85	   75	   40	   62	   63	   63	   59	   66	   55	   78	   78	   65	
+ 	 5:01- 6:00	   76	   78	   62	   70	   65	   59	   59	   67	   69	   90	   86	   67	
+ 	 6:01- 7:00	   77	   78	   64	   63	   64	   64	   56	   55	   69	   89	   87	   68	
+ 	 7:01- 8:00	   85	   75	   57	   67	   61	   66	   55	   60	   67	   76	   84	   74	
+ 	 8:01- 9:00	   80	   72	   57	   57	   61	   64	   56	   61	   67	   81	   85	   68	
+ 	 9:01-10:00	   78	   72	   49	   47	   67	   62	   55	   59	   56	   77	   81	   65	
+ 	10:01-11:00	   81	   68	   57	   62	   66	   62	   60	   60	   65	   70	   85	   74	
+ 	11:01-12:00	   75	   69	   38	   39	   69	   64	   61	   60	   48	   62	   77	   57	
+ 	12:01-13:00	   68	   63	   37	   34	   66	   66	   62	   62	   43	   59	   71	   53	
+ 	13:01-14:00	   83	   66	   59	   70	   69	   61	   66	   55	   61	   68	   76	   75	
+ 	14:01-15:00	   65	   66	   28	   35	   71	   57	   63	   55	   40	   55	   65	   54	
+ 	15:01-16:00	   66	   66	   28	   30	   66	   61	   64	   55	   39	   48	   63	   52	
+ 	16:01-17:00	   85	   64	   60	   71	   66	   60	   65	   55	   60	   72	   76	   77	
+ 	17:01-18:00	   71	   64	   30	   32	   62	   58	   68	   55	   42	   57	   74	   56	
+ 	18:01-19:00	   70	   64	   33	   35	   61	   61	   68	   64	   47	   64	   77	   62	
+ 	19:01-20:00	   83	   64	   53	   66	   65	   58	   68	   63	   59	   55	   75	   71	
+ 	20:01-21:00	   71	   62	   37	   40	   69	   55	   66	   62	   55	   70	   76	   63	
+ 	21:01-22:00	   72	   70	   38	   48	   66	   52	   57	   59	   56	   71	   76	   62	
+ 	22:01-23:00	   80	   68	   36	   58	   64	   48	   53	   53	   53	   57	   75	   76	
+ 	23:01-24:00	   75	   60	   39	   56	   61	   62	   53	   60	   62	   73	   82	   70	
+ 	 Max Hour  	   8 	   7 	   7 	  17 	  15 	   3 	  20 	   4 	   4 	   6 	   1 	  17 	
+ 	 Min Hour  	  15 	  24 	  16 	  16 	   2 	  23 	   2 	  23 	  16 	  16 	  16 	  16 	
+
+ - Average Hourly Statistics for Opaque Sky Cover [%]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	 0:01- 1:00	   81	   74	   58	   64	   69	   70	   57	   68	   72	   81	   89	   71	
+ 	 1:01- 2:00	   82	   80	   41	   54	   55	   65	   51	   65	   53	   80	   75	   68	
+ 	 2:01- 3:00	   79	   77	   63	   72	   75	   76	   63	   74	   78	   85	   89	   70	
+ 	 3:01- 4:00	   78	   79	   67	   74	   64	   66	   63	   76	   81	   89	   89	   69	
+ 	 4:01- 5:00	   85	   80	   40	   63	   63	   66	   65	   78	   55	   80	   78	   69	
+ 	 5:01- 6:00	   79	   81	   72	   76	   65	   59	   66	   81	   83	   92	   86	   70	
+ 	 6:01- 7:00	   79	   80	   72	   73	   64	   64	   56	   61	   83	   92	   87	   72	
+ 	 7:01- 8:00	   85	   79	   57	   67	   61	   66	   55	   65	   67	   79	   84	   74	
+ 	 8:01- 9:00	   79	   74	   64	   62	   61	   64	   56	   64	   74	   85	   85	   70	
+ 	 9:01-10:00	   78	   74	   55	   52	   67	   62	   55	   63	   66	   77	   82	   66	
+ 	10:01-11:00	   81	   68	   57	   62	   66	   62	   60	   64	   65	   70	   85	   74	
+ 	11:01-12:00	   73	   72	   42	   41	   69	   64	   61	   60	   52	   65	   76	   59	
+ 	12:01-13:00	   68	   66	   37	   36	   66	   66	   62	   60	   45	   58	   74	   54	
+ 	13:01-14:00	   83	   66	   59	   70	   69	   61	   66	   56	   61	   68	   78	   75	
+ 	14:01-15:00	   65	   70	   29	   31	   71	   57	   63	   55	   40	   53	   70	   56	
+ 	15:01-16:00	   66	   69	   28	   29	   66	   61	   64	   54	   40	   52	   72	   55	
+ 	16:01-17:00	   85	   68	   60	   71	   66	   60	   65	   56	   60	   72	   76	   77	
+ 	17:01-18:00	   72	   68	   30	   33	   62	   58	   68	   55	   43	   58	   75	   59	
+ 	18:01-19:00	   73	   70	   33	   37	   61	   61	   68	   61	   48	   65	   79	   66	
+ 	19:01-20:00	   83	   73	   53	   66	   65	   59	   68	   62	   59	   58	   75	   71	
+ 	20:01-21:00	   75	   78	   42	   46	   69	   55	   66	   62	   57	   74	   82	   69	
+ 	21:01-22:00	   76	   86	   48	   51	   66	   53	   57	   62	   61	   78	   84	   70	
+ 	22:01-23:00	   80	   84	   38	   58	   64	   48	   53	   55	   53	   69	   75	   76	
+ 	23:01-24:00	   78	   73	   54	   60	   65	   68	   54	   65	   68	   82	   86	   70	
+ 	 Max Hour  	   8 	  22 	   6 	   6 	   3 	   3 	  20 	   6 	   6 	   6 	   1 	  17 	
+ 	 Min Hour  	  15 	  13 	  16 	  16 	   2 	  23 	   2 	  16 	  16 	  16 	  15 	  13 	
+
+ - Monthly Calculated "undisturbed" Ground Temperatures** [C]
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	   0.5 m  	  6.1	  2.8	  1.9	  2.7	  7.1	 12.0	 16.7	 20.0	 21.0	 19.4	 15.6	 10.8	
+ 	   2.0 m  	  9.0	  5.9	  4.5	  4.4	  6.8	 10.1	 13.8	 16.9	 18.5	 18.2	 16.0	 12.7	
+ 	   4.0 m  	 10.9	  8.5	  7.1	  6.6	  7.5	  9.5	 11.9	 14.3	 15.9	 16.3	 15.4	 13.4	
+
+   - **These ground temperatures should NOT BE USED in the GroundTemperatures object to compute building floor losses.
+   -   The temperatures for 0.5 m depth can be used for GroundTemperatures:Surface.
+   -   The temperatures for 4.0 m depth can be used for GroundTemperatures:Deep.
+   -   Calculations use a standard soil diffusivity of 2.3225760E-03 {m**2/day}
+
+ - Heating/Cooling Degree Days calculated from this weather file.
+ - Heating/Cooling Degree Days from design conditions shown earlier in this report.
+ - Monthly Weather File Heating/Cooling Degree Days []
+ 	           	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec	
+ 	HDD base 10C	  283	  211	  126	   57	    2	    0	    0	    0	    0	   18	  108	  216	
+ 	HDD base 18C	  529	  435	  365	  196	  100	    4	    4	   13	   59	  213	  344	  464	
+
+ 	CDD base 10C	    1	    0	    9	  106	  167	  299	  373	  358	  205	   53	    4	    0	
+ 	CDD base 18C	    0	    0	    0	    5	   17	   64	  129	  122	   24	    0	    0	    0	
+
+
+    - 1575 annual (wthr file) cooling degree-days (10C baseline)
+    - 1020 annual (wthr file) heating degree-days (10C baseline)
+
+    -  361 annual (wthr file) cooling degree-days (18C baseline)
+    - 2726 annual (wthr file) heating degree-days (18C baseline)
+
+ - Psychrometric Chart Data rows=Dewpoint - columns=DryBulb [%]
+ 	           	<=-10	<=-5 	 <=0 	 <=5 	<=10 	<=15 	<=20 	<=25 	<=30 	<=35 	<=40 	>40  	
+ 	 >30       	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	 <=30      	     	     	     	     	     	     	     	     	     	     	     	     	
+ 	 <=25      	     	     	     	     	     	     	     	  0.1	  0.1	  0.1	     	     	
+ 	 <=20      	     	     	     	     	     	     	  2.5	  4.2	  2.3	  0.8	     	     	
+ 	 <=15      	     	     	     	     	     	  5.4	 11.9	  5.8	  2.1	  0.5	     	     	
+ 	 <=10      	     	     	     	     	  5.1	  9.5	  3.5	  1.9	  0.1	     	     	     	
+ 	 <=5       	     	     	     	 10.4	  7.5	  3.3	  1.2	  0.2	     	     	     	     	
+ 	 <=0       	     	     	  3.2	 10.2	  1.9	  0.3	  0.1	     	     	     	     	     	
+ 	 <=-5      	     	  0.5	  3.3	  1.0	  0.1	     	     	     	     	     	     	     	
+ 	 <=-10     	     	  0.4	  0.3	  0.1	     	     	     	     	     	     	     	     	
+
+ - Climate type "Cfb" (Köppen classification)**
+ - Marine west coastal (warm summer, mild winter, rain all year, lat. 35-60°N)
+ -  Unbearably humid periods in summer, but passive cooling is possible
+ - **Note that the Köppen classification shown here is derived from the ASHRAE design condition data.
+ -   It "should" be indicative of the long term climate for this location.
+
+ - Climate Zone "4A" (ASHRAE Standard 169-2021)
+ - Mixed - Humid, Probable Köppen classification=Cfa/Dfa, Humid Subtropical/Humid Continental (Warm Summer)
+ - **Note that the ASHRAE Climate Zone shown here is listed in the ASHRAE design condition data.
+ -   It "should" be indicative of the long term climate for this location.
+
+ - Period for Design Conditions= 99-23 Grade for Location= A
+
+
+ - Typical/Extreme Period Determination
+
+ - Summer is Jun:Aug
+     Extreme Summer Week (nearest maximum temperature for summer)
+     Extreme Hot Week Period selected: Aug 17:Aug 23, Maximum Temp=  35.20C, Deviation=| 9.754|C
+     Typical Summer Week (nearest average temperature for summer)
+     Typical Week Period selected: Jun 29:Jul  5, Average Temp=  21.20C, Deviation=| 0.072|C
+
+ - Winter is Dec:Feb
+     Extreme Winter Week (nearest minimum temperature for winter)
+     Extreme Cold Week Period selected: Feb 10:Feb 16, Minimum Temp=  -9.40C, Deviation=| 6.412|C
+     Typical Winter Week (nearest average temperature for winter)
+     Typical Week Period selected: Dec 15:Dec 21, Average Temp=   2.14C, Deviation=| 0.425|C
+
+ - Autumn is Sep:Nov
+     Typical Autumn Week (nearest average temperature for autumn)
+     Typical Week Period selected: Oct  6:Oct 12, Average Temp=  11.50C, Deviation=| 0.363|C
+
+ - Spring is Mar:May
+     Typical Spring Week (nearest average temperature for spring)
+     Typical Week Period selected: Mar 22:Mar 28, Average Temp=  11.05C, Deviation=| 2.146|C

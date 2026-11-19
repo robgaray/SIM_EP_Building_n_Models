@@ -4,8 +4,8 @@ The repository is a heavy project: each EnergyPlus building model is a part of i
 
 ## Shared folders
 
-- `11_Input/01_Weather/`: the weather files that every model may use, one subfolder per location (`.epw`, `.stat`, `.ddy`).
-- `99_Readme/`: one readme folder per model, with the same number and name as the folder of the model (for example `99_Readme/20_Residential_Building/`).
+- `11_Input/01_Weather/`: the weather files that every model may use, one subfolder per location (`.epw`, `.stat`, `.ddy`), listed in `11_Input/01_Weather/00_Weather_files.csv`.
+- `99_Readme/`: one readme folder per process, with the same number and name as its folder (for example `99_Readme/11_Weather/` and `99_Readme/20_Residential_Building/`).
 
 There is no shared code and no shared postprocessing. Everything a model needs, apart from the weather files, is inside its own folder.
 
