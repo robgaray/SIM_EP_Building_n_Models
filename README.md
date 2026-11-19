@@ -16,6 +16,6 @@ Each model folder has its own `Main.R`, which is run from the root of the reposi
 Rscript 20_Residential_Building/Main.R
 ```
 
-The results are written to the `90_Output/` folder of the model, and are not kept in git.
+EnergyPlus 26.1 shall be installed. The weather files to simulate are chosen in the configuration of the model. The results (series as CSV and RDS, and an annual summary) are written to the `90_Output/` folder of the model, and are not kept in git. `99_Readme/20_Residential_Building/Simulation.md` explains the steps and the results.
 
 The models are written for EnergyPlus 26.1.

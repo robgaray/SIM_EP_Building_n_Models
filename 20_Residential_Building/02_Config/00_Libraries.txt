@@ -6,3 +6,7 @@
 # installs them in cloud sessions. Only what the code actually
 # calls is listed, each one with a comment that says what for.
 # -------------------------------------------------------------
+#
+# Simulations with several weather files at the same time
+# (mclapply). It comes with R.
+parallel

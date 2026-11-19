@@ -9,17 +9,25 @@
 # It runs the scripts of 20_Residential_Building/04_Scripts/ in
 # order: the simulation of the EnergyPlus model of the part with
 # the weather files of 11_Input/01_Weather/, and the treatment of
-# its results. Only the initiation is written yet.
+# its results.
 # -------------------------------------------------------------
 # Inputs
 #   20_Residential_Building/02_Config/: the configuration files of
 #     the part
 # -------------------------------------------------------------
 # Outputs
-#   The outputs of the scripts it runs.
+#   In 20_Residential_Building/90_Output/:
+#   - 02_Series/: the series of each weather file, as CSV and RDS
+#   - 03_Summary/: the annual summary of every weather file, and
+#     the tables of EnergyPlus
+#   - 01_Raw/: the files of EnergyPlus, when keep_raw_output is 1
+#     or when a run failed
 # -------------------------------------------------------------
 # Code outline
 # 1. Initiation
+# 2. Weather selection
+# 3. Simulation
+# 4. Results
 # -------------------------------------------------------------
 # Usage instructions
 # Run from the root of the repository, which is the working
@@ -36,4 +44,41 @@
 # -------------------------------------------------------------
 {
   source(file.path("20_Residential_Building", "04_Scripts", "01_initiation.R"), echo = TRUE)
+}
+
+# -------------------------------------------------------------
+# 2. Weather selection
+# 02_weather_selection.R lists the weather files that the model is
+# simulated with, from the configuration and the catalogue of
+# weather files.
+# -------------------------------------------------------------
+{
+  source(file.path("20_Residential_Building",
+                   "04_Scripts",
+                   "02_weather_selection.R"),
+         echo = TRUE)
+}
+
+# -------------------------------------------------------------
+# 3. Simulation
+# 03_simulation.R checks EnergyPlus and the model, and simulates
+# the model once per weather file, several at a time.
+# -------------------------------------------------------------
+{
+  source(file.path("20_Residential_Building",
+                   "04_Scripts",
+                   "03_simulation.R"),
+         echo = TRUE)
+}
+
+# -------------------------------------------------------------
+# 4. Results
+# 04_results.R keeps the output variables of each run, checks
+# their ranges, and saves the series and the annual summary.
+# -------------------------------------------------------------
+{
+  source(file.path("20_Residential_Building",
+                   "04_Scripts",
+                   "04_results.R"),
+         echo = TRUE)
 }

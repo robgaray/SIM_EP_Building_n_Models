@@ -14,3 +14,10 @@ file,parameter,type,lim_low,lim_high
 # Installation of the libraries
 computing_file,cran_repository,text,-,-
 computing_file,library_folder,text,-,-
+#
+# Simulation with EnergyPlus
+simulation_file,energyplus_executable,text,-,-
+simulation_file,energyplus_version,text,-,-
+simulation_file,parallel_runs,integer,1,64
+simulation_file,keep_raw_output,integer,0,1
+simulation_file,reference_year,integer,1900,2100

@@ -25,7 +25,16 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 | Folder | Model | Status |
 | --- | --- | --- |
-| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Only the initiation script exists. The simulation and the treatment of the results are pending. |
+| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Simulation and treatment of the results written; not yet run with EnergyPlus. |
+
+## Code of a model
+
+`20_Residential_Building/Main.R` runs, in order:
+
+1. `01_initiation.R`: paths, functions, configuration and its validation, libraries.
+2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, checked against `11_Input/01_Weather/00_Weather_files.csv`.
+3. `03_simulation.R`: checks the EnergyPlus program and the version of the model, and runs EnergyPlus once per weather file, several at a time, into `90_Output/01_Raw/<weather file>/`.
+4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`. It stops at the end if any run failed.
 
 ## Relations between the folders
 

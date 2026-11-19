@@ -31,6 +31,9 @@
 #   - 00_Libraries.txt: the R libraries
 #   - 06_Computing.csv: the installation of the libraries
 #   - 08_Parameter_ranges.csv: the range of each parameter
+#   - 10_Simulation.csv: the simulation with EnergyPlus
+#   - 11_Weather_selection.csv: the weather files simulated
+#   - 12_Output_variables.csv: the output variables kept
 # -------------------------------------------------------------
 # Outputs
 #   paths      : list. The paths of the files and folders.
@@ -38,6 +41,11 @@
 #                - computing: list, the installation of libraries
 #                - parameter_ranges: data frame, the range of each
 #                  parameter
+#                - simulation: list, the simulation with EnergyPlus
+#                - weather_selection: data frame, the weather files
+#                  and whether each one is simulated
+#                - output_variables: data frame, the output
+#                  variables kept, with their ranges
 #   The functions and the libraries, loaded in the session.
 # -------------------------------------------------------------
 # Code outline
@@ -104,8 +112,11 @@
 # -------------------------------------------------------------
 {
   parameters <- list(
-    computing        = read_config_parameters(file = paths$computing_file),
-    parameter_ranges = read_config_table(file = paths$parameter_ranges_file)
+    computing         = read_config_parameters(file = paths$computing_file),
+    parameter_ranges  = read_config_table(file = paths$parameter_ranges_file),
+    simulation        = read_config_parameters(file = paths$simulation_file),
+    weather_selection = read_config_table(file = paths$weather_selection_file),
+    output_variables  = read_config_table(file = paths$output_variables_file)
   )
 }
 
@@ -114,12 +125,38 @@
 # validate_parameters checks the type and the range of every value
 # of each parameter file against the table of parameter ranges,
 # and stops the execution with a message that lists every failure.
+# The weather selection is checked against the catalogue of
+# weather files when it is read, in 02_weather_selection.R.
 # -------------------------------------------------------------
 {
   validate_parameters(
     values   = parameters$computing,
     ranges   = parameters$parameter_ranges,
     file_key = "computing_file"
+  )
+
+  validate_parameters(
+    values   = parameters$simulation,
+    ranges   = parameters$parameter_ranges,
+    file_key = "simulation_file"
+  )
+
+  # The weather files hold 365 days, so the reference year that
+  # dates them shall not be a leap year.
+  reference_year <- parameters$simulation$reference_year
+
+  if ((reference_year %% 4 == 0 && reference_year %% 100 != 0) ||
+      reference_year %% 400 == 0) {
+    stop(paste("reference_year shall not be a leap year:",
+               reference_year))
+  }
+
+  rm(list = c("reference_year"))
+
+  # validate_output_variables checks the names, the limits and the
+  # summary of every output variable.
+  validate_output_variables(
+    variables = parameters$output_variables
   )
 }
 
