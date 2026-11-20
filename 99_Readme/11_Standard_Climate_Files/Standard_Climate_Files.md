@@ -1,6 +1,6 @@
 # Weather files
 
-The folder `11_Input/01_Weather/` holds the weather files that every building model of the repository can be simulated with. They are shared: no model keeps weather files of its own.
+The folder `11_Standard_Climate_Files/` holds the weather files that every building model of the repository can be simulated with. They are shared: no model keeps weather files of its own.
 
 ## Content
 
@@ -10,7 +10,7 @@ There is one subfolder per weather file. Each subfolder holds three files with t
 - `.ddy`: the design days of the location, for the sizing of systems.
 - `.stat`: a summary of the climate of the location.
 
-The file `11_Input/01_Weather/00_Weather_files.csv` lists every weather file: the city it stands for, the country, the weather station, its WMO number, the data set, the latitude, longitude, time zone and elevation of the station, the folder and the address it was downloaded from.
+The file `11_Standard_Climate_Files/00_Weather_files.csv` lists every weather file: the city it stands for, the country, the weather station, its WMO number, the data set, the latitude, longitude, time zone and elevation of the station, the folder and the address it was downloaded from.
 
 ## Locations
 

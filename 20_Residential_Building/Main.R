@@ -8,7 +8,7 @@
 # Entry point of the part of the residential building of Bilbao.
 # It runs the scripts of 20_Residential_Building/04_Scripts/ in
 # order: the simulation of the EnergyPlus model of the part with
-# the weather files of 11_Input/01_Weather/, and the treatment of
+# the weather files of 11_Standard_Climate_Files/, and the treatment of
 # its results.
 # -------------------------------------------------------------
 # Inputs

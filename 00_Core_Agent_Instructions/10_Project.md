@@ -20,10 +20,10 @@ The code headers use this name and address (see "Code headers" in `03_Code_Style
 
 The repository follows the common folder scheme for a heavy project (see "Folder scheme" in `02_Repository_Structure.md`). Each EnergyPlus building model is a part of its own. There is no shared code and no shared postprocessing.
 
-- `11_Input/01_Weather/`: the weather files shared by every model, one subfolder per location, listed in `11_Input/01_Weather/00_Weather_files.csv`. It is the only shared input.
+- `11_Standard_Climate_Files/`: the weather files shared by every model, one subfolder per location, listed in `11_Standard_Climate_Files/00_Weather_files.csv`. It is the only shared input.
 - One folder per building model, numbered from `20_` on (for example `20_Residential_Building/`), with `Main.R`, `01_Input/` (inputs of this model only, when needed), `02_Config/`, `03_Functions/`, `04_Scripts/` (the simulation and the treatment of its results), `05_Models/` (the EnergyPlus model, `.idf`) and `90_Output/` (the results).
 - `90_Structure/`: the models, their code and the relations between the folders.
-- `99_Readme/`: one readme folder per process, with the same number and name as its folder (`11_Weather/` for the weather files, one per model). Together with `README.md`, it is the only documentation shared by the whole project.
+- `99_Readme/`: one readme folder per process, with the same number and name as its folder (`11_Standard_Climate_Files/` for the standard climate files, one per model). Together with `README.md`, it is the only documentation shared by the whole project.
 - `999_Repository_Checks/`: the checks of the rules that can be checked mechanically (see "Before closing a change" in `01_General_Rules.md`). Its configuration lists the configuration and function folders of every model.
 
 Each `Main.R` is run from the root of the repository, for example `Rscript 20_Residential_Building/Main.R`, and every path of its table of paths is relative to the root.
@@ -40,7 +40,7 @@ The project has no private data: the buildings are synthetic and the weather fil
 
 ## Other rules
 
-- Weather files are only taken from recognised sources of weather data for building simulation (the EnergyPlus weather data and climate.onebuilding.org), never generated from other weather services. Each new file gets a row in `11_Input/01_Weather/00_Weather_files.csv`, with the address it was downloaded from.
+- Weather files are only taken from recognised sources of weather data for building simulation (the EnergyPlus weather data and climate.onebuilding.org), never generated from other weather services. Each new file gets a row in `11_Standard_Climate_Files/00_Weather_files.csv`, with the address it was downloaded from.
 
 - The building models are written for EnergyPlus 26.1. A model for another version is converted, or its version is stated in its documentation and in the configuration of the simulation.
 - A new building model gets a new numbered folder `NN_Name/` with the full set of subfolders, and its documentation in `99_Readme/NN_Name/`, in the same change. Its configuration and function folders are added to `999_Repository_Checks/check_repository_config.csv`.

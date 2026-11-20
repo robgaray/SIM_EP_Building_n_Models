@@ -13,7 +13,7 @@
 # Inputs
 #   paths      : list, from 01_initiation.R
 #   parameters : list, from 01_initiation.R
-#   11_Input/01_Weather/00_Weather_files.csv: the catalogue of
+#   11_Standard_Climate_Files/00_Weather_files.csv: the catalogue of
 #     weather files
 # -------------------------------------------------------------
 # Outputs

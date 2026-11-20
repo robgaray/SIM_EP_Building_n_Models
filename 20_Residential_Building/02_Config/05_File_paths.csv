@@ -27,8 +27,8 @@ functions_folder,20_Residential_Building/03_Functions,1
 models_folder,20_Residential_Building/05_Models,1
 #
 # Data
-weather_folder,11_Input/01_Weather,1
-weather_catalogue_file,11_Input/01_Weather/00_Weather_files.csv,1
+weather_folder,11_Standard_Climate_Files,1
+weather_catalogue_file,11_Standard_Climate_Files/00_Weather_files.csv,1
 model_file,20_Residential_Building/05_Models/Residential_Building.idf,1
 #
 # Outputs
