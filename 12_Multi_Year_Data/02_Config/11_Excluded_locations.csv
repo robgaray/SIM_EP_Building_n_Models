@@ -1,0 +1,13 @@
+# 11_Excluded_locations.csv
+# Configuration file: standard weather files without a multi-year file
+# -------------------------------------------------------------
+# The multi-year weather files are built for the locations of
+# 11_Standard_Climate_Files/00_Weather_files.csv, except these.
+# - folder: the folder of the standard weather file
+# - reason: why it is left out
+# -------------------------------------------------------------
+folder,reason
+-(text),-(text)
+ESP_Bilbao.08250_SWEC,Bilbao is covered by the station of Bilbao airport
+ESP_CL_Palencia.080710_TMYx,Left out by decision of the user
+ESP_CT_Tarragona.081760_TMYx,Left out by decision of the user

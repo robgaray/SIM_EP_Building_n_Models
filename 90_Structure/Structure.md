@@ -26,6 +26,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 | Folder | Model | Status |
 | --- | --- | --- |
 | `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Ready; run with EnergyPlus 26.1. |
+| `21_Residential_Building_Multi_Year/` | The building of case 20 with a RunPeriod from 2021 to 2023 (`Residential_Building_Multi_Year.idf`), simulated with the multi-year weather files of `12_Multi_Year_Data/` | Ready; tested with a synthetic three-year weather file. |
 | `22_Residential_Building_Stochastic_Occupancy/` | The building of case 20 (`Residential_Building_Base.idf`) with stochastic occupancy schedules, drawn in R and read by the model as `Schedule:File` objects | Ready. |
 
 ## Code of a model
@@ -36,6 +37,19 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, checked against `11_Standard_Climate_Files/00_Weather_files.csv`.
 3. `03_simulation.R`: checks the EnergyPlus program and the version of the model, and runs EnergyPlus once per weather file, several at a time, into `90_Output/01_Raw/<weather file>/`.
 4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`. It stops at the end if any run failed.
+
+## 12_Multi_Year_Data
+
+`12_Multi_Year_Data/Main.R` runs, in order:
+
+1. `01_initiation.R`: paths, functions, configuration (`10_Download.csv`, `11_Excluded_locations.csv`) and libraries.
+2. `02_locations.R`: the locations of `11_Standard_Climate_Files/00_Weather_files.csv`, without the excluded ones.
+3. `03_download.R`: the ERA5 series of each location, from the Copernicus CDS, into `90_Output/01_ERA5/`.
+4. `04_weather_files.R`: the EPW file of three years of each location and its catalogue, in `90_Output/02_Weather/`.
+
+## Code of case 21
+
+As case 20, with the run period, the reading of the results and the annual summary over the years of `02_Config/10_Simulation.csv`, and the weather files of `12_Multi_Year_Data/90_Output/02_Weather/`.
 
 ## Code of case 22
 

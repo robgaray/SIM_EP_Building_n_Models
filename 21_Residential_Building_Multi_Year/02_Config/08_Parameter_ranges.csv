@@ -1,0 +1,24 @@
+# 08_Parameter_ranges.csv
+# Configuration file: range of the parameters of the configuration
+# -------------------------------------------------------------
+# One row per parameter of a parameter file, given by the key of
+# the file in 05_File_paths.csv.
+# - type: number, integer or text. A text has no range.
+# - lim_low, lim_high: the range of the value, in the unit of the
+#   parameter. A limit may be the name of another parameter of the
+#   same file, whose value is then the limit. - means no limit.
+# -------------------------------------------------------------
+file,parameter,type,lim_low,lim_high
+-,-,-,unit of the parameter,unit of the parameter
+#
+# Installation of the libraries
+computing_file,cran_repository,text,-,-
+computing_file,library_folder,text,-,-
+#
+# Simulation with EnergyPlus
+simulation_file,energyplus_executable,text,-,-
+simulation_file,energyplus_version,text,-,-
+simulation_file,parallel_runs,integer,1,64
+simulation_file,keep_raw_output,integer,0,1
+simulation_file,first_year,integer,1940,last_year
+simulation_file,last_year,integer,1940,2100

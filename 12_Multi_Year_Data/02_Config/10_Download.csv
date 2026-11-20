@@ -1,0 +1,46 @@
+# 10_Download.csv
+# Configuration file: download of ERA5 from the Copernicus CDS
+# -------------------------------------------------------------
+# - dataset: the ERA5 dataset of point time series of the Climate
+#   Data Store (CDS) of Copernicus
+# - variables: the ERA5 variables downloaded, separated by ;
+# - first_date, last_date: the dates downloaded (YYYY-MM-DD). They
+#   go one day beyond the years of the weather files on each side,
+#   so that every time zone of Europe is covered.
+# - first_year, last_year: the years of the weather files. They
+#   shall not include a leap year, as EnergyPlus weather files of
+#   several years are built here with 365 days a year.
+# - api_url_variable, api_key_variable: the environment variables
+#   that hold the address of the CDS API and the personal access
+#   token of the user. The token is never written in the
+#   repository.
+# - parallel_requests: requests to the CDS that run at the same
+#   time. On Windows they always run one by one.
+# - poll_seconds: time between two checks of a request.
+# - max_wait_minutes: time after which a request is given up.
+# - max_attempts: attempts of each location before it is given up.
+# - min_sun_elevation: the elevation of the sun below which the
+#   direct normal radiation of the weather files is 0.
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# Data
+dataset,reanalysis-era5-single-levels-timeseries,-(text)
+variables,2m_temperature;2m_dewpoint_temperature;surface_pressure;10m_u_component_of_wind;10m_v_component_of_wind;surface_solar_radiation_downwards;total_sky_direct_solar_radiation_at_surface;surface_thermal_radiation_downwards;total_cloud_cover;total_precipitation,-(text)
+first_date,2020-12-31,-(text)
+last_date,2024-01-01,-(text)
+first_year,2021,year
+last_year,2023,year
+#
+# Access to the CDS
+api_url_variable,CDSAPI_URL,-(text)
+api_key_variable,CDSAPI_KEY,-(text)
+#
+# Requests
+parallel_requests,4,-(count)
+poll_seconds,5,s
+max_wait_minutes,60,min
+max_attempts,3,-(count)
+#
+# Weather files
+min_sun_elevation,5,deg

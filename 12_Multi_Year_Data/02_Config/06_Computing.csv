@@ -1,0 +1,16 @@
+# 06_Computing.csv
+# Configuration file: installation of the R libraries
+# -------------------------------------------------------------
+# cran_repository is the CRAN mirror the missing libraries are
+# installed from. The SessionStart hook reads it too.
+# library_folder is a folder of the user where the libraries are
+# installed and loaded from, for example on a supercomputer where
+# the main library directory cannot be written. Empty, the main
+# library directory is used. A relative path starts at the root
+# of the repository.
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# Installation of the libraries
+cran_repository,https://cloud.r-project.org,-(text)
+library_folder,,-(text)

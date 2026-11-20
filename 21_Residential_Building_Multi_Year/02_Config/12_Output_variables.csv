@@ -1,0 +1,40 @@
+# 12_Output_variables.csv
+# Configuration file: output variables kept from the simulation
+# -------------------------------------------------------------
+# One row per output variable of the model (Output:Variable). The
+# series keep the columns of these variables, for every key (zone,
+# surface or the site) that EnergyPlus reports.
+# - energyplus_name: the name of the variable in EnergyPlus
+# - short_name: the name of the variable in the series. Each column
+#   of the series is named <short_name>__<key of EnergyPlus>.
+# - unit: the unit that EnergyPlus gives the variable, which the
+#   series keep
+# - lim_low, lim_high: the physical range of the values. A value
+#   outside it stops the treatment of the results.
+# - summary: how the variable enters the annual summary of each
+#   weather file, adding every key and every time step:
+#   - energy: a rate in W, added up as energy in kWh
+#   - time: a time in hr, added up in hours (zone-hours)
+#   - none: not in the summary
+# -------------------------------------------------------------
+energyplus_name,short_name,unit,lim_low,lim_high,summary
+-(text),-(text),-(text),unit of the variable,unit of the variable,-(text)
+#
+# Site
+Site Outdoor Air Drybulb Temperature,T_out,C,-60,60,none
+Site Global Horizontal Solar Radiation Rate per Area,G_hor,W/m2,0,1500,none
+#
+# Zones
+Zone Mean Air Temperature,T_zone,C,-40,70,none
+Zone Heating Setpoint Not Met Time,t_heat_unmet,hr,0,1,time
+Zone Cooling Setpoint Not Met Time,t_cool_unmet,hr,0,1,time
+Zone Ideal Loads Zone Total Heating Rate,Q_heat,W,0,1000000,energy
+Zone Ideal Loads Zone Total Cooling Rate,Q_cool,W,0,1000000,energy
+Zone Ventilation Current Density Air Change Rate,ach_vent,ach,0,100,none
+Zone Infiltration Current Density Air Change Rate,ach_inf,ach,0,100,none
+#
+# Windows and shading
+Enclosure Windows Total Transmitted Solar Radiation Rate,Q_sol_win,W,0,1000000,none
+Surface Window Transmitted Solar Radiation Rate,Q_sol_surf,W,0,1000000,none
+Surface Shading Device Is On Time Fraction,f_shade,-,0,1,none
+Surface Window Blind Slat Angle,slat_angle,deg,0,180,none
