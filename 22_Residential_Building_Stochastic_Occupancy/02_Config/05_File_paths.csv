@@ -1,0 +1,54 @@
+# 05_File_paths.csv
+# Configuration file: paths of the files and folders of the project
+# -------------------------------------------------------------
+# The single list of the paths that the code reads and writes.
+# The code reads each one as paths$<key>, and never writes a path
+# of its own. The paths are relative to the root of the repository.
+# - key: the name of the path in the list paths
+# - path: the path, with / between folders
+# - check: 1 when the file or folder must exist before the run
+#   starts; 0 for what the run itself creates
+# This file itself, and read_config_table.R and build_paths.R,
+# which read it, are the only paths written in the code.
+# -------------------------------------------------------------
+key,path,check
+-,-(text),-(boolean 0/1)
+#
+# Configuration
+libraries_file,22_Residential_Building_Stochastic_Occupancy/02_Config/00_Libraries.txt,1
+computing_file,22_Residential_Building_Stochastic_Occupancy/02_Config/06_Computing.csv,1
+parameter_ranges_file,22_Residential_Building_Stochastic_Occupancy/02_Config/08_Parameter_ranges.csv,1
+simulation_file,22_Residential_Building_Stochastic_Occupancy/02_Config/10_Simulation.csv,1
+weather_selection_file,22_Residential_Building_Stochastic_Occupancy/02_Config/11_Weather_selection.csv,1
+output_variables_file,22_Residential_Building_Stochastic_Occupancy/02_Config/12_Output_variables.csv,1
+occupancy_file,22_Residential_Building_Stochastic_Occupancy/02_Config/13_Occupancy.csv,1
+calendar_file,22_Residential_Building_Stochastic_Occupancy/02_Config/14_Calendar.csv,1
+household_size_file,22_Residential_Building_Stochastic_Occupancy/02_Config/15_Household_size.csv,1
+occupant_profiles_file,22_Residential_Building_Stochastic_Occupancy/02_Config/16_Occupant_profiles.csv,1
+presence_targets_file,22_Residential_Building_Stochastic_Occupancy/02_Config/17_Presence_targets.csv,1
+apartment_zones_file,22_Residential_Building_Stochastic_Occupancy/02_Config/18_Apartment_zones.csv,1
+retail_targets_file,22_Residential_Building_Stochastic_Occupancy/02_Config/19_Retail_targets.csv,1
+plots_file,22_Residential_Building_Stochastic_Occupancy/02_Config/20_Plots.csv,1
+#
+# Code
+functions_folder,22_Residential_Building_Stochastic_Occupancy/03_Functions,1
+models_folder,22_Residential_Building_Stochastic_Occupancy/05_Models,1
+#
+# Data
+weather_folder,11_Standard_Climate_Files,1
+weather_catalogue_file,11_Standard_Climate_Files/00_Weather_files.csv,1
+base_model_file,22_Residential_Building_Stochastic_Occupancy/05_Models/Residential_Building_Base.idf,1
+#
+# Outputs
+occupancy_folder,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy,0
+households_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/households.csv,0
+occupants_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/occupants.csv,0
+vacations_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/vacations.csv,0
+schedules_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/occupancy_schedules.csv,0
+occupancy_rds_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/occupancy.rds,0
+model_file,22_Residential_Building_Stochastic_Occupancy/90_Output/00_Occupancy/Residential_Building_Stochastic.idf,0
+figures_folder,22_Residential_Building_Stochastic_Occupancy/90_Output/04_Figures,0
+raw_output_folder,22_Residential_Building_Stochastic_Occupancy/90_Output/01_Raw,0
+series_folder,22_Residential_Building_Stochastic_Occupancy/90_Output/02_Series,0
+summary_folder,22_Residential_Building_Stochastic_Occupancy/90_Output/03_Summary,0
+annual_summary_file,22_Residential_Building_Stochastic_Occupancy/90_Output/03_Summary/annual_summary.csv,0

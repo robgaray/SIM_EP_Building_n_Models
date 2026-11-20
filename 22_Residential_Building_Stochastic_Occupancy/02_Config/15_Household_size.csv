@@ -1,0 +1,16 @@
+# 15_Household_size.csv
+# Configuration file: number of occupants of the occupied apartments
+# -------------------------------------------------------------
+# - occupants: number of people of the household
+# - probability: probability of that number. The probabilities
+#   shall add up to 1.
+# Close to the households of Spain (INE, Encuesta Continua de
+# Hogares), with households of 5 or more people taken as 5.
+# -------------------------------------------------------------
+occupants,probability
+-(count),-(fraction)
+1,0.27
+2,0.31
+3,0.20
+4,0.16
+5,0.06

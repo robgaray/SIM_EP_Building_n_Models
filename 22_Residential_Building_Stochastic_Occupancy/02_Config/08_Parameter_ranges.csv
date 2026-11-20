@@ -1,0 +1,64 @@
+# 08_Parameter_ranges.csv
+# Configuration file: range of the parameters of the configuration
+# -------------------------------------------------------------
+# One row per parameter of a parameter file, given by the key of
+# the file in 05_File_paths.csv.
+# - type: number, integer or text. A text has no range.
+# - lim_low, lim_high: the range of the value, in the unit of the
+#   parameter. A limit may be the name of another parameter of the
+#   same file, whose value is then the limit. - means no limit.
+# -------------------------------------------------------------
+file,parameter,type,lim_low,lim_high
+-,-,-,unit of the parameter,unit of the parameter
+#
+# Installation of the libraries
+computing_file,cran_repository,text,-,-
+computing_file,library_folder,text,-,-
+#
+# Simulation with EnergyPlus
+simulation_file,energyplus_executable,text,-,-
+simulation_file,energyplus_version,text,-,-
+simulation_file,parallel_runs,integer,1,64
+simulation_file,keep_raw_output,integer,0,1
+simulation_file,reference_year,integer,1900,2100
+#
+# Stochastic occupancy
+occupancy_file,random_seed,integer,0,-
+occupancy_file,calendar_year,integer,1900,2100
+occupancy_file,time_step_minutes,integer,1,60
+occupancy_file,empty_fraction,number,0,1
+occupancy_file,telework_fraction,number,0,1
+occupancy_file,telework_days_per_week,integer,0,5
+occupancy_file,vacation_days,integer,0,120
+occupancy_file,summer_block_min_fraction,number,0,summer_block_max_fraction
+occupancy_file,summer_block_max_fraction,number,0,1
+occupancy_file,summer_weight_jun,number,0,-
+occupancy_file,summer_weight_jul,number,0,-
+occupancy_file,summer_weight_aug,number,0,-
+occupancy_file,summer_weight_sep,number,0,-
+occupancy_file,chunk_min_days,integer,1,chunk_max_days
+occupancy_file,chunk_max_days,integer,1,31
+occupancy_file,base_day_weight,number,0,-
+occupancy_file,holiday_day_weight,number,0,-
+occupancy_file,holiday_reach_days,integer,0,7
+occupancy_file,festive_day_weight,number,0,-
+occupancy_file,persistence_away_minutes,number,time_step_minutes,1440
+occupancy_file,persistence_public_minutes,number,time_step_minutes,1440
+occupancy_file,persistence_private_minutes,number,time_step_minutes,1440
+occupancy_file,retail_levels,integer,1,100
+occupancy_file,retail_persistence_minutes,number,time_step_minutes,1440
+occupancy_file,retail_closed_on_holidays,integer,0,1
+occupancy_file,retail_zone,text,-,-
+#
+# Graphs of the occupancy
+plots_file,width,integer,400,4000
+plots_file,height,integer,300,4000
+plots_file,cex_title,number,0.5,5
+plots_file,cex_label,number,0.5,5
+plots_file,cex_axis,number,0.5,5
+plots_file,cex_legend,number,0.5,5
+plots_file,line_width,number,0.5,10
+plots_file,example_apartment,text,-,-
+plots_file,example_start_day,integer,1,365
+plots_file,example_days,integer,1,365
+plots_file,file_extension,text,-,-

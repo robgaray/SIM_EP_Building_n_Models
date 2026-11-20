@@ -46,6 +46,9 @@ general,config_extension,.txt
 general,config_folder,20_Residential_Building/02_Config
 general,function_folder,20_Residential_Building/03_Functions
 general,function_folder,20_Residential_Building/05_Models
+general,config_folder,22_Residential_Building_Stochastic_Occupancy/02_Config
+general,function_folder,22_Residential_Building_Stochastic_Occupancy/03_Functions
+general,function_folder,22_Residential_Building_Stochastic_Occupancy/05_Models
 general,paths_table,20_Residential_Building/02_Config/05_File_paths.csv
 #
 # -------------------------------------------------------------

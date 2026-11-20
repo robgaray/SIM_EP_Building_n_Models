@@ -25,7 +25,8 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 | Folder | Model | Status |
 | --- | --- | --- |
-| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Simulation and treatment of the results written; not yet run with EnergyPlus. |
+| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Ready; run with EnergyPlus 26.1. |
+| `22_Residential_Building_Stochastic_Occupancy/` | The building of case 20 (`Residential_Building_Base.idf`) with stochastic occupancy schedules, drawn in R and read by the model as `Schedule:File` objects | Ready. |
 
 ## Code of a model
 
@@ -35,6 +36,16 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, checked against `11_Standard_Climate_Files/00_Weather_files.csv`.
 3. `03_simulation.R`: checks the EnergyPlus program and the version of the model, and runs EnergyPlus once per weather file, several at a time, into `90_Output/01_Raw/<weather file>/`.
 4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`. It stops at the end if any run failed.
+
+## Code of case 22
+
+`22_Residential_Building_Stochastic_Occupancy/Main.R` runs, in order:
+
+1. `01_initiation.R`: as in case 20, plus the configuration of the occupancy (`13_Occupancy.csv` to `20_Plots.csv`), checked against the zones and the time step of the base model.
+2. `02_occupancy_profiles.R`: calendar, households and occupants, vacations, types of day, Markov chains of the occupants and of the retail unit, and the occupancy schedule of each zone, saved in `90_Output/00_Occupancy/`.
+3. `03_stochastic_model.R`: writes `90_Output/00_Occupancy/Residential_Building_Stochastic.idf` from the base model, with the schedules as `Schedule:File` objects.
+4. `04_occupancy_figures.R`: graphs of the occupancy in `90_Output/04_Figures/`.
+5. to 7. `05_weather_selection.R`, `06_simulation.R`, `07_results.R`: as steps 2 to 4 of case 20, with the model written in step 3.
 
 ## Relations between the folders
 
