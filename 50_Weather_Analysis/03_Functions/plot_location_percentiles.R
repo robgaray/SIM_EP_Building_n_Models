@@ -11,7 +11,8 @@
 # its band between the low and high reference percentiles as
 # dashed lines. Each year of the multi-year file is drawn in the
 # next basic colours (red, green, blue): its median as a solid
-# line and its band as dotted lines.
+# line and its band as dotted lines. The legend gives the colour of
+# each source, and in grey the three kinds of line.
 # -------------------------------------------------------------
 # Inputs
 #   location_percentiles : data frame, from monthly_percentiles().
@@ -133,10 +134,11 @@ plot_location_percentiles <- function(location_percentiles,
         new = TRUE)
     plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
     legend("bottom",
-           legend = c(sources, "median",
-                      paste0("P", band[1], "-P", band[2])),
-           col    = c(colours, "black", "black"),
-           lty    = c(rep(1, length(sources)), 1, 2),
+           legend = c(sources, "median (solid)",
+                      paste0("P", band[1], "-P", band[2], " TMYx"),
+                      paste0("P", band[1], "-P", band[2], " years")),
+           col    = c(colours, "grey40", "grey40", "grey40"),
+           lty    = c(rep(1, length(sources)), 1, 2, 3),
            lwd    = plot_settings$line_width,
            horiz  = TRUE,
            bty    = "n",
