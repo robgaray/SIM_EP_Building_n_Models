@@ -1,0 +1,27 @@
+# 10_Analysis.csv
+# Configuration file: comparison of the weather files
+# -------------------------------------------------------------
+# For each location and month, the percentiles of the weather of
+# each year of the multi-year file, and of all its years together,
+# are compared with those of the typical year (TMYx) of the same
+# station.
+# - percentiles: the percentiles compared, separated by ;
+# - temperature: the hourly dry bulb temperature is compared
+# - radiation: the daily global horizontal irradiation (the sum of
+#   the hourly global horizontal radiation of each day) is
+#   compared, so that the night hours do not weigh on it
+# - reference_percentile_low, reference_percentile_high: the
+#   percentiles that bound the band of the typical year in the
+#   graphs; they shall be in the list of percentiles
+# - valid_temperature_low, valid_temperature_high: the valid range
+#   of the hourly dry bulb temperature of the weather files
+# - valid_radiation_high: the highest valid hourly global
+#   horizontal radiation of the weather files
+# -------------------------------------------------------------
+parameter,value,unit
+percentiles,5;10;25;50;75;90;95,-(text)
+reference_percentile_low,10,%
+reference_percentile_high,90,%
+valid_temperature_low,-70,degC
+valid_temperature_high,70,degC
+valid_radiation_high,1500,Wh/m2

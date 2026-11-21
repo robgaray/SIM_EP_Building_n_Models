@@ -47,6 +47,15 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 3. `03_download.R`: the ERA5 series of each location, from the Copernicus CDS, into `90_Output/01_ERA5/`.
 4. `04_weather_files.R`: the EPW file of three years of each location and its catalogue, in `90_Output/02_Weather/`.
 
+## 50_Weather_Analysis
+
+`50_Weather_Analysis/Weather_Analysis.R` runs, in order:
+
+1. `01_initiation.R`: paths, functions, configuration (`10_Analysis.csv`, `11_Plots.csv`) and libraries.
+2. `02_weather_files.R`: pairs each multi-year file of `12_Multi_Year_Data/90_Output/02_Weather/` with the TMYx file of its station in `11_Standard_Climate_Files/`.
+3. `03_percentiles.R`: monthly percentiles of the hourly temperature and the daily irradiation, their differences with the typical year and their summary by month, in `90_Output/01_Tables/`.
+4. `04_figures.R`: one graph per location and the summary graphs, in `90_Output/02_Figures/`.
+
 ## Code of case 21
 
 As case 20, with the run period, the reading of the results and the annual summary over the years of `02_Config/10_Simulation.csv`, and the weather files of `12_Multi_Year_Data/90_Output/02_Weather/`.
