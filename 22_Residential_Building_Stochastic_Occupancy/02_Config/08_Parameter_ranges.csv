@@ -62,3 +62,4 @@ plots_file,example_apartment,text,-,-
 plots_file,example_start_day,integer,1,365
 plots_file,example_days,integer,1,365
 plots_file,file_extension,text,-,-
+simulation_file,retail_pattern,text,-,-

@@ -114,7 +114,8 @@
                    stringsAsFactors = FALSE),
         summarise_series(
           series    = series,
-          variables = parameters$output_variables
+          variables      = parameters$output_variables,
+          retail_pattern = parameters$simulation$retail_pattern
         )
       )
 

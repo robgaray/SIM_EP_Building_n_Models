@@ -13,6 +13,10 @@
 # - reference_year: the year given to the typical year of the
 #   weather files, to build the time of the series. It shall not
 #   be a leap year, as the weather files hold 365 days.
+# - retail_pattern: regular expression of the keys of EnergyPlus
+#   (zones and ideal loads systems) of the retail unit, compared
+#   without regard to case. The annual summary is given separately
+#   for these keys (retail) and for the others (residential).
 # -------------------------------------------------------------
 parameter,value,unit
 #
@@ -26,3 +30,6 @@ keep_raw_output,0,-(boolean 0/1)
 #
 # Time of the series
 reference_year,2023,year
+#
+# Annual summary
+retail_pattern,^RETAIL,-(text)

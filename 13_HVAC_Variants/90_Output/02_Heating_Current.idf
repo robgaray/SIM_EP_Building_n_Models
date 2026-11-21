@@ -33626,6 +33626,16 @@
 
   Output:Variable,
     *,
+    Zone Ideal Loads Supply Air Total Heating Rate,
+    Timestep;
+
+  Output:Variable,
+    *,
+    Zone Ideal Loads Supply Air Total Cooling Rate,
+    Timestep;
+
+  Output:Variable,
+    *,
     Zone Ventilation Current Density Air Change Rate,
     Timestep;
 

@@ -22,3 +22,4 @@ simulation_file,parallel_runs,integer,1,64
 simulation_file,keep_raw_output,integer,0,1
 simulation_file,first_year,integer,1940,last_year
 simulation_file,last_year,integer,1940,2100
+simulation_file,retail_pattern,text,-,-

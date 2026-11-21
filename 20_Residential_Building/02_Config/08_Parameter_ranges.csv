@@ -21,3 +21,4 @@ simulation_file,energyplus_version,text,-,-
 simulation_file,parallel_runs,integer,1,64
 simulation_file,keep_raw_output,integer,0,1
 simulation_file,reference_year,integer,1900,2100
+simulation_file,retail_pattern,text,-,-

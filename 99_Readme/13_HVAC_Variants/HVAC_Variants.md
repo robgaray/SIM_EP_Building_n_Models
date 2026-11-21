@@ -46,15 +46,15 @@ It writes one model per row of the table, `13_HVAC_Variants/90_Output/<variant>.
 
 ## Results of the examples (Bilbao, SWEC weather)
 
-Annual energy supplied by the ideal loads systems (supply air, so the treatment of the outdoor air included):
+Annual energy supplied by the ideal loads systems (their supply air, so the treatment of the outdoor air included), for the residential zones and for the retail unit:
 
-| Variant | Heating [kWh] | Cooling [kWh] |
-| --- | --- | --- |
-| Base model (case 20) | 66 207 | 5 949 (retail only) |
-| `01_Heating_Unlimited` | 66 152 | 0 |
-| `02_Heating_Current` | 66 172 | 0 |
-| `03_Heating_Cooling_Unlimited` | 66 274 | 16 762 |
-| `04_Heating_Cooling_Limited` | 66 291 | 13 665 |
-| `05_Heating_Cooling_Autosized` | 65 377 | 16 499 |
+| Variant | Heating, residential [kWh] | Heating, retail [kWh] | Cooling, residential [kWh] | Cooling, retail [kWh] |
+| --- | --- | --- | --- | --- |
+| Base model (case 20) | 63 401 | 1 653 | 0 | 5 949 |
+| `01_Heating_Unlimited` | 63 227 | 1 643 | 0 | 0 |
+| `02_Heating_Current` | 63 367 | 1 652 | 0 | 0 |
+| `03_Heating_Cooling_Unlimited` | 63 350 | 1 643 | 7 223 | 9 019 |
+| `04_Heating_Cooling_Limited` | 63 485 | 1 653 | 7 199 | 5 964 |
+| `05_Heating_Cooling_Autosized` | 62 600 | 1 664 | 7 213 | 8 654 |
 
 The capacities sized automatically are about 0.6 kW of heating and 1 kW of cooling per apartment zone, and 5.6 kW of heating and 10.7 kW of cooling for the retail unit.

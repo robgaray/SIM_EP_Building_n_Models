@@ -28,5 +28,5 @@ The weather files are those of `12_Multi_Year_Data/`: three real years of the ER
 As in case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)), in `21_Residential_Building_Multi_Year/90_Output/`, not kept in git:
 
 - `02_Series/<weather file>.csv` and `.rds`: the series of the three years, every 10 minutes, with the time in UTC.
-- `03_Summary/annual_summary.csv`: one row per weather file and year, with the heating and cooling energy and the hours outside the setpoints of that year.
+- `03_Summary/annual_summary.csv`: one row per weather file and year, with the heating and cooling energy and the hours outside the setpoints of that year, separately for the residential zones and for the retail unit, as in case 20.
 - `03_Summary/<weather file>_eplustbl.htm`: the tables of EnergyPlus for the whole run.

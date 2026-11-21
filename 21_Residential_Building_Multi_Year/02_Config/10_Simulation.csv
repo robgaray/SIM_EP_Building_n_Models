@@ -13,6 +13,10 @@
 # - first_year, last_year: the years of the simulation. They shall
 #   be those of the RunPeriod of the model and of the multi-year
 #   weather files, and shall not include a leap year.
+# - retail_pattern: regular expression of the keys of EnergyPlus
+#   (zones and ideal loads systems) of the retail unit, compared
+#   without regard to case. The annual summary is given separately
+#   for these keys (retail) and for the others (residential).
 # -------------------------------------------------------------
 parameter,value,unit
 #
@@ -27,3 +31,6 @@ keep_raw_output,0,-(boolean 0/1)
 # Years of the simulation
 first_year,2021,year
 last_year,2023,year
+#
+# Annual summary
+retail_pattern,^RETAIL,-(text)

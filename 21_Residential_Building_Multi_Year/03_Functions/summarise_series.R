@@ -10,6 +10,10 @@
 # is energy or time, adding every key and every time step of the
 # year. A time step belongs to the year in which it starts, in the
 # local standard time of the weather file.
+# Each total is given separately for the residential zones and for
+# the retail unit: a column belongs to the retail unit when its key
+# of EnergyPlus (the part of its name after __) matches
+# retail_pattern, without regard to case.
 # - energy: a rate in W, added up as energy in kWh. Each value is
 #   the mean rate over its time step, so it is multiplied by the
 #   length of the time step.
@@ -21,12 +25,17 @@
 #               time (POSIXct) and the columns <short_name>__<KEY>.
 #   variables : data frame. The table of output variables, with the
 #               columns short_name and summary.
+#   retail_pattern : character. The regular expression of the keys
+#               of the retail unit.
 #   time_zone : numeric [h]. The time zone of the weather file.
 # -------------------------------------------------------------
 # Outputs
-#   A data frame of one row per year, with the column year and one
-#   column per summarised variable, named <short_name>_kWh for an energy and
-#   <short_name>_h for a time.
+#   A data frame of one row per year, with the column year and two
+#   columns per summarised variable, for the residential zones and
+#   for the retail unit, named <short_name>_<group>_kWh for an
+#   energy and
+#   <short_name>_<group>_h for a time, group being residential or
+#   retail.
 # -------------------------------------------------------------
 # Code outline
 # 1. Find the length of the time step and the years
@@ -36,12 +45,14 @@
 # run_summary <- summarise_series(
 #   series    = series,
 #   variables = parameters$output_variables,
-#   time_zone = 1
+#   time_zone = 1,
+#   retail_pattern = "^RETAIL"
 # )
 # -------------------------------------------------------------
 summarise_series <- function(series,
                              variables,
-                             time_zone
+                             time_zone,
+                             retail_pattern
                              ) {
 
   # -------------------------------------------------------------
@@ -70,15 +81,24 @@ summarise_series <- function(series,
       {
         prefix  <- paste0(summarised$short_name[CONT_001], "__")
         columns <- names(series)[startsWith(names(series), prefix)]
-        total   <- tapply(rowSums(as.matrix(series[columns])), step_year,
-                          sum)[as.character(run_summary$year)]
+        retail  <- grepl(retail_pattern, sub("^.*?__", "", columns, perl = TRUE),
+                         ignore.case = TRUE)
+        groups  <- list(residential = columns[!retail],
+                        retail      = columns[retail])
 
-        if (summarised$summary[CONT_001] == "energy") {
-          run_summary[[paste0(summarised$short_name[CONT_001], "_kWh")]] <-
-            total * time_step / 3.6e6
-        } else {
-          run_summary[[paste0(summarised$short_name[CONT_001], "_h")]] <-
-            total
+        for (CONT_002 in names(groups)) {
+          {
+            total <- tapply(rowSums(as.matrix(series[groups[[CONT_002]]])),
+                            step_year, sum)[as.character(run_summary$year)]
+            name  <- paste0(summarised$short_name[CONT_001], "_", CONT_002)
+
+            if (summarised$summary[CONT_001] == "energy") {
+              run_summary[[paste0(name, "_kWh")]] <- total * time_step /
+                                                     3.6e6
+            } else {
+              run_summary[[paste0(name, "_h")]] <- total
+            }
+          }
         }
       }
     }
@@ -87,7 +107,8 @@ summarise_series <- function(series,
 
     rownames(run_summary) <- NULL
 
-    rm(list = c("time_step", "summarised", "step_year"))
+    rm(list = c("time_step", "summarised", "retail", "groups", "total",
+                "name", "CONT_001", "CONT_002", "step_year"))
   }
 
   return(run_summary)

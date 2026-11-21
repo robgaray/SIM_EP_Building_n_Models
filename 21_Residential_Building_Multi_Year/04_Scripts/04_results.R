@@ -117,7 +117,8 @@
         summarise_series(
           series    = series,
           variables = parameters$output_variables,
-          time_zone = weather_runs$time_zone[CONT_001]
+          time_zone = weather_runs$time_zone[CONT_001],
+          retail_pattern = parameters$simulation$retail_pattern
         )
       )
 
