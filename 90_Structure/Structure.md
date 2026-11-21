@@ -47,6 +47,14 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 3. `03_download.R`: the ERA5 series of each location, from the Copernicus CDS, into `90_Output/01_ERA5/`.
 4. `04_weather_files.R`: the EPW file of three years of each location and its catalogue, in `90_Output/02_Weather/`.
 
+## 13_HVAC_Variants
+
+`13_HVAC_Variants/Main.R` runs `01_initiation.R` (configuration `10_Generation.csv` and `11_Variants.csv`, checked by `validate_variants`) and `02_variants.R`, which writes one model per variant with `build_hvac_variant`, from `20_Residential_Building/05_Models/Residential_Building.idf`, into `90_Output/`.
+
+## 70_Shiny_Interface
+
+`70_Shiny_Interface/Shiny_Interface.R` reads its configuration (`10_Interface.csv`, `11_Parts.csv`), builds the page (`build_ui`) and its behaviour (`build_server`), and starts the interface. Each part is run with `run_part_script`, in a separate R process, and its status is read from its log with `read_run_status`.
+
 ## 50_Weather_Analysis
 
 `50_Weather_Analysis/Weather_Analysis.R` runs, in order:

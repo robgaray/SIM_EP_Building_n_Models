@@ -7,8 +7,11 @@
 # Overall description
 # Finds the objects of one type in the lines of an EnergyPlus
 # model (.idf). An object starts at a line that holds only its
-# type followed by a comma, and ends at the first line whose value
-# ends with a semicolon. The model is expected to give one field
+# type followed by a comma, at the start of the file or after an
+# object that ended (a value ending with a semicolon), so that a
+# field whose value is the name of a type is not taken for an
+# object. It ends at the first line whose value ends with a
+# semicolon. The model is expected to give one field
 # per line, as EnergyPlus and its editors write it. The name of an
 # object is its first field.
 # -------------------------------------------------------------
@@ -42,8 +45,12 @@ find_idf_objects <- function(model_lines,
   # The comments, after !, are dropped before the lines are read.
   # -------------------------------------------------------------
   {
-    values <- trimws(sub("!.*$", "", model_lines))
-    starts <- which(tolower(values) == tolower(paste0(object_type, ",")))
+    values      <- trimws(sub("!.*$", "", model_lines))
+    value_lines <- which(values != "")
+    after_end   <- c(TRUE, endsWith(values[head(value_lines, -1)], ";"))
+    starts      <- value_lines[after_end &
+                               tolower(values[value_lines]) ==
+                               tolower(paste0(object_type, ","))]
   }
 
   # -------------------------------------------------------------
@@ -66,7 +73,8 @@ find_idf_objects <- function(model_lines,
                           name  = names,
                           stringsAsFactors = FALSE)
 
-    rm(list = c("values", "starts", "ends", "names", "semicolon_lines"))
+    rm(list = c("values", "value_lines", "after_end", "starts", "ends",
+                "names", "semicolon_lines"))
   }
 
   return(objects)

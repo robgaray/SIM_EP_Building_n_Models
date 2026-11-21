@@ -1,0 +1,20 @@
+# 10_Interface.csv
+# Configuration file: Shiny interface
+# -------------------------------------------------------------
+# - host: the address the interface listens on. 127.0.0.1 keeps it
+#   on this computer only.
+# - port: the port of the interface.
+# - log_lines: the last lines of the log of a script shown.
+# - refresh_seconds: time between two refreshes of the status and
+#   the log of a running script.
+# - preview_rows: rows of a CSV output shown in the preview.
+# - cran_repository: the CRAN mirror the missing libraries are
+#   installed from.
+# -------------------------------------------------------------
+parameter,value,unit
+host,127.0.0.1,-(text)
+port,8050,-(count)
+log_lines,40,-(count)
+refresh_seconds,2,s
+preview_rows,200,-(count)
+cran_repository,https://cloud.r-project.org,-(text)

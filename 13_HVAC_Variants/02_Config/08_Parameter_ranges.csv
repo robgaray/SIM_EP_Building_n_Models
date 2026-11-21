@@ -1,0 +1,27 @@
+# 08_Parameter_ranges.csv
+# Configuration file: range of the parameters of the configuration
+# -------------------------------------------------------------
+# One row per parameter of a parameter file, given by the key of
+# the file in 05_File_paths.csv.
+# - type: number, integer or text. A text has no range.
+# - lim_low, lim_high: the range of the value, in the unit of the
+#   parameter. A limit may be the name of another parameter of the
+#   same file, whose value is then the limit. - means no limit.
+# -------------------------------------------------------------
+file,parameter,type,lim_low,lim_high
+-,-,-,unit of the parameter,unit of the parameter
+#
+# Installation of the libraries
+computing_file,cran_repository,text,-,-
+computing_file,library_folder,text,-,-
+#
+# Generation of the variants
+generation_file,retail_pattern,text,-,-
+generation_file,apartment_cooling_setpoint,number,18,35
+generation_file,heating_sizing_factor,number,1,3
+generation_file,cooling_sizing_factor,number,1,3
+generation_file,cooling_supply_temperature,number,5,20
+generation_file,heating_supply_temperature,number,25,70
+generation_file,cooling_supply_humidity,number,0.001,0.03
+generation_file,heating_supply_humidity,number,0.001,0.03
+generation_file,sizing_calling_point,text,-,-

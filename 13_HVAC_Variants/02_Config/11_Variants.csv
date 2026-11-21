@@ -1,0 +1,29 @@
+# 11_Variants.csv
+# Configuration file: heating and cooling of each HVAC variant
+# -------------------------------------------------------------
+# One row per variant. Each variant is a copy of the base model
+# with the ideal loads systems of the apartments (apt_) and of the
+# retail unit (ret_) set as follows.
+# - variant: the name of the variant and of its model file
+# - description: a short description, without commas
+# - apt_heating, apt_cooling, ret_heating, ret_cooling: 1 if the
+#   system heats (cools), 0 if it does not
+# - apt_heating_sizing ... ret_cooling_sizing: how its capacity is
+#   set, when it is on:
+#   - unlimited: no limit (NoLimit)
+#   - manual: limited to the capacity of the next column
+#   - autosize: sized by EnergyPlus for the design days, with the
+#     sizing factors of 10_Generation.csv
+# - apt_heating_capacity ... ret_cooling_capacity: the capacity of
+#   each zone when its sizing is manual [W]; ignored otherwise
+# A system that is off takes the sizing "-" and the capacity 0.
+# The first four variants are the examples of the repository; the
+# fifth one shows the automatic sizing.
+# -------------------------------------------------------------
+variant,description,apt_heating,apt_heating_sizing,apt_heating_capacity,apt_cooling,apt_cooling_sizing,apt_cooling_capacity,ret_heating,ret_heating_sizing,ret_heating_capacity,ret_cooling,ret_cooling_sizing,ret_cooling_capacity
+-(text),-(text),-(boolean 0/1),-(text),W,-(boolean 0/1),-(text),W,-(boolean 0/1),-(text),W,-(boolean 0/1),-(text),W
+01_Heating_Unlimited,Heating without limit in every zone and no cooling,1,unlimited,0,0,-,0,1,unlimited,0,0,-,0
+02_Heating_Current,Heating limited as in the base model (1000 W per apartment zone and 16000 W in the retail unit) and no cooling,1,manual,1000,0,-,0,1,manual,16000,0,-,0
+03_Heating_Cooling_Unlimited,Heating and cooling without limit in every zone,1,unlimited,0,1,unlimited,0,1,unlimited,0,1,unlimited,0
+04_Heating_Cooling_Limited,Heating and cooling limited (1000 W per apartment zone; 16000 W heating and 5000 W cooling in the retail unit),1,manual,1000,1,manual,1000,1,manual,16000,1,manual,5000
+05_Heating_Cooling_Autosized,Heating and cooling sized by EnergyPlus for the design days,1,autosize,0,1,autosize,0,1,autosize,0,1,autosize,0

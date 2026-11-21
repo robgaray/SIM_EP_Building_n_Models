@@ -1,0 +1,38 @@
+# 10_Generation.csv
+# Configuration file: settings common to every HVAC variant
+# -------------------------------------------------------------
+# - retail_pattern: regular expression of the names of the ideal
+#   loads systems and zones of the retail unit. Every other ideal
+#   loads system serves an apartment zone.
+# - apartment_cooling_setpoint: cooling setpoint of the apartment
+#   zones when a variant cools them. The base model only has
+#   heating setpoints in the apartments.
+# - heating_sizing_factor, cooling_sizing_factor: factors applied
+#   to the design loads when a capacity is sized automatically
+#   (Sizing:Zone).
+# - cooling_supply_temperature, heating_supply_temperature: supply
+#   air temperatures of the automatic sizing; the same as those of
+#   the ideal loads systems of the base model.
+# - cooling_supply_humidity, heating_supply_humidity: supply air
+#   humidity ratios of the automatic sizing.
+# - sizing_calling_point: the EMS calling point of the program
+#   that releases the setpoints of the thermostats on the design
+#   days when a capacity is autosized. It shall run after the EMS
+#   programs of the base model that drive those setpoints.
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# Zones
+retail_pattern,^Retail,-(text)
+apartment_cooling_setpoint,26,degC
+#
+# Automatic sizing
+heating_sizing_factor,1.25,-
+cooling_sizing_factor,1.15,-
+cooling_supply_temperature,13,degC
+heating_supply_temperature,50,degC
+cooling_supply_humidity,0.009,kg/kg
+heating_supply_humidity,0.004,kg/kg
+#
+# EMS of the base model
+sizing_calling_point,BeginTimestepBeforePredictor,-(text)

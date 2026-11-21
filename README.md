@@ -21,6 +21,14 @@ The models are written for EnergyPlus 26.1, and the code is written in R.
 - `11_Standard_Climate_Files/`: one typical year per location, for the 50 capitals of the Spanish provinces and 51 main European cities. They are typical meteorological years (TMYx) from [climate.onebuilding.org](https://climate.onebuilding.org), the repository of weather files that the EnergyPlus web site points to, plus the original SWEC file of Bilbao. `11_Standard_Climate_Files/00_Weather_files.csv` lists every file, and `99_Readme/11_Standard_Climate_Files/Standard_Climate_Files.md` explains where they come from and how the stations were chosen.
 - `12_Multi_Year_Data/`: weather files of three consecutive real years (2021 to 2023) for 99 of the same locations, built from the ERA5 hourly reanalysis of the Copernicus Climate Data Store, with the process that builds them. The files are not kept in git: they are built by running `12_Multi_Year_Data/Main.R`, which needs a free Copernicus account. `99_Readme/12_Multi_Year_Data/Multi_Year_Data.md` explains the source and the method.
 
+## HVAC variants
+
+- `13_HVAC_Variants/`: writes variants of the EnergyPlus model of the residential building with the heating and cooling chosen by the user, separately for the apartments and the retail unit: on or off, and unlimited, manual or automatic (EnergyPlus) sizing. Five example variants are kept in `13_HVAC_Variants/90_Output/`. [`99_Readme/13_HVAC_Variants/HVAC_Variants.md`](99_Readme/13_HVAC_Variants/HVAC_Variants.md) explains them.
+
+## Shiny interface
+
+- `70_Shiny_Interface/`: a web interface to configure and run every process of the repository, follow its log and look at its outputs, and to define new HVAC variants. Start it with `Rscript 70_Shiny_Interface/Shiny_Interface.R`. [`99_Readme/70_Shiny_Interface/Shiny_Interface.md`](99_Readme/70_Shiny_Interface/Shiny_Interface.md) explains it.
+
 ## Analyses
 
 - `50_Weather_Analysis/`: compares, month by month, the percentiles of the hourly temperature and of the daily solar irradiation of the multi-year weather files (each year 2021 to 2023 and all together) with those of the typical year of the same station, for the 99 locations. [`99_Readme/50_Weather_Analysis/Weather_Analysis.md`](99_Readme/50_Weather_Analysis/Weather_Analysis.md) explains it. Run it with `Rscript 50_Weather_Analysis/Weather_Analysis.R`, after `12_Multi_Year_Data/`.
