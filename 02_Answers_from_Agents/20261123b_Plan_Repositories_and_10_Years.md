@@ -10,7 +10,8 @@ Estado: plan pendiente de las respuestas del usuario. No se ejecuta nada antes d
 4. **Borrado.** Se borra `robgaray/EP_Reference_Building_WORK` (interpreto que "el otro repositorio" es ese).
 5. **Decisión A** de la comparación: llevar a nuestro proceso ERA5 las mejoras de la rama de WORK (años bisiestos, códigos de lluvia, `Treat Weather as Actual`, temperaturas del terreno).
 6. **Tres periodos** para las 99 ubicaciones, todos de la misma familia de fuentes: 1 año (año típico TMYx, casos 20 y 22), 3 años y 10 años (ERA5 de Copernicus).
-7. **Plazo:** todos los repositorios terminados y publicados en dos semanas, hasta el 07/12/2026.
+7. **Iluminación ligada a la ocupación.** La carga de iluminación solo se da cuando hay ocupación; el resto de cargas (equipos) se mantienen con independencia de la ocupación.
+8. **Plazo:** todos los repositorios terminados y publicados en dos semanas, hasta el 07/12/2026.
 
 ## Incongruencias y riesgos detectados
 
@@ -26,6 +27,10 @@ Estado: plan pendiente de las respuestas del usuario. No se ejecuta nada antes d
 10. **Operaciones que solo puede hacer el usuario.** Renombrar, borrar y crear repositorios en GitHub. Tras renombrar, esta sesión y las siguientes deben abrirse sobre el repositorio renombrado; conviene fusionar antes la PR #1.
 11. **La clave de Copernicus** solo está en las sesiones nuevas del entorno; esta sesión no la tiene. Las descargas de 10 años se harán en una sesión con la clave.
 12. **Caso 21 con 3 y 10 años.** O un único caso 21 con el periodo como parámetro, o un caso 23 para 10 años. Propuesta: un único caso 21, con el periodo en la configuración.
+
+13. **Iluminación en el modelo actual.** La iluminación de las viviendas sigue un horario fijo (0,05 de 0 a 7 h, 0,4 de 7 a 9 h, 0,1 de 9 a 18 h, 0,7 de 18 a 23 h y 0,1 de 23 a 24 h), igual en todas las zonas y días, y la del local está encendida de 9:30 a 21:30 todos los días, también los domingos y festivos en que está cerrado. En el caso 20 la ocupación de las viviendas nunca baja de 0,3, así que "solo con ocupación" no cambiaría nada si no se define más.
+14. **Qué es "haber ocupación".** En el caso 22, la zona privada está ocupada toda la noche (gente durmiendo): con la regla literal, las luces de los dormitorios estarían encendidas toda la noche. Hace falta una regla más fina (ocupación despierta, o franja horaria, o luz natural).
+15. **Viviendas vacías y vacaciones.** Con la regla, su iluminación será 0; sus equipos seguirán encendidos (frigorífico, etc.), como pide la instrucción.
 
 ## Preguntas
 
@@ -52,6 +57,11 @@ Estado: plan pendiente de las respuestas del usuario. No se ejecuta nada antes d
    - A (recomendada): copiarla como rama `archive/EP_Reference_Building_WORK` en el repositorio de trabajo, y tomar de ella las mejoras de la decisión A.
    - B: no conservarla.
 
+8. **Regla de la iluminación** (casos 20, 21 y 22 y variantes 13).
+   - A (recomendada): iluminación = horario actual de iluminación × (zona ocupada: 1 si hay al menos un ocupante, 0 si no), salvo en la zona privada entre las 0 y las 7 h, donde se considera que duermen (iluminación 0). En el local, la iluminación solo cuando está abierto (ocupación > 0). En el caso 20, la ocupación determinista no cambia el resultado salvo en el local (cerrado domingos).
+   - B: iluminación proporcional a la fracción de ocupación de la zona (ocupantes / ocupantes de la vivienda) × horario actual.
+   - C: la regla literal, iluminación encendida siempre que haya ocupantes, también de noche.
+
 ## Plan de dos semanas (24/11 - 07/12/2026)
 
 | Fechas | Fase | Tareas | Quién |
@@ -61,7 +71,7 @@ Estado: plan pendiente de las respuestas del usuario. No se ejecuta nada antes d
 | 25-27/11 | 2. Proceso ERA5 | Mejoras de la decisión A en el proceso ERA5 (bisiestos, lluvia, terreno, `Treat Weather as Actual`); periodos de 3 y 10 años; pruebas con 3 ubicaciones. | Agente |
 | 27-29/11 | 3. Datos | Descarga de ERA5 2016-2025 para las 99 ubicaciones (sesión con la clave); EPW de 3 y 10 años; análisis `50_` ampliado a los dos periodos; comprobación de licencias. | Agente |
 | 29/11-01/12 | 4. Repositorio meteorológico | Mover `11_`, `12_` y `50_` a él, con README, licencias, cita y catálogo único; publicarlo. | Agente; publicación, usuario |
-| 01-03/12 | 5. Repositorio de trabajo | Búsqueda de los climas (copia local `../<repo_meteo>/` o descarga y caché); caso 21 con periodo de 3 o 10 años y salida horaria para 10 años; casos 20 y 22, variantes 13 e interfaz Shiny adaptados; pruebas de extremo a extremo. | Agente |
+| 01-03/12 | 5. Repositorio de trabajo | Iluminación ligada a la ocupación (casos 20, 21, 22 y variantes 13); búsqueda de los climas (copia local `../<repo_meteo>/` o descarga y caché); caso 21 con periodo de 3 o 10 años y salida horaria para 10 años; casos 20 y 22, variantes 13 e interfaz Shiny adaptados; pruebas de extremo a extremo. | Agente |
 | 03-05/12 | 6. Repositorio público | Script de exportación de la versión pública; documentación en inglés revisada; licencia y cita; primera exportación a `SIM_EP_Building_n_Models`. | Agente; creación del repositorio, usuario |
 | 05-07/12 | 7. Revisión y publicación | Revisión completa (código, documentación, enlaces entre repositorios); correcciones; publicación final; borrado de `EP_Reference_Building_WORK`. | Usuario y agente |
 
