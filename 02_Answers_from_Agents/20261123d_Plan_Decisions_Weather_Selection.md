@@ -46,3 +46,7 @@ Europa (climas de Köppen distintos):
 - `12_Multi_Year_Data` descargará 2016-2025 solo para las 20 ubicaciones de su configuración, y escribirá los EPW de 10 años. El caso 21 recortará 2023-2025 de ellos cuando el periodo elegido sea de 3 años.
 - `50_Weather_Analysis` comparará los 10 años y sus últimos 3 con el año típico, para las 20 ubicaciones.
 - Los EPW de 2021-2023 descargados el 20/11 (99 ubicaciones, en otra sesión) dejan de usarse.
+
+## Confirmación
+
+El usuario confirma la lista de las 20 ubicaciones (23/11/2026).
