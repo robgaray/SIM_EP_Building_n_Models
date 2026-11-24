@@ -14,11 +14,13 @@
 # local copy of that repository, a folder next to the root of
 # this repository; when it is not there, from the cache of weather
 # files of the model; and else it is downloaded from GitHub into
-# that cache. Only the catalogue and the selected .epw files are
-# downloaded.
-# The weather files hold ten years (2016 to 2025). Each one is cut
-# to the years of the simulation, from first_year to last_year,
-# and the cut file is the one that the model is simulated with.
+# that cache. Only the catalogue and the selected weather files
+# are downloaded.
+# The weather files hold ten years (2016 to 2025) and are
+# compressed with gzip (.epw.gz). Each one is read compressed and
+# cut to the years of the simulation, from first_year to
+# last_year, and the cut file, not compressed, is the one that the
+# model is simulated with.
 # -------------------------------------------------------------
 # Inputs
 #   paths      : list, from 01_initiation.R
@@ -31,8 +33,8 @@
 #                  with the columns:
 #                  - name: the name of the folder of the file
 #                  - city: the city it stands for
-#                  - weather_source: the path of its .epw file
-#                    inside the weather repository
+#                  - weather_source: the path of its .epw.gz
+#                    file inside the weather repository
 #                  - time_zone: the time zone of the station [h]
 #                  - weather_file: the path of its .epw file cut
 #                    to the years of the simulation
@@ -47,7 +49,8 @@
 # 4. Cut the weather files to the years of the simulation
 # -------------------------------------------------------------
 # Usage instructions
-# Run by 21_Residential_Building_Multi_Year/Main.R, after 01_initiation.R:
+# Run by 21_Residential_Building_Multi_Year/Main.R, after
+# 01_initiation.R:
 #   source(file.path("21_Residential_Building_Multi_Year",
 #                    "04_Scripts",
 #                    "02_weather_selection.R"))
@@ -66,8 +69,10 @@
       relative_path    = parameters$simulation$weather_catalogue,
       climate_folder   = paths$climate_repository_folder,
       cache_folder     = paths$weather_cache_folder,
-      raw_url          = parameters$simulation$climate_raw_url,
-      lfs_url          = parameters$simulation$climate_lfs_url,
+      download_url     = paste0(
+        parameters$simulation$climate_raw_url,
+        utils::URLencode(parameters$simulation$weather_catalogue)
+      ),
       download_timeout = parameters$simulation$download_timeout
     )
   )
@@ -93,9 +98,10 @@
 
 # -------------------------------------------------------------
 # 3. Find the weather files on disk
-# get_climate_file finds each selected .epw file in the local copy
-# of the weather repository or in the cache, or downloads it, and
-# stops the execution, naming the address, when it cannot.
+# get_climate_file finds each selected .epw.gz file in the local
+# copy of the weather repository or in the cache, or downloads it
+# from GitHub, and stops the execution, naming the address, when
+# it cannot. The file stays compressed.
 # -------------------------------------------------------------
 {
   weather_runs$weather_file <- character(nrow(weather_runs))
@@ -106,8 +112,10 @@
         relative_path    = weather_runs$weather_source[CONT_001],
         climate_folder   = paths$climate_repository_folder,
         cache_folder     = paths$weather_cache_folder,
-        raw_url          = parameters$simulation$climate_raw_url,
-        lfs_url          = parameters$simulation$climate_lfs_url,
+        download_url     = paste0(
+          parameters$simulation$climate_raw_url,
+          utils::URLencode(weather_runs$weather_source[CONT_001])
+        ),
         download_timeout = parameters$simulation$download_timeout
       )
     }

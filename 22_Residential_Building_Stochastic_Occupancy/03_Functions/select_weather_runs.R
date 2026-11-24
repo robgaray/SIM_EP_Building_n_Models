@@ -15,15 +15,17 @@
 # The folders of the catalogue are paths inside the weather
 # repository SIM_Reference_Climate, so the path of each .epw file
 # is given inside that repository too. Whether the file is on disk
-# is checked when it is fetched, by get_climate_file().
+# is checked when it is fetched, by get_climate_file(). The
+# address of the .zip file that holds each .epw file, or - when
+# there is none, is taken from the column source_url.
 # -------------------------------------------------------------
 # Inputs
 #   selection      : data frame. The weather selection, with the
 #                    columns folder and run.
 #   catalogue      : data frame. The catalogue of weather files,
 #                    with the columns city, folder (inside the
-#                    weather repository) and time_zone [h], among
-#                    others.
+#                    weather repository), time_zone [h] and
+#                    source_url, among others.
 # -------------------------------------------------------------
 # Outputs
 #   A data frame with one row per weather file with run = 1, and
@@ -33,6 +35,8 @@
 #   - weather_source: the path of its .epw file inside the
 #     weather repository, with / between folders
 #   - time_zone: the time zone of the station [h]
+#   - download_url: the address of the .zip file that holds its
+#     .epw file, or - when there is none
 # -------------------------------------------------------------
 # Code outline
 # 1. Check the selection
@@ -92,6 +96,7 @@ select_weather_runs <- function(selection,
                               selected_names, ".epw"),
       time_zone      = suppressWarnings(
         as.numeric(catalogue$time_zone[catalogue_rows])),
+      download_url   = catalogue$source_url[catalogue_rows],
       stringsAsFactors = FALSE
     )
 

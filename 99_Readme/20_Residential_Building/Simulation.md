@@ -6,10 +6,25 @@ This readme explains how to simulate the residential building of `20_Residential
 
 The model is simulated for a full year once per selected weather file. For each weather file, the run gives the series of the output variables of the model, at the time step of the model (10 minutes), and a row of an annual summary.
 
+## Weather files
+
+The weather files come from the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate). Its catalogue, `11_Standard_Climate_Files/00_Weather_files.csv`, lists the typical years that this case can be simulated with: one typical meteorological year (TMYx) per location, from [climate.onebuilding.org](https://climate.onebuilding.org), and the SWEC file of Bilbao.
+
+Each selected weather file is looked for in this order:
+
+1. In the local copy of SIM_Reference_Climate, a folder `SIM_Reference_Climate` next to the folder of this repository, when its weather files have been downloaded there.
+2. In `20_Residential_Building/01_Input/Weather_cache/`, where an earlier run left it. This cache is not kept in git.
+3. On climate.onebuilding.org: the `.zip` file of the weather file, given by the catalogue, is downloaded, and its `.epw` file is kept in the cache.
+
+The catalogue itself is taken from the local copy, or else downloaded from GitHub into the cache. Only the catalogue and the selected weather files are downloaded.
+
+The SWEC file of Bilbao has no download address. When it is not in the local copy or in the cache, the run stops and asks to clone SIM_Reference_Climate next to this repository and to run `Rscript 11_Standard_Climate_Files/Main.R` in it, which gets its typical years. A failed download also stops the run, with the address it was tried from.
+
 ## Requirements
 
 - EnergyPlus 26.1, installed from the official EnergyPlus releases. The model is written for that version, and the run stops before starting if the version does not match.
 - R, run from the root of the repository.
+- Optionally, a local copy of SIM_Reference_Climate next to this repository. Without it, an internet connection is needed the first time each weather file is used.
 
 ## How to run it
 
@@ -19,6 +34,9 @@ The model is simulated for a full year once per selected weather file. For each 
    - `parallel_runs`: the number of simulations that run at the same time. On Windows they always run one by one.
    - `keep_raw_output`: 1 to keep every file that EnergyPlus writes, 0 to remove them once the results are saved.
    - `reference_year`: the year given to the typical year of the weather files. It shall not be a leap year.
+   - `weather_catalogue`: the catalogue of the weather files, as a path inside SIM_Reference_Climate.
+   - `climate_raw_url`: the address of the files of SIM_Reference_Climate on GitHub, from where the catalogue is downloaded when there is no local copy.
+   - `download_timeout`: the longest time, in seconds, that a download may take.
 3. Run, from the root of the repository:
 
    ```bash

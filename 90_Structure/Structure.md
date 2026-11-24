@@ -12,21 +12,21 @@ There is no shared code and no shared postprocessing. Everything a model needs, 
 
 The weather files come from the repository `SIM_Reference_Climate`, at the same paths as in that repository:
 
-- `11_Standard_Climate_Files/`: the typical years (TMYx and the SWEC file of Bilbao), one subfolder per location, listed in `11_Standard_Climate_Files/00_Weather_files.csv`. Used by cases 20 and 22.
-- `12_Multi_Year_Data/90_Output/02_Weather/`: the ten-year files (ERA5, 2016 to 2025, with leap days) of 20 locations, stored with Git LFS, listed in `00_Weather_files.csv` of that folder. Used by case 21.
+- `11_Standard_Climate_Files/00_Weather_files.csv`: the catalogue of the typical years (TMYx and the SWEC file of Bilbao). The files themselves are not stored in that repository, because of their licence: its script `11_Standard_Climate_Files/Main.R` downloads them into `11_Standard_Climate_Files/90_Output/<name>/<name>.epw`. Each row gives, in `source_url`, the `.zip` file of climate.onebuilding.org that holds the `.epw` file, or `-` when there is none (the SWEC file). Used by cases 20 and 22.
+- `12_Multi_Year_Data/90_Output/02_Weather/`: the ten-year files (ERA5, 2016 to 2025, with leap days) of 20 locations, compressed with gzip (`<name>/<name>.epw.gz`), listed in `00_Weather_files.csv` of that folder. Used by case 21.
 
-Each model finds the catalogue and the selected `.epw` files with `get_climate_file()` (one copy in the `03_Functions/` of each model):
+Each model finds the catalogue and the selected weather files with `get_climate_file()` (one copy in the `03_Functions/` of each model):
 
-1. In the local copy of the weather repository, the folder `../SIM_Reference_Climate` (key `climate_repository_folder` of the table of paths). A file that is still a Git LFS pointer is skipped.
-2. In the cache of the model, `01_Input/Weather_cache/` (key `weather_cache_folder`), which git ignores.
-3. On GitHub, downloaded into the cache from the address `climate_raw_url` of `02_Config/10_Simulation.csv`; when that gives a Git LFS pointer, from the address `climate_lfs_url`. A failed download stops the run with the address it was tried from.
+1. In the local copy of the weather repository, the folder `../SIM_Reference_Climate` (key `climate_repository_folder` of the table of paths).
+2. In the cache of the model, `01_Input/Weather_cache/` (key `weather_cache_folder`), which git ignores, at the same path as in the weather repository.
+3. Downloaded into the cache. The catalogue, and the `.epw.gz` files of case 21, come from GitHub, at the address `climate_raw_url` of `02_Config/10_Simulation.csv`. The typical years of cases 20 and 22 come from the `.zip` file of their `source_url`, from which only the `.epw` file is kept. A file with no address (`-`) stops the run and asks to run `11_Standard_Climate_Files/Main.R` in a local copy of the weather repository. A failed download stops the run with the address it was tried from.
 
 ## Folder of a model
 
 Each model has a numbered folder of its own, from `20_` on (`20_Residential_Building/`, then `21_...`, `22_...`, and so on), with:
 
 - `Main.R`: the entry point of the model, run from the root of the repository (`Rscript 20_Residential_Building/Main.R`).
-- `01_Input/`: inputs of this model only. `01_Input/Weather_cache/` holds the weather files downloaded from GitHub.
+- `01_Input/`: inputs of this model only. `01_Input/Weather_cache/` holds the weather files downloaded from GitHub or climate.onebuilding.org.
 - `02_Config/`: the configuration of the model, with its table of paths.
 - `03_Functions/`: the functions of the model, one per file.
 - `04_Scripts/`: the scripts, in the order `Main.R` runs them: the simulation with EnergyPlus and the treatment of its results.
@@ -62,7 +62,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 As case 20, with these differences:
 
-- `02_weather_selection.R` takes the ten-year files of the catalogue `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of the weather repository, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
+- `02_weather_selection.R` takes the ten-year files (`.epw.gz`) of the catalogue `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of the weather repository, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. `cut_epw_years()` reads the compressed file directly, so no full uncompressed copy is written. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
 - `03_simulation.R` first writes `90_Output/00_Model/Residential_Building_Multi_Year_run.idf` with `write_multi_year_model()`: a RunPeriod from 1 January of `first_year` to 31 December of `last_year`, with the day of the week of its first day, `Treat Weather as Actual` and `Use Weather File Holidays and Special Days` set to `Yes`, and every `Output:Variable` reported at `output_frequency` (`Timestep` or `Hourly`).
 - `04_results.R` reads the years of the run, leap days included, and gives the annual summary of each year. With `keep_raw_output` = 0, it removes the cut weather file with the files of EnergyPlus.
 
@@ -79,8 +79,9 @@ As case 20, with these differences:
 ## Relations between the folders
 
 ```
-SIM_Reference_Climate (local copy or GitHub) ──> <case>/01_Input/Weather_cache/ (only when downloaded)
-        │ .epw (case 21: cut to its years)
+SIM_Reference_Climate (local copy), GitHub or climate.onebuilding.org
+        │ ──> <case>/01_Input/Weather_cache/ (only when downloaded)
+        │ .epw (case 21: .epw.gz, cut to its years)
         ├─> EnergyPlus ─> <case>/90_Output/
 <case>/05_Models/*.idf ──┘
 ```

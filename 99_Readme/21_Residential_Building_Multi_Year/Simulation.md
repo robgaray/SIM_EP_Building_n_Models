@@ -1,23 +1,35 @@
 # Simulation of case 21
 
-Case 21 simulates the residential building of case 20, described in [`99_Readme/20_Residential_Building/Model_Documentation.md`](../20_Residential_Building/Model_Documentation.md), over three consecutive real years: from 1 January 2021 to 31 December 2023. The building is the same; only the period simulated and the weather change.
+Case 21 simulates the residential building of case 20, described in [`99_Readme/20_Residential_Building/Model_Documentation.md`](../20_Residential_Building/Model_Documentation.md), over several consecutive real years. The building is the same as in case 20; only the period simulated and the weather change.
+
+## Period
+
+The years are set in `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv`, with `first_year` and `last_year`. By default they are 2023 to 2025. The run goes from 1 January of `first_year` to 31 December of `last_year`.
+
+The years are simulated as actual years: each day has its real day of the week, and the leap days (29 February) are included. Any years from 2016 to 2025 can be chosen, as those are the years that the weather files hold.
 
 ## Weather
 
-The weather files are those of `12_Multi_Year_Data/`: three real years of the ERA5 reanalysis for 99 locations of Spain and Europe (see [`99_Readme/12_Multi_Year_Data/Multi_Year_Data.md`](../12_Multi_Year_Data/Multi_Year_Data.md)). They shall be built before this case is run.
+The weather files come from the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate). Each one holds ten real years, 2016 to 2025, for one of 20 locations of Spain and Europe, built from the ERA5 reanalysis. They are kept there as compressed (gzip) files. Their list is `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of that repository.
+
+Each selected weather file is taken from the local copy of SIM_Reference_Climate, when it is cloned next to this repository. Otherwise it is downloaded from GitHub into `21_Residential_Building_Multi_Year/01_Input/Weather_cache/`, where the next runs find it. This cache is not kept in git.
+
+The run then cuts each weather file to the years of the simulation, by itself. The cut file is written to `21_Residential_Building_Multi_Year/90_Output/00_Model/Weather/`, and the model is simulated with it.
 
 ## Differences with case 20
 
-- The run period of the model goes from 1 January 2021 (a Friday) to 31 December 2023, with the years written in the model, so EnergyPlus uses the actual days of the week of those years.
-- The years are set in `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv` (`first_year`, `last_year`). They shall be those of the run period of the model and of the weather files, and shall not include a leap year.
+- The period is that of `first_year` and `last_year`, as actual years with their leap days, instead of one typical year.
+- The output variables are written at the frequency `output_frequency` of `10_Simulation.csv`: `Hourly` (the default) or `Timestep` (every 10 minutes, the time step of the model). Hourly output makes the series of several years much smaller.
 - The annual summary has one row per weather file and year.
-- A run of three years takes about three times longer than a run of one year, and its series take about three times more space (about 1 GB per weather file while it runs).
+- A run of three years takes about three times longer than a run of one year. With hourly output, the series of three years take about 210 MB per weather file.
 
 ## How to run it
 
-1. Build the multi-year weather files: `Rscript 12_Multi_Year_Data/Main.R`.
-2. Choose the weather files in `21_Residential_Building_Multi_Year/02_Config/11_Weather_selection.csv` (at first, only Bilbao).
-3. Run, from the root of the repository:
+1. Install EnergyPlus 26.1 and R.
+2. Optionally, clone SIM_Reference_Climate next to this repository. Without it, the run downloads only the weather files it needs.
+3. Choose the weather files in `21_Residential_Building_Multi_Year/02_Config/11_Weather_selection.csv`: write 1 in the column `run` of each one to simulate. At first, Bilbao, Sevilla and Helsinki are selected.
+4. Check `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv`: the years (`first_year`, `last_year`), the output frequency (`output_frequency`), and the other parameters, as for case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)).
+5. Run, from the root of the repository:
 
    ```bash
    Rscript 21_Residential_Building_Multi_Year/Main.R
@@ -27,6 +39,7 @@ The weather files are those of `12_Multi_Year_Data/`: three real years of the ER
 
 As in case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)), in `21_Residential_Building_Multi_Year/90_Output/`, not kept in git:
 
-- `02_Series/<weather file>.csv` and `.rds`: the series of the three years, every 10 minutes, with the time in UTC.
+- `02_Series/<weather file>.csv` and `.rds`: the series of all the years simulated, at the output frequency, with the time in UTC.
 - `03_Summary/annual_summary.csv`: one row per weather file and year, with the heating and cooling energy and the hours outside the setpoints of that year, separately for the residential zones and for the retail unit, as in case 20.
 - `03_Summary/<weather file>_eplustbl.htm`: the tables of EnergyPlus for the whole run.
+- `00_Model/`: the model of the run and the cut weather files. With `keep_raw_output` = 0, the cut weather files are removed at the end of the run.

@@ -15,8 +15,9 @@
 # -12 and 14 h. Every failure is listed, and the execution stops
 # with all of them in one message.
 # The folders of the catalogue are paths inside the weather
-# repository SIM_Reference_Climate, so the path of each .epw file
-# is given inside that repository too. Whether the file is on disk
+# repository SIM_Reference_Climate, so the path of each weather
+# file is given inside that repository too. The weather files are
+# compressed with gzip (.epw.gz). Whether the file is on disk
 # is checked when it is fetched, by get_climate_file().
 # -------------------------------------------------------------
 # Inputs
@@ -32,7 +33,7 @@
 #   the columns:
 #   - name: the name of the folder of the weather file
 #   - city: the city that the weather file stands for
-#   - weather_source: the path of its .epw file inside the
+#   - weather_source: the path of its .epw.gz file inside the
 #     weather repository, with / between folders
 #   - time_zone: the time zone of the station [h]
 # -------------------------------------------------------------
@@ -92,7 +93,7 @@ select_weather_runs <- function(selection,
       name           = selected_names,
       city           = catalogue$city[catalogue_rows],
       weather_source = paste0(catalogue$folder[catalogue_rows], "/",
-                              selected_names, ".epw"),
+                              selected_names, ".epw.gz"),
       time_zone      = suppressWarnings(
         as.numeric(catalogue$time_zone[catalogue_rows])),
       stringsAsFactors = FALSE

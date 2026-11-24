@@ -13,8 +13,10 @@
 # repository SIM_Reference_Climate. Each one is taken from the
 # local copy of that repository, a folder next to the root of
 # this repository; when it is not there, from the cache of weather
-# files of the model; and else it is downloaded from GitHub into
-# that cache. Only the catalogue and the selected .epw files are
+# files of the model. Else, the catalogue is downloaded from GitHub
+# into that cache, and each selected .epw file is taken out of
+# the .zip file of climate.onebuilding.org that the catalogue
+# gives for it, downloaded into that cache. Only the catalogue and the selected .epw files are
 # downloaded.
 # -------------------------------------------------------------
 # Inputs
@@ -31,6 +33,8 @@
 #                  - weather_source: the path of its .epw file
 #                    inside the weather repository
 #                  - time_zone: the time zone of the station [h]
+#                  - download_url: the address of the .zip file
+#                    that holds its .epw file, or -
 #                  - weather_file: the path of its .epw file on
 #                    disk
 #   The downloaded files, in the cache of weather files of the
@@ -61,8 +65,10 @@
       relative_path    = parameters$simulation$weather_catalogue,
       climate_folder   = paths$climate_repository_folder,
       cache_folder     = paths$weather_cache_folder,
-      raw_url          = parameters$simulation$climate_raw_url,
-      lfs_url          = parameters$simulation$climate_lfs_url,
+      download_url     = paste0(
+        parameters$simulation$climate_raw_url,
+        utils::URLencode(parameters$simulation$weather_catalogue)
+      ),
       download_timeout = parameters$simulation$download_timeout
     )
   )
@@ -89,8 +95,11 @@
 # -------------------------------------------------------------
 # 3. Find the weather files on disk
 # get_climate_file finds each selected .epw file in the local copy
-# of the weather repository or in the cache, or downloads it, and
-# stops the execution, naming the address, when it cannot.
+# of the weather repository or in the cache, or else downloads the
+# .zip file of its source_url and takes the .epw file out of it.
+# It stops the execution, naming the address, when it cannot, and,
+# for a file with no address (-), asks the user to get it with the
+# weather repository.
 # -------------------------------------------------------------
 {
   weather_runs$weather_file <- character(nrow(weather_runs))
@@ -101,8 +110,7 @@
         relative_path    = weather_runs$weather_source[CONT_001],
         climate_folder   = paths$climate_repository_folder,
         cache_folder     = paths$weather_cache_folder,
-        raw_url          = parameters$simulation$climate_raw_url,
-        lfs_url          = parameters$simulation$climate_lfs_url,
+        download_url     = weather_runs$download_url[CONT_001],
         download_timeout = parameters$simulation$download_timeout
       )
     }

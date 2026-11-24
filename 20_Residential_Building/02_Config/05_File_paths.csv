@@ -10,8 +10,8 @@
 #   starts; 0 for what the run itself creates
 # The weather files come from the weather repository
 # SIM_Reference_Climate: from its local copy, a folder next to the
-# root of this repository, or else from GitHub, through the cache
-# of weather files of the model.
+# root of this repository, or else from the cache of weather files
+# of the model, where they are downloaded when they are not there.
 # This file itself, and read_config_table.R and build_paths.R,
 # which read it, are the only paths written in the code.
 # -------------------------------------------------------------

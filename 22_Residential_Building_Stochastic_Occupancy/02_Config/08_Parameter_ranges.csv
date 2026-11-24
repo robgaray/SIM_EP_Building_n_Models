@@ -64,6 +64,5 @@ plots_file,example_days,integer,1,365
 plots_file,file_extension,text,-,-
 simulation_file,weather_catalogue,text,-,-
 simulation_file,climate_raw_url,text,-,-
-simulation_file,climate_lfs_url,text,-,-
 simulation_file,download_timeout,number,1,86400
 simulation_file,retail_pattern,text,-,-

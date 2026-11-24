@@ -7,7 +7,9 @@
 # Overall description
 # Writes an EnergyPlus weather file (EPW) that holds only some
 # consecutive whole years of a weather file of several years, so
-# that the model is simulated over those years only.
+# that the model is simulated over those years only. The weather
+# file of several years may be compressed with gzip (.epw.gz) or
+# not; it is read as it is, and only the cut file is written.
 # The data rows whose year (first field) is between first_year and
 # last_year are kept, 29 February included. The header is kept,
 # with two changes:
@@ -21,7 +23,7 @@
 # -------------------------------------------------------------
 # Inputs
 #   source_file : character. The path of the EPW file of several
-#                 years.
+#                 years, compressed with gzip (.epw.gz) or not.
 #   target_file : character. The path of the EPW file to write.
 #   first_year  : integer [year]. The first year kept.
 #   last_year   : integer [year]. The last year kept.
@@ -51,11 +53,16 @@ cut_epw_years <- function(source_file,
 
   # -------------------------------------------------------------
   # 1. Read the file and keep the rows of the years
-  # An EPW file has eight header lines before its data rows. The
-  # first three fields of a data row are its year, month and day.
+  # A gzfile connection reads a compressed file and a file that is
+  # not compressed alike. An EPW file has eight header lines before
+  # its data rows. The first three fields of a data row are its
+  # year, month and day.
   # -------------------------------------------------------------
   {
-    epw_lines <- readLines(source_file, warn = FALSE)
+    source_connection <- gzfile(source_file, open = "rt")
+    epw_lines         <- readLines(source_connection, warn = FALSE)
+    close(source_connection)
+
     header    <- epw_lines[1:8]
     data_rows <- epw_lines[-(1:8)]
 
@@ -70,7 +77,7 @@ cut_epw_years <- function(source_file,
     data_rows  <- data_rows[kept]
     row_fields <- row_fields[kept, , drop = FALSE]
 
-    rm(list = c("epw_lines", "kept"))
+    rm(list = c("source_connection", "epw_lines", "kept"))
   }
 
   # -------------------------------------------------------------

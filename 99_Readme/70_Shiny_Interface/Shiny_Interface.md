@@ -18,12 +18,10 @@ One tab per part of the repository, as listed in `70_Shiny_Interface/02_Config/1
 
 | Tab | Part | Main script |
 | --- | --- | --- |
-| 12 Multi-year weather | `12_Multi_Year_Data/` | `Main.R` (needs `CDSAPI_URL` and `CDSAPI_KEY`) |
 | 13 HVAC variants | `13_HVAC_Variants/` | `Main.R` |
 | 20 Residential building | `20_Residential_Building/` | `Main.R` |
 | 21 Multi-year | `21_Residential_Building_Multi_Year/` | `Main.R` |
 | 22 Stochastic occupancy | `22_Residential_Building_Stochastic_Occupancy/` | `Main.R` |
-| 50 Weather analysis | `50_Weather_Analysis/` | `Weather_Analysis.R` |
 
 In each tab:
 
@@ -41,4 +39,4 @@ In each tab:
 ## Notes
 
 - The interface listens on `127.0.0.1` by default, so it can only be opened from the same computer.
-- The long runs (the 99 downloads of `12_`, the simulations of several weather files) keep running if the browser is closed, as long as the interface is running.
+- The long runs (the simulations of several weather files) keep running if the browser is closed, as long as the interface is running.

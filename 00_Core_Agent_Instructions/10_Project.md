@@ -20,16 +20,14 @@ The code headers use this name and address (see "Code headers" in `03_Code_Style
 
 The repository follows the common folder scheme for a heavy project (see "Folder scheme" in `02_Repository_Structure.md`). Each EnergyPlus building model is a part of its own. There is no shared code and no shared postprocessing.
 
-- `11_Standard_Climate_Files/`: the typical-year weather files shared by every model, one subfolder per location, listed in `11_Standard_Climate_Files/00_Weather_files.csv`.
-- `12_Multi_Year_Data/`: a part of its own (`Main.R`, `02_Config/`, `03_Functions/`, `04_Scripts/`, `90_Output/`) that builds weather files of three consecutive real years from the ERA5 reanalysis, for the locations of `11_Standard_Climate_Files/`. Its files, in `12_Multi_Year_Data/90_Output/02_Weather/`, are not committed.
-- These two folders are the only shared inputs.
 - `13_HVAC_Variants/`: a part of its own that writes HVAC variants of the model of case 20, one per row of its `02_Config/11_Variants.csv` (heating and cooling of the apartments and of the retail unit, each unlimited, manual or autosized). Its models, in `13_HVAC_Variants/90_Output/`, are committed as examples.
-- One folder per building model (case), numbered from `20_` on: `20_Residential_Building/` (one typical year), `21_Residential_Building_Multi_Year/` (three real years, with the files of `12_Multi_Year_Data/`) and `22_Residential_Building_Stochastic_Occupancy/` (stochastic occupancy). Each has `Main.R`, `01_Input/` (inputs of this model only, when needed), `02_Config/`, `03_Functions/`, `04_Scripts/` (the simulation and the treatment of its results), `05_Models/` (the EnergyPlus model, `.idf`) and `90_Output/` (the results).
-- `50_Weather_Analysis/`: a self-contained report (see "Self-contained folders" in `02_Repository_Structure.md`), run by `50_Weather_Analysis/Weather_Analysis.R`, that compares the multi-year weather files of `12_Multi_Year_Data/` with the typical years of `11_Standard_Climate_Files/`, by monthly percentiles of the temperature and of the daily solar irradiation.
+- One folder per building model (case), numbered from `20_` on: `20_Residential_Building/` (one typical year), `21_Residential_Building_Multi_Year/` (the real years `first_year` to `last_year` of its configuration, 2023 to 2025 by default, leap days included, with weather files cut from the ten-year ERA5 files) and `22_Residential_Building_Stochastic_Occupancy/` (stochastic occupancy). Each has `Main.R`, `01_Input/` (inputs of this model only, when needed), `02_Config/`, `03_Functions/`, `04_Scripts/` (the simulation and the treatment of its results), `05_Models/` (the EnergyPlus model, `.idf`) and `90_Output/` (the results).
 - `70_Shiny_Interface/`: an auxiliary tool (see "Self-contained folders" in `02_Repository_Structure.md`), run by `70_Shiny_Interface/Shiny_Interface.R`, a Shiny interface that edits the configuration of every part, runs its main script, shows its log and its outputs, and adds HVAC variants. It holds no calculation of its own: every process stays in its part.
 - `90_Structure/`: the models, their code and the relations between the folders.
-- `99_Readme/`: one readme folder per process, with the same number and name as its folder (`11_Standard_Climate_Files/` for the standard climate files, one per model). Together with `README.md`, it is the only documentation shared by the whole project.
+- `99_Readme/`: one readme folder per process, with the same number and name as its folder (for example `99_Readme/20_Residential_Building/`, one per model and one per tool). Together with `README.md`, it is the only documentation shared by the whole project.
 - `999_Repository_Checks/`: the checks of the rules that can be checked mechanically (see "Before closing a change" in `01_General_Rules.md`). Its configuration lists the configuration and function folders of every model.
+
+The weather files come from the separate repository SIM_Reference_Climate (<https://github.com/robgaray/SIM_Reference_Climate>). Each case takes them from its local copy, `../SIM_Reference_Climate`, or else downloads them into its own `01_Input/Weather_cache/`, which is not committed. The typical years are downloaded from climate.onebuilding.org when no local copy has them.
 
 Each `Main.R` is run from the root of the repository, for example `Rscript 20_Residential_Building/Main.R`, and every path of its table of paths is relative to the root.
 
@@ -46,9 +44,7 @@ The project has no private data: the buildings are synthetic and the weather fil
 
 ## Other rules
 
-- Weather files are only taken from recognised sources of weather data for building simulation (the EnergyPlus weather data and climate.onebuilding.org), never generated from other weather services. Each new file gets a row in `11_Standard_Climate_Files/00_Weather_files.csv`, with the address it was downloaded from.
-- The one exception, by decision of the user, is `12_Multi_Year_Data/`, which builds weather files of real years from the ERA5 reanalysis of the Copernicus Climate Data Store. Access to it uses the environment variables `CDSAPI_URL` and `CDSAPI_KEY`; the token is never written in the repository.
-
+- Weather files come only from the repository SIM_Reference_Climate, which keeps their sources and licences.
 - The building models are written for EnergyPlus 26.1. A model for another version is converted, or its version is stated in its documentation and in the configuration of the simulation.
 - A new building model gets a new numbered folder `NN_Name/` with the full set of subfolders, and its documentation in `99_Readme/NN_Name/`, in the same change. Its configuration and function folders are added to `999_Repository_Checks/check_repository_config.csv`.
 - The results of the `90_Output/` folder of each model, CSV and RDS series included, are not committed: they are regenerated by running its `Main.R`. The one exception is the models of `13_HVAC_Variants/90_Output/`.

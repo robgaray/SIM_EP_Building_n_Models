@@ -17,11 +17,10 @@
 #   path inside the weather repository SIM_Reference_Climate, with
 #   / between folders.
 # - climate_raw_url: the address of the files of the weather
-#   repository on GitHub, from where a file that is neither in its
-#   local copy nor in the cache of the model is downloaded.
-# - climate_lfs_url: the address of the files of the weather
-#   repository that are stored with Git LFS, used when the first
-#   address gives an LFS pointer instead of the file.
+#   repository on GitHub, from where the catalogue is downloaded
+#   when it is neither in its local copy nor in the cache of the
+#   model. A weather file that is in neither is downloaded from
+#   the address of its row of the catalogue (source_url).
 # - download_timeout: the longest time a download may take.
 # - retail_pattern: regular expression of the keys of EnergyPlus
 #   (zones and ideal loads systems) of the retail unit, compared
@@ -44,7 +43,6 @@ reference_year,2023,year
 # Weather files
 weather_catalogue,11_Standard_Climate_Files/00_Weather_files.csv,-(text)
 climate_raw_url,https://raw.githubusercontent.com/robgaray/SIM_Reference_Climate/main/,-(text)
-climate_lfs_url,https://media.githubusercontent.com/media/robgaray/SIM_Reference_Climate/main/,-(text)
 download_timeout,600,s
 #
 # Annual summary

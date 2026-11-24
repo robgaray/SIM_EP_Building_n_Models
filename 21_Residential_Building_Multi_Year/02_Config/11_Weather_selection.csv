@@ -7,7 +7,7 @@
 # SIM_Reference_Climate.
 # - folder: the folder of the weather file, as the catalogue gives it
 # - run: 1 to simulate the model with this weather file, 0 not to.
-#   Each run of three years at hourly output writes about 100 MB
+#   Each run of three years at hourly output writes about 210 MB
 #   of results.
 # -------------------------------------------------------------
 folder,run
