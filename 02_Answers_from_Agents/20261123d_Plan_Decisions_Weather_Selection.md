@@ -50,3 +50,7 @@ Europa (climas de Köppen distintos):
 ## Confirmación
 
 El usuario confirma la lista de las 20 ubicaciones (23/11/2026).
+
+## Nombre del repositorio meteorológico
+
+El usuario ha creado el repositorio meteorológico como `robgaray/SIM_Reference_Climate` (24/11/2026). Sustituye al nombre `SIM_EP_Weather_Data` de la respuesta 1 de `20261123c_Plan_Decisions.md`. La copia local que busca el código es, por tanto, el directorio `SIM_Reference_Climate/` junto al directorio del repositorio de simulación.
