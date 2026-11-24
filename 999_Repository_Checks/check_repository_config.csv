@@ -43,15 +43,11 @@ general,code_extension,.sh
 general,code_extension,.py
 general,config_extension,.csv
 general,config_extension,.txt
-general,config_folder,12_Multi_Year_Data/02_Config
 general,config_folder,13_HVAC_Variants/02_Config
 general,function_folder,13_HVAC_Variants/03_Functions
-general,function_folder,12_Multi_Year_Data/03_Functions
 general,config_folder,20_Residential_Building/02_Config
-general,config_folder,50_Weather_Analysis/02_Config
 general,config_folder,70_Shiny_Interface/02_Config
 general,function_folder,70_Shiny_Interface/03_Functions
-general,function_folder,50_Weather_Analysis/03_Functions
 general,function_folder,20_Residential_Building/03_Functions
 general,function_folder,20_Residential_Building/05_Models
 general,config_folder,21_Residential_Building_Multi_Year/02_Config

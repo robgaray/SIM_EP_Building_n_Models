@@ -8,12 +8,17 @@
 # Entry point of the part of the residential building of Bilbao.
 # It runs the scripts of 20_Residential_Building/04_Scripts/ in
 # order: the simulation of the EnergyPlus model of the part with
-# the weather files of 11_Standard_Climate_Files/, and the treatment of
-# its results.
+# the typical-year weather files of the weather repository
+# SIM_Reference_Climate, and the treatment of its results. The
+# weather files are taken from the local copy of that repository,
+# a folder next to the root of this repository, or else downloaded
+# from GitHub into 20_Residential_Building/01_Input/Weather_cache/.
 # -------------------------------------------------------------
 # Inputs
 #   20_Residential_Building/02_Config/: the configuration files of
 #     the part
+#   The catalogue and the selected weather files of the weather
+#   repository SIM_Reference_Climate
 # -------------------------------------------------------------
 # Outputs
 #   In 20_Residential_Building/90_Output/:
@@ -50,7 +55,7 @@
 # 2. Weather selection
 # 02_weather_selection.R lists the weather files that the model is
 # simulated with, from the configuration and the catalogue of
-# weather files.
+# weather files, and finds or downloads them.
 # -------------------------------------------------------------
 {
   source(file.path("20_Residential_Building",

@@ -13,8 +13,9 @@
 # and eplusout.csv holds their rows first. Each year of the run
 # period starts at a row of 1 January that follows a row of
 # another day. The run period starts at the first of the last
-# year_count of those starts. It shall hold 365 days a year of
-# equal time steps.
+# year_count of those starts. It shall hold every day of its
+# years, 29 February of the leap years included, in time steps of
+# one equal length.
 # The time
 # EnergyPlus gives the month, the day and the end of each time
 # step, without the year, in the local standard time of the
@@ -100,8 +101,9 @@ read_energyplus_csv <- function(file,
   # -------------------------------------------------------------
   # 3. Build the time
   # The clock time is split into hours, minutes and seconds, so
-  # that 24:00:00 becomes the end of its day. The rows shall be 365
-  # days a year of one equal time step.
+  # that 24:00:00 becomes the end of its day. The rows shall cover
+  # the whole years of the run period, leap days included, in time
+  # steps of one equal length.
   # -------------------------------------------------------------
   {
     day_text   <- substr(date_time, 1, 5)
@@ -124,12 +126,19 @@ read_energyplus_csv <- function(file,
                     clock[, 1] * 3600 + clock[, 2] * 60 + clock[, 3] -
                     time_zone * 3600
 
-    time_steps <- unique(diff(as.numeric(results$time)))
+    time_steps    <- unique(diff(as.numeric(results$time)))
+    period_length <- as.numeric(difftime(
+      as.POSIXct(sprintf("%d-01-01", first_year + year_count),
+                 tz = "UTC"),
+      as.POSIXct(sprintf("%d-01-01", first_year),
+                 tz = "UTC"),
+      units = "secs"))
 
     if (length(time_steps) != 1 ||
-        nrow(results) * time_steps != year_count * 365 * 86400) {
+        nrow(results) * time_steps != period_length) {
       stop(paste("The rows of the run period in", file, "are not",
-                 year_count, "years of 365 days of one equal time step"))
+                 year_count, "whole years, from", first_year,
+                 "on, of one equal time step"))
     }
 
     results <- results[, c("time", setdiff(names(results),
@@ -137,7 +146,7 @@ read_energyplus_csv <- function(file,
     rownames(results) <- NULL
 
     rm(list = c("date_time", "day_text", "clock_text", "clock",
-                "day_start", "time_steps", "row_year"))
+                "day_start", "time_steps", "period_length", "row_year"))
   }
 
   return(results)

@@ -10,12 +10,19 @@
 # retail unit. It runs the scripts of
 # 22_Residential_Building_Stochastic_Occupancy/04_Scripts/ in
 # order: it draws the occupancy, writes the model with it, draws
-# its graphs, simulates the model with the weather files of
-# 11_Standard_Climate_Files/, and treats the results.
+# its graphs, simulates the model with the typical-year weather
+# files of the weather repository SIM_Reference_Climate, and
+# treats the results. The weather files are taken from the local
+# copy of that repository, a folder next to the root of this
+# repository, or else downloaded from GitHub into
+# 22_Residential_Building_Stochastic_Occupancy/01_Input/
+# Weather_cache/.
 # -------------------------------------------------------------
 # Inputs
 #   22_Residential_Building_Stochastic_Occupancy/02_Config/:
 #     the configuration files of the part
+#   The catalogue and the selected weather files of the weather
+#   repository SIM_Reference_Climate
 # -------------------------------------------------------------
 # Outputs
 #   In 22_Residential_Building_Stochastic_Occupancy/90_Output/:
@@ -94,7 +101,7 @@
 # 5. Weather selection
 # 05_weather_selection.R lists the weather files that the model is
 # simulated with, from the configuration and the catalogue of
-# weather files.
+# weather files, and finds or downloads them.
 # -------------------------------------------------------------
 {
   source(file.path("22_Residential_Building_Stochastic_Occupancy",

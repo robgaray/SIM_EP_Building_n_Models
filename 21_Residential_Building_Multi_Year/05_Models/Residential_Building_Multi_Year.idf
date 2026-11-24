@@ -93,19 +93,20 @@
     1.0;                                !- Sky Clearness
 
   RunPeriod,
-    Years_2021_2023,                 !- Name
+    Years_2023_2025,                    !- Name
     1,                                  !- Begin Month
     1,                                  !- Begin Day of Month
-    2021,                                 !- Begin Year
+    2023,                               !- Begin Year
     12,                                 !- End Month
     31,                                 !- End Day of Month
-    2023,                                 !- End Year
-    Friday,                             !- Day of Week for Start Day
-    No,                                 !- Use Weather File Holidays and Special Days
+    2025,                               !- End Year
+    Sunday,                             !- Day of Week for Start Day
+    Yes,                                !- Use Weather File Holidays and Special Days
     No,                                 !- Use Weather File Daylight Saving Period
     No,                                 !- Apply Weekend Holiday Rule
     Yes,                                !- Use Weather File Rain Indicators
-    Yes;                                !- Use Weather File Snow Indicators
+    Yes,                                !- Use Weather File Snow Indicators
+    Yes;                                !- Treat Weather as Actual
 
   Site:GroundTemperature:BuildingSurface,
     20.0,                               !- Jan

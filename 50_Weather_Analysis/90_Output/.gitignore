@@ -1,5 +1,0 @@
-# Everything the code of this part generates stays out of git,
-# apart from the files that keep the folder.
-/*
-!/.gitkeep
-!/.gitignore

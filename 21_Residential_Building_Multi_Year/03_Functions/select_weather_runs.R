@@ -10,25 +10,30 @@
 # of weather files. It checks that every folder of the selection
 # is written once, that every folder with run = 1 is in the
 # catalogue (a folder with run = 0 may be missing from it, when
-# its multi-year file has not been built), that run is 0 or 1,
-# that the time zone of each selected file is a number between
-# -12 and 14 h, and that its .epw file exists. Every failure is
-# listed, and the execution stops with all of them in one message.
+# the weather repository does not hold it), that run is 0 or 1,
+# and that the time zone of each selected file is a number between
+# -12 and 14 h. Every failure is listed, and the execution stops
+# with all of them in one message.
+# The folders of the catalogue are paths inside the weather
+# repository SIM_Reference_Climate, so the path of each .epw file
+# is given inside that repository too. Whether the file is on disk
+# is checked when it is fetched, by get_climate_file().
 # -------------------------------------------------------------
 # Inputs
 #   selection      : data frame. The weather selection, with the
 #                    columns folder and run.
 #   catalogue      : data frame. The catalogue of weather files,
-#                    with the columns city, folder and time_zone
-#                    [h], among others.
-#   weather_folder : character. The folder of the weather files.
+#                    with the columns city, folder (inside the
+#                    weather repository) and time_zone [h], among
+#                    others.
 # -------------------------------------------------------------
 # Outputs
 #   A data frame with one row per weather file with run = 1, and
 #   the columns:
 #   - name: the name of the folder of the weather file
 #   - city: the city that the weather file stands for
-#   - weather_file: the path of its .epw file
+#   - weather_source: the path of its .epw file inside the
+#     weather repository, with / between folders
 #   - time_zone: the time zone of the station [h]
 # -------------------------------------------------------------
 # Code outline
@@ -39,13 +44,11 @@
 # Usage instructions
 # weather_runs <- select_weather_runs(
 #   selection      = parameters$weather_selection,
-#   catalogue      = weather_catalogue,
-#   weather_folder = paths$weather_folder
+#   catalogue      = weather_catalogue
 # )
 # -------------------------------------------------------------
 select_weather_runs <- function(selection,
-                                catalogue,
-                                weather_folder
+                                catalogue
                                 ) {
 
   # -------------------------------------------------------------
@@ -86,12 +89,11 @@ select_weather_runs <- function(selection,
     catalogue_rows <- match(selected_names, catalogue_names)
 
     weather_runs <- data.frame(
-      name         = selected_names,
-      city         = catalogue$city[catalogue_rows],
-      weather_file = file.path(weather_folder,
-                               selected_names,
-                               paste0(selected_names, ".epw")),
-      time_zone    = suppressWarnings(
+      name           = selected_names,
+      city           = catalogue$city[catalogue_rows],
+      weather_source = paste0(catalogue$folder[catalogue_rows], "/",
+                              selected_names, ".epw"),
+      time_zone      = suppressWarnings(
         as.numeric(catalogue$time_zone[catalogue_rows])),
       stringsAsFactors = FALSE
     )
@@ -107,14 +109,8 @@ select_weather_runs <- function(selection,
                   sprintf("time_zone of %s is not between -12 and 14 h",
                           weather_runs$name[bad_zone]))
 
-    missing_files <- weather_runs$weather_file[
-      !file.exists(weather_runs$weather_file)]
-    failures      <- c(failures,
-                       sprintf("weather file not found: %s",
-                               missing_files))
-
     rm(list = c("catalogue_names", "selected_names", "catalogue_rows",
-                "bad_zone", "missing_files"))
+                "bad_zone"))
   }
 
   # -------------------------------------------------------------

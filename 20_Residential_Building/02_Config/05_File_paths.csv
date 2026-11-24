@@ -8,6 +8,10 @@
 # - path: the path, with / between folders
 # - check: 1 when the file or folder must exist before the run
 #   starts; 0 for what the run itself creates
+# The weather files come from the weather repository
+# SIM_Reference_Climate: from its local copy, a folder next to the
+# root of this repository, or else from GitHub, through the cache
+# of weather files of the model.
 # This file itself, and read_config_table.R and build_paths.R,
 # which read it, are the only paths written in the code.
 # -------------------------------------------------------------
@@ -27,9 +31,11 @@ functions_folder,20_Residential_Building/03_Functions,1
 models_folder,20_Residential_Building/05_Models,1
 #
 # Data
-weather_folder,11_Standard_Climate_Files,1
-weather_catalogue_file,11_Standard_Climate_Files/00_Weather_files.csv,1
 model_file,20_Residential_Building/05_Models/Residential_Building.idf,1
+#
+# Weather files
+climate_repository_folder,../SIM_Reference_Climate,0
+weather_cache_folder,20_Residential_Building/01_Input/Weather_cache,0
 #
 # Outputs
 raw_output_folder,20_Residential_Building/90_Output/01_Raw,0

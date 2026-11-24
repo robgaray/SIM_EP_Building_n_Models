@@ -21,5 +21,10 @@ simulation_file,energyplus_version,text,-,-
 simulation_file,parallel_runs,integer,1,64
 simulation_file,keep_raw_output,integer,0,1
 simulation_file,first_year,integer,1940,last_year
-simulation_file,last_year,integer,1940,2100
+simulation_file,last_year,integer,first_year,2100
+simulation_file,output_frequency,text,-,-
+simulation_file,weather_catalogue,text,-,-
+simulation_file,climate_raw_url,text,-,-
+simulation_file,climate_lfs_url,text,-,-
+simulation_file,download_timeout,number,1,86400
 simulation_file,retail_pattern,text,-,-

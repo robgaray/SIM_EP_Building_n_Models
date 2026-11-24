@@ -16,6 +16,16 @@
 #   1 January shall fall on the day of the week of the RunPeriod
 #   of the model (Tuesday), so that the dates of the series and
 #   the days of the week of the simulation agree.
+# - weather_catalogue: the catalogue of the weather files, as a
+#   path inside the weather repository SIM_Reference_Climate, with
+#   / between folders.
+# - climate_raw_url: the address of the files of the weather
+#   repository on GitHub, from where a file that is neither in its
+#   local copy nor in the cache of the model is downloaded.
+# - climate_lfs_url: the address of the files of the weather
+#   repository that are stored with Git LFS, used when the first
+#   address gives an LFS pointer instead of the file.
+# - download_timeout: the longest time a download may take.
 # - retail_pattern: regular expression of the keys of EnergyPlus
 #   (zones and ideal loads systems) of the retail unit, compared
 #   without regard to case. The annual summary is given separately
@@ -33,6 +43,12 @@ keep_raw_output,0,-(boolean 0/1)
 #
 # Time of the series
 reference_year,2019,year
+#
+# Weather files
+weather_catalogue,11_Standard_Climate_Files/00_Weather_files.csv,-(text)
+climate_raw_url,https://raw.githubusercontent.com/robgaray/SIM_Reference_Climate/main/,-(text)
+climate_lfs_url,https://media.githubusercontent.com/media/robgaray/SIM_Reference_Climate/main/,-(text)
+download_timeout,600,s
 #
 # Annual summary
 retail_pattern,^RETAIL,-(text)

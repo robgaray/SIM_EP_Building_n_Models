@@ -5,8 +5,10 @@
 # Developed by Roberto Garay Martinez
 # -------------------------------------------------------------
 # Overall description
-# Simulates the model with EnergyPlus once per selected weather
-# file. The runs are independent, so several of them run at the
+# Writes the model that is simulated, with the RunPeriod of the
+# years of the simulation and the reporting frequency of the
+# configuration, and simulates it with EnergyPlus once per
+# selected weather file. The runs are independent, so several of them run at the
 # same time, as many as parallel_runs. On Windows, where R cannot
 # share them out this way, they run one by one. A run that fails
 # does not stop the others: its exit status is kept, and the
@@ -22,12 +24,14 @@
 #                  - run_folder: the folder of the run
 #                  - status: the exit status of EnergyPlus, 0 when
 #                    the run ended well
+#   The model that is simulated, in paths$run_model_file.
 #   The results of EnergyPlus, one folder per weather file in
 #   21_Residential_Building_Multi_Year/90_Output/01_Raw/.
 # -------------------------------------------------------------
 # Code outline
-# 1. Check EnergyPlus and the model
-# 2. Run the simulations
+# 1. Write the model of the simulation
+# 2. Check EnergyPlus and the model
+# 3. Run the simulations
 # -------------------------------------------------------------
 # Usage instructions
 # Run by 21_Residential_Building_Multi_Year/Main.R, after
@@ -38,7 +42,24 @@
 # -------------------------------------------------------------
 
 # -------------------------------------------------------------
-# 1. Check EnergyPlus and the model
+# 1. Write the model of the simulation
+# write_multi_year_model copies the model of the part with a
+# RunPeriod from 1 January of first_year to 31 December of
+# last_year, run as actual years, 29 February included, and with
+# every output variable reported at output_frequency.
+# -------------------------------------------------------------
+{
+  write_multi_year_model(
+    template_file    = paths$model_file,
+    model_file       = paths$run_model_file,
+    first_year       = parameters$simulation$first_year,
+    last_year        = parameters$simulation$last_year,
+    output_frequency = parameters$simulation$output_frequency
+  )
+}
+
+# -------------------------------------------------------------
+# 2. Check EnergyPlus and the model
 # check_energyplus finds the program and stops the execution if
 # the model is not written for the version of the configuration,
 # before any run starts.
@@ -47,7 +68,7 @@
   energyplus_path <- check_energyplus(
     executable = parameters$simulation$energyplus_executable,
     version    = parameters$simulation$energyplus_version,
-    model_file = paths$model_file
+    model_file = paths$run_model_file
   )
 
   weather_runs$run_folder <- file.path(paths$raw_output_folder,
@@ -55,7 +76,7 @@
 }
 
 # -------------------------------------------------------------
-# 2. Run the simulations
+# 3. Run the simulations
 # run_energyplus simulates the model with one weather file in its
 # own folder, and returns the exit status of EnergyPlus.
 # -------------------------------------------------------------
@@ -74,7 +95,7 @@
     function(CONT_001) {
       run_energyplus(
         energyplus_path = energyplus_path,
-        model_file      = paths$model_file,
+        model_file      = paths$run_model_file,
         weather_file    = weather_runs$weather_file[CONT_001],
         output_folder   = weather_runs$run_folder[CONT_001]
       )

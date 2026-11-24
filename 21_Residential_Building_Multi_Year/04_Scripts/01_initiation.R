@@ -141,35 +141,14 @@
     file_key = "simulation_file"
   )
 
-  # The multi-year weather files hold 365 days a year, so the years
-  # of the simulation shall not include a leap year. They shall
-  # also be those of the RunPeriod of the model.
-  run_years  <- seq(parameters$simulation$first_year,
-                    parameters$simulation$last_year)
-  leap_years <- run_years[(run_years %% 4 == 0 & run_years %% 100 != 0) |
-                          run_years %% 400 == 0]
-
-  if (length(leap_years) > 0) {
-    stop(paste("The years of the simulation include leap years:",
-               paste(leap_years, collapse = ", ")))
+  # The output variables are reported at the time step of the
+  # model or every hour, the two frequencies whose series have one
+  # equal time step that the treatment of the results can read.
+  if (!parameters$simulation$output_frequency %in% c("Timestep",
+                                                     "Hourly")) {
+    stop(paste("output_frequency shall be Timestep or Hourly, not",
+               parameters$simulation$output_frequency))
   }
-
-  model_lines   <- trimws(sub("!.*$", "", readLines(paths$model_file,
-                                                    warn = FALSE)))
-  run_period    <- which(tolower(model_lines) == "runperiod,")[1]
-  model_years   <- as.numeric(sub("[,;]$", "",
-                                  model_lines[run_period + c(4, 7)]))
-
-  if (any(is.na(model_years)) ||
-      any(model_years != c(parameters$simulation$first_year,
-                           parameters$simulation$last_year))) {
-    stop(paste("The RunPeriod of the model does not go from",
-               parameters$simulation$first_year, "to",
-               parameters$simulation$last_year))
-  }
-
-  rm(list = c("run_years", "leap_years", "model_lines", "run_period",
-              "model_years"))
 
   # validate_output_variables checks the names, the limits and the
   # summary of every output variable.

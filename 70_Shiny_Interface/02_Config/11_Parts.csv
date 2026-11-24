@@ -11,9 +11,7 @@
 # -------------------------------------------------------------
 folder,script,title,description
 -(text),-(text),-(text),-(text)
-12_Multi_Year_Data,Main.R,12 Multi-year weather,Downloads the ERA5 reanalysis of 2021 to 2023 from the Copernicus CDS and builds weather files of three years. Needs the environment variables CDSAPI_URL and CDSAPI_KEY.
 13_HVAC_Variants,Main.R,13 HVAC variants,Writes the HVAC variants of the model: heating and cooling of the apartments and of the retail unit with unlimited / manual / automatic sizing.
-20_Residential_Building,Main.R,20 Residential building,Simulates the residential building with EnergyPlus for one typical year with the selected weather files.
-21_Residential_Building_Multi_Year,Main.R,21 Multi-year,Simulates the residential building from 2021 to 2023 with the multi-year weather files.
+20_Residential_Building,Main.R,20 Residential building,Simulates the residential building with EnergyPlus for one typical year with the selected weather files of the SIM_Reference_Climate repository.
+21_Residential_Building_Multi_Year,Main.R,21 Multi-year,Simulates the residential building over the real years of its configuration (2023 to 2025 by default) cut from the ten-year ERA5 weather files of the SIM_Reference_Climate repository.
 22_Residential_Building_Stochastic_Occupancy,Main.R,22 Stochastic occupancy,Draws the stochastic occupancy of every apartment and of the retail unit and simulates the building with it.
-50_Weather_Analysis,Weather_Analysis.R,50 Weather analysis,Compares by monthly percentiles the temperature and solar irradiation of the ERA5 years with the typical year of each station.

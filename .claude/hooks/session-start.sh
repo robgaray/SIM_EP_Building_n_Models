@@ -23,17 +23,17 @@
 #   On a developer's own machine R is expected to be set up already.
 # -------------------------------------------------------------
 # Package list
-# The R packages are read from 12_Config/00_Libraries.txt, the
-# library file that the initiation script reads too, so that this
-# hook never keeps a list of its own. When the file does not exist,
-# R is installed alone and a warning names the missing file.
+# The R packages are read from the library file of each part,
+# <part>/02_Config/00_Libraries.txt, which its initiation script
+# reads too, so that this hook never keeps a list of its own. When
+# no such file exists, R is installed alone, with a warning.
 # -------------------------------------------------------------
 # Inputs
 # - CLAUDE.md, and the files it imports.
 # - The files of 04_Consolidated_Decisions/.
 # - The files of the repository, for the repository checks.
-# - 12_Config/00_Libraries.txt and 12_Config/06_Computing.csv, in
-#   cloud sessions.
+# - <part>/02_Config/00_Libraries.txt and
+#   <part>/02_Config/06_Computing.csv, in cloud sessions.
 # - The environment variables CLAUDE_PROJECT_DIR (the root of the
 #   repository) and CLAUDE_CODE_REMOTE (true in cloud sessions).
 # -------------------------------------------------------------
@@ -133,26 +133,29 @@ fi
 
 # -------------------------------------------------------------
 # 5. Build the list of R packages and find the CRAN mirror
-# Lines starting with # and blank lines of the library file are
-# skipped. The CRAN mirror is the one of 12_Config/06_Computing.csv,
-# the same that the initiation script uses; without that file,
-# the main CRAN site is used.
+# Each part keeps its libraries in its library file,
+# <part>/02_Config/00_Libraries.txt; lines starting with # and
+# blank lines are skipped. The CRAN mirror is the one of the first
+# <part>/02_Config/06_Computing.csv, the same that the initiation
+# scripts use; without that file, the main CRAN site is used.
 # -------------------------------------------------------------
-LIBRARY_FILE="12_Config/00_Libraries.txt"
-COMPUTING_FILE="12_Config/06_Computing.csv"
 CRAN_REPOSITORY="https://cloud.r-project.org"
-if [ -f "$REPO_DIR/$COMPUTING_FILE" ]; then
-  CRAN_LINE="$(grep -E '^cran_repository,' "$REPO_DIR/$COMPUTING_FILE" | tr -d '\r' || true)"
+COMPUTING_FILE="$(ls "$REPO_DIR"/*/02_Config/06_Computing.csv 2>/dev/null | head -n 1 || true)"
+if [ -n "$COMPUTING_FILE" ]; then
+  CRAN_LINE="$(grep -E '^cran_repository,' "$COMPUTING_FILE" | tr -d '\r' || true)"
   if [ -n "$CRAN_LINE" ]; then
     CRAN_REPOSITORY="$(echo "$CRAN_LINE" | cut -d, -f2)"
   fi
 fi
 export CRAN_REPOSITORY
 R_PACKAGES=""
-if [ -f "$REPO_DIR/$LIBRARY_FILE" ]; then
-  R_PACKAGES="$(grep -v '^[[:space:]]*#' "$REPO_DIR/$LIBRARY_FILE" | tr -d '\r' | xargs)"
-else
-  echo "WARNING: library file not found: $LIBRARY_FILE. R is installed without the packages of the repository."
+for LIBRARY_FILE in "$REPO_DIR"/*/02_Config/00_Libraries.txt; do
+  if [ -f "$LIBRARY_FILE" ]; then
+    R_PACKAGES="$R_PACKAGES $(grep -v '^[[:space:]]*#' "$LIBRARY_FILE" | tr -d '\r' | xargs)"
+  fi
+done
+if [ -z "$(echo "$R_PACKAGES" | xargs)" ]; then
+  echo "WARNING: no library file found. R is installed without the packages of the repository."
 fi
 R_PACKAGES="$(echo "$R_PACKAGES" | tr ' ' '\n' | sed '/^$/d' | sort -u | xargs)"
 export R_PACKAGES

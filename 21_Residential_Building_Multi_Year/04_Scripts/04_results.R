@@ -11,8 +11,8 @@
 # saves them as a CSV file and as an RDS file. It also saves the
 # tables of EnergyPlus (eplustbl.htm) and adds a row to the annual
 # summary of all the runs. When keep_raw_output is 0, the folder
-# of the run is then removed. At the end, the execution stops if
-# any run failed, naming its log.
+# of the run and its cut weather file are then removed. At the
+# end, the execution stops if any run failed, naming its log.
 # -------------------------------------------------------------
 # Inputs
 #   weather_runs : data frame, from 03_simulation.R
@@ -127,8 +127,11 @@
                           paste0(run_name, "_eplustbl.htm")),
                 overwrite = TRUE)
 
+      # The cut weather file of the run goes with the files of
+      # EnergyPlus, as it can be cut again from the weather file.
       if (parameters$simulation$keep_raw_output == 0) {
         unlink(run_folder, recursive = TRUE)
+        unlink(weather_runs$weather_file[CONT_001])
       }
 
       rm(list = c("run_name", "run_folder", "series", "series_csv"))

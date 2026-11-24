@@ -1,7 +1,9 @@
 # 11_Weather_selection.csv
 # Configuration file: weather files the model is simulated with
 # -------------------------------------------------------------
-# One row per weather file of 11_Standard_Climate_Files/00_Weather_files.csv.
+# One row per typical-year weather file of the catalogue
+# 11_Standard_Climate_Files/00_Weather_files.csv of the weather
+# repository SIM_Reference_Climate.
 # - folder: the folder of the weather file, as the catalogue gives it
 # - run: 1 to simulate the model with this weather file, 0 not to.
 #   Each run writes several hundred MB of results.

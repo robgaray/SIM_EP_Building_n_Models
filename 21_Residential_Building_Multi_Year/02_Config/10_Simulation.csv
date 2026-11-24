@@ -10,9 +10,25 @@
 #   per weather file. On Windows they always run one by one.
 # - keep_raw_output: 1 to keep every file that EnergyPlus writes;
 #   0 to remove them once the series and the summary are saved.
-# - first_year, last_year: the years of the simulation. They shall
-#   be those of the RunPeriod of the model and of the multi-year
-#   weather files, and shall not include a leap year.
+# - first_year, last_year: the years of the simulation, as actual
+#   years, leap days included. They shall be years of the
+#   ten-year weather files (2016 to 2025). The model is written
+#   with a RunPeriod of these years, and the weather files are cut
+#   to them.
+# - output_frequency: the reporting frequency of the output
+#   variables, Timestep (the time step of the model) or Hourly.
+#   Hourly makes the series of a run of several years much
+#   smaller.
+# - weather_catalogue: the catalogue of the weather files, as a
+#   path inside the weather repository SIM_Reference_Climate, with
+#   / between folders.
+# - climate_raw_url: the address of the files of the weather
+#   repository on GitHub, from where a file that is neither in its
+#   local copy nor in the cache of the model is downloaded.
+# - climate_lfs_url: the address of the files of the weather
+#   repository that are stored with Git LFS, used when the first
+#   address gives an LFS pointer instead of the file.
+# - download_timeout: the longest time a download may take.
 # - retail_pattern: regular expression of the keys of EnergyPlus
 #   (zones and ideal loads systems) of the retail unit, compared
 #   without regard to case. The annual summary is given separately
@@ -29,8 +45,17 @@ parallel_runs,4,-(count)
 keep_raw_output,0,-(boolean 0/1)
 #
 # Years of the simulation
-first_year,2021,year
-last_year,2023,year
+first_year,2023,year
+last_year,2025,year
+#
+# Output
+output_frequency,Hourly,-(text)
+#
+# Weather files
+weather_catalogue,12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv,-(text)
+climate_raw_url,https://raw.githubusercontent.com/robgaray/SIM_Reference_Climate/main/,-(text)
+climate_lfs_url,https://media.githubusercontent.com/media/robgaray/SIM_Reference_Climate/main/,-(text)
+download_timeout,600,s
 #
 # Annual summary
 retail_pattern,^RETAIL,-(text)
