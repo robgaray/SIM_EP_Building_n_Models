@@ -31,15 +31,16 @@
 #                       retail_closed_on_holidays.
 # -------------------------------------------------------------
 # Outputs
-#   A numeric vector, one value per time step: the occupied
-#   fraction of the retail unit, from 0 to 1.
+#   A data frame, one row per time step, with the columns:
+#   - fraction: the occupied fraction of the retail unit, 0 to 1
+#   - open: TRUE when the retail unit is open (target above 0)
 # -------------------------------------------------------------
 # Code outline
 # 1. Build the target of each time step
 # 2. Run the chain
 # -------------------------------------------------------------
 # Usage instructions
-# retail_fraction <- simulate_retail_occupancy(
+# retail_occupancy <- simulate_retail_occupancy(
 #   calendar       = calendar,
 #   retail_targets = parameters$retail_targets,
 #   settings       = parameters$occupancy
@@ -113,11 +114,12 @@ simulate_retail_occupancy <- function(calendar,
       }
     }
 
-    retail_fraction <- level / levels_n
+    retail_occupancy <- data.frame(fraction = level / levels_n,
+                                   open     = step_target > 0)
 
     rm(list = c("levels_n", "keep", "level", "current_level",
                 "step_target", "CONT_002"))
   }
 
-  return(retail_fraction)
+  return(retail_occupancy)
 }

@@ -68,6 +68,7 @@
     people_numbers    = people_numbers,
     start_weekday     = weekdays(calendar$date[1]),
     time_step_minutes = parameters$occupancy$time_step_minutes,
+    lighting_file     = paths$lighting_schedules_file,
     added_variables   = parameters$output_variables$energyplus_name[
       parameters$output_variables$add_to_model == 1]
   )

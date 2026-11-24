@@ -151,7 +151,23 @@
                reference_year))
   }
 
-  rm(list = c("reference_year"))
+  # The 1 January of the reference year shall fall on the day of
+  # the week that the RunPeriod of the model starts on.
+  model_lines <- trimws(sub("!.*$", "", readLines(paths$model_file,
+                                                  warn = FALSE)))
+  run_period  <- which(tolower(model_lines) == "runperiod,")[1]
+  start_day   <- sub("[,;]$", "", model_lines[run_period + 8])
+  year_day    <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
+                   "Saturday", "Sunday")[as.integer(format(
+                     as.Date(paste0(reference_year, "-01-01")), "%u"))]
+
+  if (tolower(start_day) != tolower(year_day)) {
+    stop(paste0("reference_year starts on ", year_day,
+                ", and the RunPeriod of the model on ", start_day))
+  }
+
+  rm(list = c("reference_year", "model_lines", "run_period",
+              "start_day", "year_day"))
 
   # validate_output_variables checks the names, the limits and the
   # summary of every output variable.

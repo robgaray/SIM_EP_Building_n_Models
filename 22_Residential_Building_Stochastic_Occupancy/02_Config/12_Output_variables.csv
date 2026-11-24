@@ -40,6 +40,7 @@ Zone Ideal Loads Zone Total Heating Rate,Q_heat_zone,W,0,1000000,none,0
 Zone Ideal Loads Zone Total Cooling Rate,Q_cool_zone,W,0,1000000,none,0
 Zone Ideal Loads Supply Air Total Heating Rate,Q_heat,W,0,1000000,energy,1
 Zone Ideal Loads Supply Air Total Cooling Rate,Q_cool,W,0,1000000,energy,1
+Zone Lights Electricity Rate,P_light,W,0,100000,energy,1
 Zone Ventilation Current Density Air Change Rate,ach_vent,ach,0,100,none,0
 Zone Infiltration Current Density Air Change Rate,ach_inf,ach,0,100,none,0
 #

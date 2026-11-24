@@ -560,6 +560,16 @@ Weekend occupancy never drops below 70%, reflecting a residential population mor
 
 Occupant density is 1.5 persons per 50 m² apartment zone (residential) and one person per 10 m² (retail), consistent with the occupancy fractions above.
 
+**Lighting follows the occupancy; equipment does not.** Lighting is only on when its zone is occupied:
+
+| Zone | Lighting schedule | Profile (fraction of the design power) |
+|---|---|---|
+| Apartment, public zone (kitchen and living room) | `Residential_Lighting` | 0.05 from 00:00 to 07:00, 0.4 to 09:00, 0.1 to 18:00, 0.7 to 23:00, 0.1 to 24:00 |
+| Apartment, private zone (bedrooms) | `Residential_Lighting_Private` | Off from 00:00 to 07:00, while the occupants sleep; then as the public zone |
+| Retail | `Retail_Lighting` | 1.0 from 10:00 to 21:00 from Monday to Saturday, the opening hours of the retail unit; off on Sundays, holidays and design days |
+
+The private zone of each apartment is the zone with the less sunny façade: `_W` for apartment 1, `_E` for apartment 2 and `_N` for apartments 3 and 4. The equipment keeps its schedules (`Residential_Equipment`, `Retail_Equipment`) whatever the occupancy, as appliances such as refrigerators run all the time. In case 22, where the occupancy of every zone is stochastic, the lighting of each zone is also switched off whenever the zone has no occupant (see [`99_Readme/22_Residential_Building_Stochastic_Occupancy/Occupancy_Profiles.md`](../22_Residential_Building_Stochastic_Occupancy/Occupancy_Profiles.md)).
+
 ### 8.4 Setpoint Schedules
 
 See [§5.1](#51-apartments--heating-only) and [§5.2](#52-retail-unit--heating-and-cooling) for the full heating and cooling setpoint time profiles.

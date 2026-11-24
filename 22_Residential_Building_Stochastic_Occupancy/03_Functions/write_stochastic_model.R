@@ -15,6 +15,8 @@
 #   (1 for an empty apartment, whose schedule is always 0)
 # - the People object of the retail zone takes its schedule, and
 #   keeps its design occupancy
+# - the Lights object of each zone takes its lighting schedule,
+#   read from the file of lighting schedules in the same way
 # - the RunPeriod starts on the day of the week of 1 January of
 #   the calendar year, so that the weekdays of the model and those
 #   of the profiles agree
@@ -38,6 +40,9 @@
 #                     (for example Sunday).
 #   time_step_minutes : numeric [min]. The time step of the
 #                     schedules.
+#   lighting_file   : character. The path of the lighting
+#                     schedules (CSV, same columns as the occupancy
+#                     schedules).
 #   added_variables : character. The output variables to add.
 # -------------------------------------------------------------
 # Outputs
@@ -46,7 +51,7 @@
 # Code outline
 # 1. Read the base model
 # 2. Change the People objects
-# 3. Change the RunPeriod
+# 3. Change the RunPeriod and the Lights objects
 # 4. Add the schedules and the output variables
 # 5. Write the model
 # -------------------------------------------------------------
@@ -59,6 +64,7 @@
 #   people_numbers    = people_numbers,
 #   start_weekday     = "Sunday",
 #   time_step_minutes = 10,
+#   lighting_file     = paths$lighting_schedules_file,
 #   added_variables   = "Zone People Occupant Count"
 # )
 # -------------------------------------------------------------
@@ -69,6 +75,7 @@ write_stochastic_model <- function(base_model_file,
                                    people_numbers,
                                    start_weekday,
                                    time_step_minutes,
+                                   lighting_file,
                                    added_variables
                                    ) {
 
@@ -131,8 +138,9 @@ write_stochastic_model <- function(base_model_file,
   }
 
   # -------------------------------------------------------------
-  # 3. Change the RunPeriod
-  # Its eighth field is the day of the week of its first day.
+  # 3. Change the RunPeriod and the Lights objects
+  # The eighth field of the RunPeriod is the day of the week of its
+  # first day.
   # -------------------------------------------------------------
   {
     # find_idf_objects finds the RunPeriod of the base model.
@@ -150,6 +158,31 @@ write_stochastic_model <- function(base_model_file,
       model_lines[run_periods$start + 8], start_weekday)
 
     rm(list = c("run_periods"))
+
+    # The fields of Lights are: name, zone, schedule. Every zone of
+    # the schedules shall have exactly one Lights object.
+    lights <- find_idf_objects(
+      model_lines = model_lines,
+      object_type = "Lights"
+    )
+    lights_zones <- trimws(sub("[,;].*$", "",
+                               model_lines[lights$start + 2]))
+
+    for (CONT_002 in seq_along(zone_names)) {
+      {
+        object_row <- which(toupper(lights_zones) ==
+                            toupper(zone_names[CONT_002]))
+        if (length(object_row) != 1) {
+          stop(paste("Zone", zone_names[CONT_002], "has",
+                     length(object_row), "Lights objects, not 1"))
+        }
+        model_lines[lights$start[object_row] + 3] <- set_field(
+          model_lines[lights$start[object_row] + 3],
+          paste0("Lighting_", zone_names[CONT_002]))
+      }
+    }
+
+    rm(list = c("lights", "lights_zones", "object_row", "CONT_002"))
   }
 
   # -------------------------------------------------------------
@@ -158,24 +191,30 @@ write_stochastic_model <- function(base_model_file,
   # row.
   # -------------------------------------------------------------
   {
-    schedules_path <- normalizePath(schedules_file, winslash = "/")
+    schedule_file_objects <- function(names, path) {
+      unlist(lapply(
+        seq_along(zone_names),
+        function(column) {
+          c("",
+            "  Schedule:File,",
+            paste0("    ", names[column], ",  !- Name"),
+            "    Fraction,  !- Schedule Type Limits Name",
+            paste0("    ", path, ",  !- File Name"),
+            paste0("    ", column, ",  !- Column Number"),
+            "    1,  !- Rows to Skip at Top",
+            "    8760,  !- Number of Hours of Data",
+            "    Comma,  !- Column Separator",
+            "    No,  !- Interpolate to Timestep",
+            paste0("    ", time_step_minutes, ",  !- Minutes per Item"),
+            "    No;  !- Adjust Schedule for Daylight Savings")
+        }))
+    }
 
-    schedule_objects <- unlist(lapply(
-      seq_along(zone_names),
-      function(column) {
-        c("",
-          "  Schedule:File,",
-          paste0("    ", schedule_names[column], ",  !- Name"),
-          "    Fraction,  !- Schedule Type Limits Name",
-          paste0("    ", schedules_path, ",  !- File Name"),
-          paste0("    ", column, ",  !- Column Number"),
-          "    1,  !- Rows to Skip at Top",
-          "    8760,  !- Number of Hours of Data",
-          "    Comma,  !- Column Separator",
-          "    No,  !- Interpolate to Timestep",
-          paste0("    ", time_step_minutes, ",  !- Minutes per Item"),
-          "    No;  !- Adjust Schedule for Daylight Savings")
-      }))
+    schedule_objects <- c(
+      schedule_file_objects(schedule_names,
+                            normalizePath(schedules_file, winslash = "/")),
+      schedule_file_objects(paste0("Lighting_", zone_names),
+                            normalizePath(lighting_file, winslash = "/")))
 
     variable_objects <- unlist(lapply(
       added_variables,
@@ -193,8 +232,8 @@ write_stochastic_model <- function(base_model_file,
                      schedule_objects,
                      variable_objects)
 
-    rm(list = c("schedules_path", "schedule_objects", "variable_objects",
-                "schedule_names"))
+    rm(list = c("schedule_file_objects", "schedule_objects",
+                "variable_objects", "schedule_names"))
   }
 
   # -------------------------------------------------------------

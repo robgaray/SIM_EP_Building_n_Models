@@ -30,6 +30,8 @@
 #                    each time step.
 #   zone_schedules : data frame. The occupied fraction of each zone
 #                    at each time step.
+#   lighting_schedules : data frame. The lighting fraction of each
+#                    zone at each time step.
 #   In 22_Residential_Building_Stochastic_Occupancy/90_Output/
 #   00_Occupancy/:
 #   - households.csv: one row per apartment, with its occupants
@@ -37,6 +39,7 @@
 #   - vacations.csv: the vacation days of each apartment
 #   - occupancy_schedules.csv: one column per zone, one row per
 #     time step, which the model reads
+#   - lighting_schedules.csv: the same for the lighting
 #   - occupancy.rds: all the objects above, for later analysis
 # -------------------------------------------------------------
 # Code outline
@@ -44,7 +47,7 @@
 # 2. Households and occupants
 # 3. Vacations and types of day
 # 4. Markov chains
-# 5. Zone schedules
+# 5. Zone schedules and lighting
 # 6. Save the occupancy
 # -------------------------------------------------------------
 # Usage instructions
@@ -125,7 +128,7 @@
                           parameters$occupancy$persistence_private_minutes)
   )
 
-  retail_fraction <- simulate_retail_occupancy(
+  retail_occupancy <- simulate_retail_occupancy(
     calendar       = calendar,
     retail_targets = parameters$retail_targets,
     settings       = parameters$occupancy
@@ -133,9 +136,10 @@
 }
 
 # -------------------------------------------------------------
-# 5. Zone schedules
+# 5. Zone schedules and lighting
 # build_zone_schedules turns the states into the occupied fraction
-# of each zone.
+# of each zone, and build_lighting_schedules into the lighting of
+# each zone.
 # -------------------------------------------------------------
 {
   zone_schedules <- build_zone_schedules(
@@ -143,11 +147,22 @@
     occupants       = building$occupants,
     households      = building$households,
     apartment_zones = parameters$apartment_zones,
-    retail_fraction = retail_fraction,
+    retail_fraction = retail_occupancy$fraction,
     retail_zone     = parameters$occupancy$retail_zone
   )
 
-  rm(list = c("retail_fraction"))
+  # build_lighting_schedules lights each zone only while it is
+  # occupied (the retail unit, while it is open).
+  lighting_schedules <- build_lighting_schedules(
+    zone_schedules    = zone_schedules,
+    apartment_zones   = parameters$apartment_zones,
+    retail_zone       = parameters$occupancy$retail_zone,
+    retail_open       = retail_occupancy$open,
+    lighting          = parameters$lighting,
+    time_step_minutes = parameters$occupancy$time_step_minutes
+  )
+
+  rm(list = c("retail_occupancy"))
 }
 
 # -------------------------------------------------------------
@@ -175,6 +190,9 @@
 
   write.csv(round(zone_schedules, 4),
             file      = paths$schedules_file,
+            row.names = FALSE)
+  write.csv(round(lighting_schedules, 4),
+            file      = paths$lighting_schedules_file,
             row.names = FALSE)
 
   saveRDS(list(calendar       = calendar,

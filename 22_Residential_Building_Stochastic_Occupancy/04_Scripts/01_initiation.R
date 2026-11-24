@@ -37,6 +37,7 @@
 #   - 13_Occupancy.csv to 19_Retail_targets.csv: the stochastic
 #     occupancy
 #   - 20_Plots.csv: the graphs of the occupancy
+#   - 21_Lighting.csv: the lighting tied to the occupancy
 #   The base model, for the names of its zones.
 # -------------------------------------------------------------
 # Outputs
@@ -55,6 +56,8 @@
 #                  presence_targets, apartment_zones,
 #                  retail_targets: data frames, its tables
 #                - plots: list, the graphs of the occupancy
+#                - lighting: data frame, the lighting of each type
+#                  of zone
 #   The functions and the libraries, loaded in the session.
 # -------------------------------------------------------------
 # Code outline
@@ -133,7 +136,8 @@
     presence_targets  = read_config_table(file = paths$presence_targets_file),
     apartment_zones   = read_config_table(file = paths$apartment_zones_file),
     retail_targets    = read_config_table(file = paths$retail_targets_file),
-    plots             = read_config_parameters(file = paths$plots_file)
+    plots             = read_config_parameters(file = paths$plots_file),
+    lighting          = read_config_table(file = paths$lighting_file)
   )
 }
 

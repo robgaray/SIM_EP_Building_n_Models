@@ -12,7 +12,10 @@
 #   0 to remove them once the series and the summary are saved.
 # - reference_year: the year given to the typical year of the
 #   weather files, to build the time of the series. It shall not
-#   be a leap year, as the weather files hold 365 days.
+#   be a leap year, as the weather files hold 365 days, and its
+#   1 January shall fall on the day of the week of the RunPeriod
+#   of the model (Tuesday), so that the dates of the series and
+#   the days of the week of the simulation agree.
 # - retail_pattern: regular expression of the keys of EnergyPlus
 #   (zones and ideal loads systems) of the retail unit, compared
 #   without regard to case. The annual summary is given separately
@@ -29,7 +32,7 @@ parallel_runs,4,-(count)
 keep_raw_output,0,-(boolean 0/1)
 #
 # Time of the series
-reference_year,2023,year
+reference_year,2019,year
 #
 # Annual summary
 retail_pattern,^RETAIL,-(text)

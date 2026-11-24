@@ -41,7 +41,8 @@ The project has no private data: the buildings are synthetic and the weather fil
 
 - The output variables of each model are listed in its `02_Config/12_Output_variables.csv`: the name in EnergyPlus, the short name, the unit and the range of each one.
 - The series keep the units that EnergyPlus gives the variables (SI units; a variable without unit is written `-`), at the time step that EnergyPlus reports them. Their columns are named `<short_name>__<key of EnergyPlus>`, and their time is the column `time`, the end of each time step, in UTC.
-- Short names start with a letter for the magnitude: `T_` temperatures, `Q_` heat flows, `G_` solar irradiance, `t_` times, `ach_` air change rates, `f_` fractions.
+- Short names start with a letter for the magnitude: `T_` temperatures, `Q_` heat flows, `P_` electric power, `G_` solar irradiance, `t_` times, `ach_` air change rates, `f_` fractions.
+- Lighting is only on when its zone is occupied: the bedrooms (private zones) are not lit from 0 to 7 h, and the retail unit only while it is open. Case 22 ties the lighting of each zone to its stochastic occupancy. The equipment keeps its schedules, whatever the occupancy.
 
 ## Other rules
 

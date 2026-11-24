@@ -199,6 +199,8 @@ The profiles are written into a copy of the model of case 20 (`05_Models/Residen
 
 Everything that depends on the number of people in the model follows the new schedules: the heat given off by the occupants and the outdoor air that the ideal loads systems supply per person (demand controlled ventilation by occupancy).
 
+**Lighting.** Each zone also gets a lighting schedule, written to `lighting_schedules.csv` and read by its `Lights` object through a `Schedule:File` object `Lighting_<zone>`. The lighting of a zone of an apartment is the fraction of `02_Config/21_Lighting.csv` for its type of zone (public or private) and hour when at least one occupant is in the zone, and 0 when nobody is: empty apartments and households on vacation have no lighting. The private zone (bedrooms) is not lit from 0 to 7 h, while the occupants sleep. The retail unit is lit while it is open (its occupancy target is above 0), so not on Sundays or holidays. The equipment keeps the schedules of the base model, whatever the occupancy.
+
 ## 9. Outputs
 
 The run of case 22 writes, in `22_Residential_Building_Stochastic_Occupancy/90_Output/` (not kept in git):
@@ -209,6 +211,7 @@ The run of case 22 writes, in `22_Residential_Building_Stochastic_Occupancy/90_O
 | `00_Occupancy/occupants.csv` | One row per occupant: apartment, profile and whether it teleworks |
 | `00_Occupancy/vacations.csv` | One row per apartment and vacation day |
 | `00_Occupancy/occupancy_schedules.csv` | The occupied fraction of each zone at each step, which the model reads |
+| `00_Occupancy/lighting_schedules.csv` | The lighting fraction of each zone at each step, which the model reads |
 | `00_Occupancy/occupancy.rds` | All of the above, plus the calendar, the type of each day of each occupant and the state of each occupant at each step, for analysis in R |
 | `00_Occupancy/Residential_Building_Stochastic.idf` | The model of the case |
 | `04_Figures/*.jpg` | The graphs of §10 |
@@ -284,12 +287,13 @@ Every parameter is in the configuration of the case, `22_Residential_Building_St
 | `18_Apartment_zones.csv` | Public and private zone of each apartment (§6) |
 | `19_Retail_targets.csv` | Targets of the retail unit by type of day and period (§7) |
 | `20_Plots.csv` | Size and text of the graphs, and the apartment and days shown |
+| `21_Lighting.csv` | Lighting fraction by type of zone (public, private, retail) and hour, applied when the zone is occupied |
 
 ## 12. Assumptions and limitations
 
 - **Vacation days.** The request asked for "28 semanas" of vacation. 28 weeks would leave households away more than half of the year, so 28 calendar days were taken. It is the parameter `vacation_days`.
 - **Independent occupants.** The occupants of a household draw their profiles and their states independently. Members of a household do not leave or return together, except on vacation days.
-- **Only the occupancy changes.** Lighting, equipment, heating and cooling setpoints keep the deterministic schedules of case 20, also in empty apartments and on vacation days. Only the heat given off by the occupants and the outdoor air supplied per person follow the stochastic occupancy.
+- **Occupancy and lighting change; equipment and setpoints do not.** Equipment and heating and cooling setpoints keep the deterministic schedules of case 20, also in empty apartments and on vacation days. The heat given off by the occupants, the outdoor air supplied per person and the lighting follow the stochastic occupancy.
 - **Holidays in the model.** The holidays of the calendar shape the occupancy, but the other schedules of the model do not know them: EnergyPlus treats a holiday as the weekday it falls on.
 - **Local holidays.** The calendar holds the holidays of Spain and the Basque Country for 2023, without the local holidays of Bilbao. For another year or place, `14_Calendar.csv` shall be rewritten.
 - **Daylight saving.** The hours of the targets are local standard time. Daylight saving time is not applied.

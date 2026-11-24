@@ -20,7 +20,8 @@
 #   households      : data frame. Columns apartment and occupants.
 #   apartment_zones : data frame. Columns apartment, public_zone,
 #                     private_zone.
-#   retail_fraction : numeric, from simulate_retail_occupancy().
+#   retail_fraction : numeric. The occupied fraction of the retail
+#                     unit at each time step.
 #   retail_zone     : character. The name of the retail zone.
 # -------------------------------------------------------------
 # Outputs
