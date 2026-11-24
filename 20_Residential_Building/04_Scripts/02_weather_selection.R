@@ -16,8 +16,8 @@
 # files of the model. Else, the catalogue is downloaded from GitHub
 # into that cache, and each selected .epw file is taken out of
 # the .zip file of climate.onebuilding.org that the catalogue
-# gives for it, downloaded into that cache. Only the catalogue and the selected .epw files are
-# downloaded.
+# gives for it, downloaded into that cache. Only the catalogue and
+# the selected .epw files are downloaded.
 # -------------------------------------------------------------
 # Inputs
 #   paths      : list, from 01_initiation.R
