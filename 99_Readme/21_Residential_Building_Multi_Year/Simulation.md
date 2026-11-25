@@ -10,9 +10,9 @@ The years are simulated as actual years: each day has its real day of the week, 
 
 ## Weather
 
-The weather files come from the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate). Each one holds ten real years, 2016 to 2025, for one of 20 locations of Spain and Europe, built from the ERA5 reanalysis. They are kept there as compressed (gzip) files. Their list is `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of that repository.
+The weather files come from the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate). Each one holds ten real years, 2016 to 2025, for one of 20 locations of Spain and Europe, built from the ERA5 reanalysis. Its scripts build them as compressed (gzip) files. Their list is `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of that repository.
 
-Each selected weather file is taken from the local copy of SIM_Reference_Climate, when it is cloned next to this repository. Otherwise it is downloaded from GitHub into `21_Residential_Building_Multi_Year/01_Input/Weather_cache/`, where the next runs find it. This cache is not kept in git.
+The user copies the ten-year weather files of SIM_Reference_Climate (its `12_Multi_Year_Data/90_Output/02_Weather/`) into `11_Weather_Files/02_Multi_Year/`, as `<name>/<name>.epw.gz` or `.epw`; the file of Bilbao is already there. Nothing is downloaded: a selected file that is missing stops the run, naming it.
 
 The run then cuts each weather file to the years of the simulation, by itself. The cut file is written to `21_Residential_Building_Multi_Year/90_Output/00_Model/Weather/`, and the model is simulated with it.
 
