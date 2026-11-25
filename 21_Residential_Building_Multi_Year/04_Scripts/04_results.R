@@ -10,7 +10,11 @@
 # step that EnergyPlus reports them, checks their ranges, and
 # saves them as a CSV file and as an RDS file. It also saves the
 # tables of EnergyPlus (eplustbl.htm) and adds a row to the annual
-# summary of all the runs. When keep_raw_output is 0, the folder
+# summary of all the runs. The summary also gives the number of
+# warnings, severe errors and fatal errors of the error file of
+# the run (eplusout.err), which is read before the folder of the
+# run may be removed, and each run with severe errors is named in
+# the console. When keep_raw_output is 0, the folder
 # of the run and its cut weather file are then removed. At the
 # end, the execution stops if any run failed, naming its log.
 # -------------------------------------------------------------
@@ -23,7 +27,10 @@
 # Outputs
 #   annual_summary : data frame. One row per run that ended well
 #                    and year, with the columns name, city and
-#                    year, and the totals of the year.
+#                    year, the totals of the year, and the
+#                    columns warnings, severe_errors and
+#                    fatal_errors, the counts of the whole run,
+#                    repeated in every year of the run.
 #   In 21_Residential_Building_Multi_Year/90_Output/:
 #   - 02_Series/<name>.csv and <name>.rds: the series of each run,
 #     with the column time (UTC) and the columns
@@ -34,7 +41,7 @@
 # Code outline
 # 1. Treat each run
 # 2. Save the annual summary
-# 3. Report the failed runs
+# 3. Report the failed runs and the runs with severe errors
 # -------------------------------------------------------------
 # Usage instructions
 # Run by 21_Residential_Building_Multi_Year/Main.R, after 03_simulation.R:
@@ -65,6 +72,12 @@
       run_folder <- weather_runs$run_folder[CONT_001]
 
       message("Treating the results of ", run_name)
+
+      # count_energyplus_errors reads the error file of the run now,
+      # while the folder of the run is still there.
+      run_errors <- count_energyplus_errors(
+        error_file = file.path(run_folder, "eplusout.err")
+      )
 
       # read_energyplus_csv keeps the rows of the year and builds
       # the time in UTC.
@@ -119,7 +132,8 @@
           variables = parameters$output_variables,
           time_zone = weather_runs$time_zone[CONT_001],
           retail_pattern = parameters$simulation$retail_pattern
-        )
+        ),
+        run_errors
       )
 
       file.copy(file.path(run_folder, "eplustbl.htm"),
@@ -134,7 +148,8 @@
         unlink(weather_runs$weather_file[CONT_001])
       }
 
-      rm(list = c("run_name", "run_folder", "series", "series_csv"))
+      rm(list = c("run_name", "run_folder", "series", "series_csv",
+                  "run_errors"))
     }
   }
 
@@ -178,11 +193,33 @@
 }
 
 # -------------------------------------------------------------
-# 3. Report the failed runs
+# 3. Report the failed runs and the runs with severe errors
+# A run that ended well may still hold severe errors, which may
+# make its results doubtful, so each one is named in the console.
 # The folder of a failed run is kept, with energyplus.log and the
 # error file of EnergyPlus (eplusout.err), to find the cause.
 # -------------------------------------------------------------
 {
+  if (!is.null(annual_summary)) {
+    severe_runs <- unique(annual_summary[
+      annual_summary$name %in% weather_runs$name[run_ok] &
+        annual_summary$severe_errors > 0,
+      c("name", "severe_errors")
+    ])
+
+    for (CONT_002 in seq_len(nrow(severe_runs))) {
+      {
+        message("Run ", severe_runs$name[CONT_002], " ended with ",
+                severe_runs$severe_errors[CONT_002], " severe ",
+                "error(s) of EnergyPlus. They are described in the ",
+                "file eplusout.err of the run, which is kept when ",
+                "keep_raw_output is 1.")
+      }
+    }
+
+    rm(list = intersect(c("severe_runs", "CONT_002"), ls()))
+  }
+
   if (any(!run_ok)) {
     stop(paste0("EnergyPlus failed for ", sum(!run_ok), " weather ",
                 "file(s). See energyplus.log and eplusout.err in:\n  ",

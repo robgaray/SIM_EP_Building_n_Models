@@ -23,7 +23,7 @@
     0.04,                               !- Loads Convergence Tolerance Value
     0.4,                                !- Temperature Convergence Tolerance Value
     FullExteriorWithReflections,        !- Solar Distribution
-    25,                                 !- Maximum Number of Warmup Days
+    100,                                !- Maximum Number of Warmup Days
     6;                                  !- Minimum Number of Warmup Days
 
   Timestep,
@@ -15090,7 +15090,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT1_S,            !- Name
-    IF (EMS_T_F1_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_S 6 > 22.0),
+    IF (EMS_T_F1_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_S 6) > 22.0),
       SET EMS_Act_F1_APT1_S = -100,
     ELSE,
       SET EMS_Act_F1_APT1_S = 100,
@@ -15122,7 +15122,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT1_W,            !- Name
-    IF (EMS_T_F1_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_W 6 > 22.0),
+    IF (EMS_T_F1_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_W 6) > 22.0),
       SET EMS_Act_F1_APT1_W = -100,
     ELSE,
       SET EMS_Act_F1_APT1_W = 100,
@@ -15154,7 +15154,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT2_S,            !- Name
-    IF (EMS_T_F1_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_S 6 > 22.0),
+    IF (EMS_T_F1_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_S 6) > 22.0),
       SET EMS_Act_F1_APT2_S = -100,
     ELSE,
       SET EMS_Act_F1_APT2_S = 100,
@@ -15186,7 +15186,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT2_E,            !- Name
-    IF (EMS_T_F1_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_E 6 > 22.0),
+    IF (EMS_T_F1_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_E 6) > 22.0),
       SET EMS_Act_F1_APT2_E = -100,
     ELSE,
       SET EMS_Act_F1_APT2_E = 100,
@@ -15218,7 +15218,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT3_E,            !- Name
-    IF (EMS_T_F1_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_E 6 > 22.0),
+    IF (EMS_T_F1_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_E 6) > 22.0),
       SET EMS_Act_F1_APT3_E = -100,
     ELSE,
       SET EMS_Act_F1_APT3_E = 100,
@@ -15250,7 +15250,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT3_N,            !- Name
-    IF (EMS_T_F1_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_N 6 > 22.0),
+    IF (EMS_T_F1_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_N 6) > 22.0),
       SET EMS_Act_F1_APT3_N = -100,
     ELSE,
       SET EMS_Act_F1_APT3_N = 100,
@@ -15282,7 +15282,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT4_N,            !- Name
-    IF (EMS_T_F1_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_N 6 > 22.0),
+    IF (EMS_T_F1_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_N 6) > 22.0),
       SET EMS_Act_F1_APT4_N = -100,
     ELSE,
       SET EMS_Act_F1_APT4_N = 100,
@@ -15314,7 +15314,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F1_APT4_W,            !- Name
-    IF (EMS_T_F1_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_W 6 > 22.0),
+    IF (EMS_T_F1_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_W 6) > 22.0),
       SET EMS_Act_F1_APT4_W = -100,
     ELSE,
       SET EMS_Act_F1_APT4_W = 100,
@@ -15346,7 +15346,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT1_S,            !- Name
-    IF (EMS_T_F2_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_S 6 > 22.0),
+    IF (EMS_T_F2_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_S 6) > 22.0),
       SET EMS_Act_F2_APT1_S = -100,
     ELSE,
       SET EMS_Act_F2_APT1_S = 100,
@@ -15378,7 +15378,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT1_W,            !- Name
-    IF (EMS_T_F2_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_W 6 > 22.0),
+    IF (EMS_T_F2_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_W 6) > 22.0),
       SET EMS_Act_F2_APT1_W = -100,
     ELSE,
       SET EMS_Act_F2_APT1_W = 100,
@@ -15410,7 +15410,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT2_S,            !- Name
-    IF (EMS_T_F2_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_S 6 > 22.0),
+    IF (EMS_T_F2_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_S 6) > 22.0),
       SET EMS_Act_F2_APT2_S = -100,
     ELSE,
       SET EMS_Act_F2_APT2_S = 100,
@@ -15442,7 +15442,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT2_E,            !- Name
-    IF (EMS_T_F2_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_E 6 > 22.0),
+    IF (EMS_T_F2_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_E 6) > 22.0),
       SET EMS_Act_F2_APT2_E = -100,
     ELSE,
       SET EMS_Act_F2_APT2_E = 100,
@@ -15474,7 +15474,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT3_E,            !- Name
-    IF (EMS_T_F2_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_E 6 > 22.0),
+    IF (EMS_T_F2_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_E 6) > 22.0),
       SET EMS_Act_F2_APT3_E = -100,
     ELSE,
       SET EMS_Act_F2_APT3_E = 100,
@@ -15506,7 +15506,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT3_N,            !- Name
-    IF (EMS_T_F2_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_N 6 > 22.0),
+    IF (EMS_T_F2_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_N 6) > 22.0),
       SET EMS_Act_F2_APT3_N = -100,
     ELSE,
       SET EMS_Act_F2_APT3_N = 100,
@@ -15538,7 +15538,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT4_N,            !- Name
-    IF (EMS_T_F2_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_N 6 > 22.0),
+    IF (EMS_T_F2_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_N 6) > 22.0),
       SET EMS_Act_F2_APT4_N = -100,
     ELSE,
       SET EMS_Act_F2_APT4_N = 100,
@@ -15570,7 +15570,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F2_APT4_W,            !- Name
-    IF (EMS_T_F2_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_W 6 > 22.0),
+    IF (EMS_T_F2_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_W 6) > 22.0),
       SET EMS_Act_F2_APT4_W = -100,
     ELSE,
       SET EMS_Act_F2_APT4_W = 100,
@@ -15602,7 +15602,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT1_S,            !- Name
-    IF (EMS_T_F3_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_S 6 > 22.0),
+    IF (EMS_T_F3_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_S 6) > 22.0),
       SET EMS_Act_F3_APT1_S = -100,
     ELSE,
       SET EMS_Act_F3_APT1_S = 100,
@@ -15634,7 +15634,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT1_W,            !- Name
-    IF (EMS_T_F3_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_W 6 > 22.0),
+    IF (EMS_T_F3_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_W 6) > 22.0),
       SET EMS_Act_F3_APT1_W = -100,
     ELSE,
       SET EMS_Act_F3_APT1_W = 100,
@@ -15666,7 +15666,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT2_S,            !- Name
-    IF (EMS_T_F3_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_S 6 > 22.0),
+    IF (EMS_T_F3_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_S 6) > 22.0),
       SET EMS_Act_F3_APT2_S = -100,
     ELSE,
       SET EMS_Act_F3_APT2_S = 100,
@@ -15698,7 +15698,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT2_E,            !- Name
-    IF (EMS_T_F3_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_E 6 > 22.0),
+    IF (EMS_T_F3_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_E 6) > 22.0),
       SET EMS_Act_F3_APT2_E = -100,
     ELSE,
       SET EMS_Act_F3_APT2_E = 100,
@@ -15730,7 +15730,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT3_E,            !- Name
-    IF (EMS_T_F3_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_E 6 > 22.0),
+    IF (EMS_T_F3_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_E 6) > 22.0),
       SET EMS_Act_F3_APT3_E = -100,
     ELSE,
       SET EMS_Act_F3_APT3_E = 100,
@@ -15762,7 +15762,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT3_N,            !- Name
-    IF (EMS_T_F3_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_N 6 > 22.0),
+    IF (EMS_T_F3_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_N 6) > 22.0),
       SET EMS_Act_F3_APT3_N = -100,
     ELSE,
       SET EMS_Act_F3_APT3_N = 100,
@@ -15794,7 +15794,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT4_N,            !- Name
-    IF (EMS_T_F3_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_N 6 > 22.0),
+    IF (EMS_T_F3_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_N 6) > 22.0),
       SET EMS_Act_F3_APT4_N = -100,
     ELSE,
       SET EMS_Act_F3_APT4_N = 100,
@@ -15826,7 +15826,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F3_APT4_W,            !- Name
-    IF (EMS_T_F3_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_W 6 > 22.0),
+    IF (EMS_T_F3_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_W 6) > 22.0),
       SET EMS_Act_F3_APT4_W = -100,
     ELSE,
       SET EMS_Act_F3_APT4_W = 100,
@@ -15858,7 +15858,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT1_S,            !- Name
-    IF (EMS_T_F4_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_S 6 > 22.0),
+    IF (EMS_T_F4_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_S 6) > 22.0),
       SET EMS_Act_F4_APT1_S = -100,
     ELSE,
       SET EMS_Act_F4_APT1_S = 100,
@@ -15890,7 +15890,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT1_W,            !- Name
-    IF (EMS_T_F4_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_W 6 > 22.0),
+    IF (EMS_T_F4_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_W 6) > 22.0),
       SET EMS_Act_F4_APT1_W = -100,
     ELSE,
       SET EMS_Act_F4_APT1_W = 100,
@@ -15922,7 +15922,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT2_S,            !- Name
-    IF (EMS_T_F4_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_S 6 > 22.0),
+    IF (EMS_T_F4_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_S 6) > 22.0),
       SET EMS_Act_F4_APT2_S = -100,
     ELSE,
       SET EMS_Act_F4_APT2_S = 100,
@@ -15954,7 +15954,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT2_E,            !- Name
-    IF (EMS_T_F4_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_E 6 > 22.0),
+    IF (EMS_T_F4_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_E 6) > 22.0),
       SET EMS_Act_F4_APT2_E = -100,
     ELSE,
       SET EMS_Act_F4_APT2_E = 100,
@@ -15986,7 +15986,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT3_E,            !- Name
-    IF (EMS_T_F4_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_E 6 > 22.0),
+    IF (EMS_T_F4_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_E 6) > 22.0),
       SET EMS_Act_F4_APT3_E = -100,
     ELSE,
       SET EMS_Act_F4_APT3_E = 100,
@@ -16018,7 +16018,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT3_N,            !- Name
-    IF (EMS_T_F4_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_N 6 > 22.0),
+    IF (EMS_T_F4_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_N 6) > 22.0),
       SET EMS_Act_F4_APT3_N = -100,
     ELSE,
       SET EMS_Act_F4_APT3_N = 100,
@@ -16050,7 +16050,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT4_N,            !- Name
-    IF (EMS_T_F4_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_N 6 > 22.0),
+    IF (EMS_T_F4_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_N 6) > 22.0),
       SET EMS_Act_F4_APT4_N = -100,
     ELSE,
       SET EMS_Act_F4_APT4_N = 100,
@@ -16082,7 +16082,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F4_APT4_W,            !- Name
-    IF (EMS_T_F4_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_W 6 > 22.0),
+    IF (EMS_T_F4_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_W 6) > 22.0),
       SET EMS_Act_F4_APT4_W = -100,
     ELSE,
       SET EMS_Act_F4_APT4_W = 100,
@@ -16114,7 +16114,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT1_S,            !- Name
-    IF (EMS_T_F5_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_S 6 > 22.0),
+    IF (EMS_T_F5_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_S 6) > 22.0),
       SET EMS_Act_F5_APT1_S = -100,
     ELSE,
       SET EMS_Act_F5_APT1_S = 100,
@@ -16146,7 +16146,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT1_W,            !- Name
-    IF (EMS_T_F5_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_W 6 > 22.0),
+    IF (EMS_T_F5_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_W 6) > 22.0),
       SET EMS_Act_F5_APT1_W = -100,
     ELSE,
       SET EMS_Act_F5_APT1_W = 100,
@@ -16178,7 +16178,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT2_S,            !- Name
-    IF (EMS_T_F5_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_S 6 > 22.0),
+    IF (EMS_T_F5_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_S 6) > 22.0),
       SET EMS_Act_F5_APT2_S = -100,
     ELSE,
       SET EMS_Act_F5_APT2_S = 100,
@@ -16210,7 +16210,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT2_E,            !- Name
-    IF (EMS_T_F5_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_E 6 > 22.0),
+    IF (EMS_T_F5_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_E 6) > 22.0),
       SET EMS_Act_F5_APT2_E = -100,
     ELSE,
       SET EMS_Act_F5_APT2_E = 100,
@@ -16242,7 +16242,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT3_E,            !- Name
-    IF (EMS_T_F5_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_E 6 > 22.0),
+    IF (EMS_T_F5_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_E 6) > 22.0),
       SET EMS_Act_F5_APT3_E = -100,
     ELSE,
       SET EMS_Act_F5_APT3_E = 100,
@@ -16274,7 +16274,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT3_N,            !- Name
-    IF (EMS_T_F5_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_N 6 > 22.0),
+    IF (EMS_T_F5_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_N 6) > 22.0),
       SET EMS_Act_F5_APT3_N = -100,
     ELSE,
       SET EMS_Act_F5_APT3_N = 100,
@@ -16306,7 +16306,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT4_N,            !- Name
-    IF (EMS_T_F5_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_N 6 > 22.0),
+    IF (EMS_T_F5_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_N 6) > 22.0),
       SET EMS_Act_F5_APT4_N = -100,
     ELSE,
       SET EMS_Act_F5_APT4_N = 100,
@@ -16338,7 +16338,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F5_APT4_W,            !- Name
-    IF (EMS_T_F5_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_W 6 > 22.0),
+    IF (EMS_T_F5_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_W 6) > 22.0),
       SET EMS_Act_F5_APT4_W = -100,
     ELSE,
       SET EMS_Act_F5_APT4_W = 100,
@@ -16370,7 +16370,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT1_S,            !- Name
-    IF (EMS_T_F6_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_S 6 > 22.0),
+    IF (EMS_T_F6_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_S 6) > 22.0),
       SET EMS_Act_F6_APT1_S = -100,
     ELSE,
       SET EMS_Act_F6_APT1_S = 100,
@@ -16402,7 +16402,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT1_W,            !- Name
-    IF (EMS_T_F6_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_W 6 > 22.0),
+    IF (EMS_T_F6_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_W 6) > 22.0),
       SET EMS_Act_F6_APT1_W = -100,
     ELSE,
       SET EMS_Act_F6_APT1_W = 100,
@@ -16434,7 +16434,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT2_S,            !- Name
-    IF (EMS_T_F6_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_S 6 > 22.0),
+    IF (EMS_T_F6_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_S 6) > 22.0),
       SET EMS_Act_F6_APT2_S = -100,
     ELSE,
       SET EMS_Act_F6_APT2_S = 100,
@@ -16466,7 +16466,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT2_E,            !- Name
-    IF (EMS_T_F6_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_E 6 > 22.0),
+    IF (EMS_T_F6_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_E 6) > 22.0),
       SET EMS_Act_F6_APT2_E = -100,
     ELSE,
       SET EMS_Act_F6_APT2_E = 100,
@@ -16498,7 +16498,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT3_E,            !- Name
-    IF (EMS_T_F6_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_E 6 > 22.0),
+    IF (EMS_T_F6_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_E 6) > 22.0),
       SET EMS_Act_F6_APT3_E = -100,
     ELSE,
       SET EMS_Act_F6_APT3_E = 100,
@@ -16530,7 +16530,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT3_N,            !- Name
-    IF (EMS_T_F6_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_N 6 > 22.0),
+    IF (EMS_T_F6_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_N 6) > 22.0),
       SET EMS_Act_F6_APT3_N = -100,
     ELSE,
       SET EMS_Act_F6_APT3_N = 100,
@@ -16562,7 +16562,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT4_N,            !- Name
-    IF (EMS_T_F6_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_N 6 > 22.0),
+    IF (EMS_T_F6_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_N 6) > 22.0),
       SET EMS_Act_F6_APT4_N = -100,
     ELSE,
       SET EMS_Act_F6_APT4_N = 100,
@@ -16594,7 +16594,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F6_APT4_W,            !- Name
-    IF (EMS_T_F6_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_W 6 > 22.0),
+    IF (EMS_T_F6_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_W 6) > 22.0),
       SET EMS_Act_F6_APT4_W = -100,
     ELSE,
       SET EMS_Act_F6_APT4_W = 100,
@@ -16626,7 +16626,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT1_S,            !- Name
-    IF (EMS_T_F7_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_S 6 > 22.0),
+    IF (EMS_T_F7_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_S 6) > 22.0),
       SET EMS_Act_F7_APT1_S = -100,
     ELSE,
       SET EMS_Act_F7_APT1_S = 100,
@@ -16658,7 +16658,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT1_W,            !- Name
-    IF (EMS_T_F7_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_W 6 > 22.0),
+    IF (EMS_T_F7_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_W 6) > 22.0),
       SET EMS_Act_F7_APT1_W = -100,
     ELSE,
       SET EMS_Act_F7_APT1_W = 100,
@@ -16690,7 +16690,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT2_S,            !- Name
-    IF (EMS_T_F7_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_S 6 > 22.0),
+    IF (EMS_T_F7_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_S 6) > 22.0),
       SET EMS_Act_F7_APT2_S = -100,
     ELSE,
       SET EMS_Act_F7_APT2_S = 100,
@@ -16722,7 +16722,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT2_E,            !- Name
-    IF (EMS_T_F7_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_E 6 > 22.0),
+    IF (EMS_T_F7_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_E 6) > 22.0),
       SET EMS_Act_F7_APT2_E = -100,
     ELSE,
       SET EMS_Act_F7_APT2_E = 100,
@@ -16754,7 +16754,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT3_E,            !- Name
-    IF (EMS_T_F7_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_E 6 > 22.0),
+    IF (EMS_T_F7_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_E 6) > 22.0),
       SET EMS_Act_F7_APT3_E = -100,
     ELSE,
       SET EMS_Act_F7_APT3_E = 100,
@@ -16786,7 +16786,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT3_N,            !- Name
-    IF (EMS_T_F7_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_N 6 > 22.0),
+    IF (EMS_T_F7_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_N 6) > 22.0),
       SET EMS_Act_F7_APT3_N = -100,
     ELSE,
       SET EMS_Act_F7_APT3_N = 100,
@@ -16818,7 +16818,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT4_N,            !- Name
-    IF (EMS_T_F7_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_N 6 > 22.0),
+    IF (EMS_T_F7_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_N 6) > 22.0),
       SET EMS_Act_F7_APT4_N = -100,
     ELSE,
       SET EMS_Act_F7_APT4_N = 100,
@@ -16850,7 +16850,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Window_F7_APT4_W,            !- Name
-    IF (EMS_T_F7_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_W 6 > 22.0),
+    IF (EMS_T_F7_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_W 6) > 22.0),
       SET EMS_Act_F7_APT4_W = -100,
     ELSE,
       SET EMS_Act_F7_APT4_W = 100,
@@ -16934,7 +16934,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT1_S,           !- Name
-    IF ((EMS_T_F1_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT1_S = 1.0,
@@ -16973,7 +16973,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT1_W,           !- Name
-    IF ((EMS_T_F1_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT1_W = 1.0,
@@ -17012,7 +17012,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT2_S,           !- Name
-    IF ((EMS_T_F1_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT2_S = 1.0,
@@ -17051,7 +17051,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT2_E,           !- Name
-    IF ((EMS_T_F1_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT2_E = 1.0,
@@ -17090,7 +17090,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT3_E,           !- Name
-    IF ((EMS_T_F1_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT3_E = 1.0,
@@ -17129,7 +17129,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT3_N,           !- Name
-    IF ((EMS_T_F1_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT3_N = 1.0,
@@ -17168,7 +17168,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT4_N,           !- Name
-    IF ((EMS_T_F1_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT4_N = 1.0,
@@ -17207,7 +17207,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F1_APT4_W,           !- Name
-    IF ((EMS_T_F1_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F1_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F1_APT4_W = 1.0,
@@ -17246,7 +17246,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT1_S,           !- Name
-    IF ((EMS_T_F2_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT1_S = 1.0,
@@ -17285,7 +17285,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT1_W,           !- Name
-    IF ((EMS_T_F2_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT1_W = 1.0,
@@ -17324,7 +17324,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT2_S,           !- Name
-    IF ((EMS_T_F2_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT2_S = 1.0,
@@ -17363,7 +17363,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT2_E,           !- Name
-    IF ((EMS_T_F2_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT2_E = 1.0,
@@ -17402,7 +17402,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT3_E,           !- Name
-    IF ((EMS_T_F2_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT3_E = 1.0,
@@ -17441,7 +17441,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT3_N,           !- Name
-    IF ((EMS_T_F2_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT3_N = 1.0,
@@ -17480,7 +17480,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT4_N,           !- Name
-    IF ((EMS_T_F2_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT4_N = 1.0,
@@ -17519,7 +17519,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F2_APT4_W,           !- Name
-    IF ((EMS_T_F2_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F2_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F2_APT4_W = 1.0,
@@ -17558,7 +17558,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT1_S,           !- Name
-    IF ((EMS_T_F3_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT1_S = 1.0,
@@ -17597,7 +17597,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT1_W,           !- Name
-    IF ((EMS_T_F3_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT1_W = 1.0,
@@ -17636,7 +17636,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT2_S,           !- Name
-    IF ((EMS_T_F3_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT2_S = 1.0,
@@ -17675,7 +17675,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT2_E,           !- Name
-    IF ((EMS_T_F3_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT2_E = 1.0,
@@ -17714,7 +17714,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT3_E,           !- Name
-    IF ((EMS_T_F3_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT3_E = 1.0,
@@ -17753,7 +17753,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT3_N,           !- Name
-    IF ((EMS_T_F3_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT3_N = 1.0,
@@ -17792,7 +17792,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT4_N,           !- Name
-    IF ((EMS_T_F3_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT4_N = 1.0,
@@ -17831,7 +17831,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F3_APT4_W,           !- Name
-    IF ((EMS_T_F3_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F3_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F3_APT4_W = 1.0,
@@ -17870,7 +17870,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT1_S,           !- Name
-    IF ((EMS_T_F4_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT1_S = 1.0,
@@ -17909,7 +17909,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT1_W,           !- Name
-    IF ((EMS_T_F4_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT1_W = 1.0,
@@ -17948,7 +17948,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT2_S,           !- Name
-    IF ((EMS_T_F4_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT2_S = 1.0,
@@ -17987,7 +17987,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT2_E,           !- Name
-    IF ((EMS_T_F4_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT2_E = 1.0,
@@ -18026,7 +18026,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT3_E,           !- Name
-    IF ((EMS_T_F4_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT3_E = 1.0,
@@ -18065,7 +18065,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT3_N,           !- Name
-    IF ((EMS_T_F4_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT3_N = 1.0,
@@ -18104,7 +18104,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT4_N,           !- Name
-    IF ((EMS_T_F4_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT4_N = 1.0,
@@ -18143,7 +18143,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F4_APT4_W,           !- Name
-    IF ((EMS_T_F4_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F4_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F4_APT4_W = 1.0,
@@ -18182,7 +18182,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT1_S,           !- Name
-    IF ((EMS_T_F5_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT1_S = 1.0,
@@ -18221,7 +18221,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT1_W,           !- Name
-    IF ((EMS_T_F5_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT1_W = 1.0,
@@ -18260,7 +18260,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT2_S,           !- Name
-    IF ((EMS_T_F5_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT2_S = 1.0,
@@ -18299,7 +18299,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT2_E,           !- Name
-    IF ((EMS_T_F5_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT2_E = 1.0,
@@ -18338,7 +18338,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT3_E,           !- Name
-    IF ((EMS_T_F5_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT3_E = 1.0,
@@ -18377,7 +18377,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT3_N,           !- Name
-    IF ((EMS_T_F5_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT3_N = 1.0,
@@ -18416,7 +18416,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT4_N,           !- Name
-    IF ((EMS_T_F5_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT4_N = 1.0,
@@ -18455,7 +18455,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F5_APT4_W,           !- Name
-    IF ((EMS_T_F5_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F5_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F5_APT4_W = 1.0,
@@ -18494,7 +18494,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT1_S,           !- Name
-    IF ((EMS_T_F6_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT1_S = 1.0,
@@ -18533,7 +18533,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT1_W,           !- Name
-    IF ((EMS_T_F6_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT1_W = 1.0,
@@ -18572,7 +18572,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT2_S,           !- Name
-    IF ((EMS_T_F6_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT2_S = 1.0,
@@ -18611,7 +18611,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT2_E,           !- Name
-    IF ((EMS_T_F6_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT2_E = 1.0,
@@ -18650,7 +18650,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT3_E,           !- Name
-    IF ((EMS_T_F6_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT3_E = 1.0,
@@ -18689,7 +18689,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT3_N,           !- Name
-    IF ((EMS_T_F6_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT3_N = 1.0,
@@ -18728,7 +18728,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT4_N,           !- Name
-    IF ((EMS_T_F6_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT4_N = 1.0,
@@ -18767,7 +18767,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F6_APT4_W,           !- Name
-    IF ((EMS_T_F6_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F6_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F6_APT4_W = 1.0,
@@ -18806,7 +18806,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT1_S,           !- Name
-    IF ((EMS_T_F7_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT1_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT1_S = 1.0,
@@ -18845,7 +18845,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT1_W,           !- Name
-    IF ((EMS_T_F7_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT1_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT1_W = 1.0,
@@ -18884,7 +18884,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT2_S,           !- Name
-    IF ((EMS_T_F7_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT2_S = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT2_S = 1.0,
@@ -18923,7 +18923,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT2_E,           !- Name
-    IF ((EMS_T_F7_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT2_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT2_E = 1.0,
@@ -18962,7 +18962,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT3_E,           !- Name
-    IF ((EMS_T_F7_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT3_E = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT3_E = 1.0,
@@ -19001,7 +19001,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT3_N,           !- Name
-    IF ((EMS_T_F7_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT3_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT3_N = 1.0,
@@ -19040,7 +19040,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT4_N,           !- Name
-    IF ((EMS_T_F7_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT4_N = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT4_N = 1.0,
@@ -19079,7 +19079,7 @@
 
   EnergyManagementSystem:Program,
     EMS_Prog_Shade_F7_APT4_W,           !- Name
-    IF ((EMS_T_F7_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActAwning_F7_APT4_W = 0.2,
     ELSE,
       SET EMS_ActAwning_F7_APT4_W = 1.0,
@@ -20824,7 +20824,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F1_APT1_S = 6,
-    IF ((EMS_T_F1_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT1_S = 80.0,
@@ -20835,7 +20835,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F1_APT1_W = 6,
-    IF ((EMS_T_F1_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT1_W = 80.0,
@@ -20846,7 +20846,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F1_APT2_S = 6,
-    IF ((EMS_T_F1_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT2_S = 80.0,
@@ -20857,7 +20857,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F1_APT2_E = 6,
-    IF ((EMS_T_F1_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT2_E = 80.0,
@@ -20868,7 +20868,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F1_APT3_E = 6,
-    IF ((EMS_T_F1_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT3_E = 80.0,
@@ -20879,7 +20879,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F1_APT3_N = 6,
-    IF ((EMS_T_F1_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT3_N = 80.0,
@@ -20890,7 +20890,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F1_APT4_N = 6,
-    IF ((EMS_T_F1_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT4_N = 80.0,
@@ -20901,7 +20901,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F1_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F1_APT4_W = 6,
-    IF ((EMS_T_F1_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F1_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F1_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F1_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F1_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F1_APT4_W = 80.0,
@@ -20912,7 +20912,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F2_APT1_S = 6,
-    IF ((EMS_T_F2_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT1_S = 80.0,
@@ -20923,7 +20923,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F2_APT1_W = 6,
-    IF ((EMS_T_F2_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT1_W = 80.0,
@@ -20934,7 +20934,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F2_APT2_S = 6,
-    IF ((EMS_T_F2_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT2_S = 80.0,
@@ -20945,7 +20945,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F2_APT2_E = 6,
-    IF ((EMS_T_F2_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT2_E = 80.0,
@@ -20956,7 +20956,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F2_APT3_E = 6,
-    IF ((EMS_T_F2_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT3_E = 80.0,
@@ -20967,7 +20967,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F2_APT3_N = 6,
-    IF ((EMS_T_F2_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT3_N = 80.0,
@@ -20978,7 +20978,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F2_APT4_N = 6,
-    IF ((EMS_T_F2_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT4_N = 80.0,
@@ -20989,7 +20989,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F2_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F2_APT4_W = 6,
-    IF ((EMS_T_F2_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F2_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F2_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F2_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F2_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F2_APT4_W = 80.0,
@@ -21000,7 +21000,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F3_APT1_S = 6,
-    IF ((EMS_T_F3_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT1_S = 80.0,
@@ -21011,7 +21011,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F3_APT1_W = 6,
-    IF ((EMS_T_F3_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT1_W = 80.0,
@@ -21022,7 +21022,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F3_APT2_S = 6,
-    IF ((EMS_T_F3_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT2_S = 80.0,
@@ -21033,7 +21033,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F3_APT2_E = 6,
-    IF ((EMS_T_F3_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT2_E = 80.0,
@@ -21044,7 +21044,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F3_APT3_E = 6,
-    IF ((EMS_T_F3_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT3_E = 80.0,
@@ -21055,7 +21055,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F3_APT3_N = 6,
-    IF ((EMS_T_F3_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT3_N = 80.0,
@@ -21066,7 +21066,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F3_APT4_N = 6,
-    IF ((EMS_T_F3_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT4_N = 80.0,
@@ -21077,7 +21077,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F3_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F3_APT4_W = 6,
-    IF ((EMS_T_F3_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F3_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F3_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F3_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F3_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F3_APT4_W = 80.0,
@@ -21088,7 +21088,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F4_APT1_S = 6,
-    IF ((EMS_T_F4_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT1_S = 80.0,
@@ -21099,7 +21099,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F4_APT1_W = 6,
-    IF ((EMS_T_F4_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT1_W = 80.0,
@@ -21110,7 +21110,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F4_APT2_S = 6,
-    IF ((EMS_T_F4_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT2_S = 80.0,
@@ -21121,7 +21121,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F4_APT2_E = 6,
-    IF ((EMS_T_F4_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT2_E = 80.0,
@@ -21132,7 +21132,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F4_APT3_E = 6,
-    IF ((EMS_T_F4_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT3_E = 80.0,
@@ -21143,7 +21143,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F4_APT3_N = 6,
-    IF ((EMS_T_F4_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT3_N = 80.0,
@@ -21154,7 +21154,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F4_APT4_N = 6,
-    IF ((EMS_T_F4_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT4_N = 80.0,
@@ -21165,7 +21165,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F4_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F4_APT4_W = 6,
-    IF ((EMS_T_F4_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F4_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F4_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F4_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F4_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F4_APT4_W = 80.0,
@@ -21176,7 +21176,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F5_APT1_S = 6,
-    IF ((EMS_T_F5_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT1_S = 80.0,
@@ -21187,7 +21187,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F5_APT1_W = 6,
-    IF ((EMS_T_F5_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT1_W = 80.0,
@@ -21198,7 +21198,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F5_APT2_S = 6,
-    IF ((EMS_T_F5_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT2_S = 80.0,
@@ -21209,7 +21209,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F5_APT2_E = 6,
-    IF ((EMS_T_F5_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT2_E = 80.0,
@@ -21220,7 +21220,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F5_APT3_E = 6,
-    IF ((EMS_T_F5_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT3_E = 80.0,
@@ -21231,7 +21231,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F5_APT3_N = 6,
-    IF ((EMS_T_F5_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT3_N = 80.0,
@@ -21242,7 +21242,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F5_APT4_N = 6,
-    IF ((EMS_T_F5_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT4_N = 80.0,
@@ -21253,7 +21253,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F5_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F5_APT4_W = 6,
-    IF ((EMS_T_F5_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F5_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F5_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F5_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F5_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F5_APT4_W = 80.0,
@@ -21264,7 +21264,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F6_APT1_S = 6,
-    IF ((EMS_T_F6_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT1_S = 80.0,
@@ -21275,7 +21275,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F6_APT1_W = 6,
-    IF ((EMS_T_F6_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT1_W = 80.0,
@@ -21286,7 +21286,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F6_APT2_S = 6,
-    IF ((EMS_T_F6_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT2_S = 80.0,
@@ -21297,7 +21297,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F6_APT2_E = 6,
-    IF ((EMS_T_F6_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT2_E = 80.0,
@@ -21308,7 +21308,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F6_APT3_E = 6,
-    IF ((EMS_T_F6_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT3_E = 80.0,
@@ -21319,7 +21319,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F6_APT3_N = 6,
-    IF ((EMS_T_F6_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT3_N = 80.0,
@@ -21330,7 +21330,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F6_APT4_N = 6,
-    IF ((EMS_T_F6_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT4_N = 80.0,
@@ -21341,7 +21341,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F6_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F6_APT4_W = 6,
-    IF ((EMS_T_F6_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F6_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F6_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F6_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F6_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F6_APT4_W = 80.0,
@@ -21352,7 +21352,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT1_S,        !- Name
     SET EMS_ActBlindStatus_F7_APT1_S = 6,
-    IF ((EMS_T_F7_APT1_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT1_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT1_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT1_S = 80.0,
@@ -21363,7 +21363,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT1_W,        !- Name
     SET EMS_ActBlindStatus_F7_APT1_W = 6,
-    IF ((EMS_T_F7_APT1_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT1_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT1_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT1_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT1_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT1_W = 80.0,
@@ -21374,7 +21374,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT2_S,        !- Name
     SET EMS_ActBlindStatus_F7_APT2_S = 6,
-    IF ((EMS_T_F7_APT2_S > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_S 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT2_S > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_S 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT2_S = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT2_S = 80.0,
@@ -21385,7 +21385,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT2_E,        !- Name
     SET EMS_ActBlindStatus_F7_APT2_E = 6,
-    IF ((EMS_T_F7_APT2_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT2_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT2_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT2_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT2_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT2_E = 80.0,
@@ -21396,7 +21396,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT3_E,        !- Name
     SET EMS_ActBlindStatus_F7_APT3_E = 6,
-    IF ((EMS_T_F7_APT3_E > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_E 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT3_E > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_E 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT3_E = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT3_E = 80.0,
@@ -21407,7 +21407,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT3_N,        !- Name
     SET EMS_ActBlindStatus_F7_APT3_N = 6,
-    IF ((EMS_T_F7_APT3_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT3_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT3_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT3_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT3_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT3_N = 80.0,
@@ -21418,7 +21418,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT4_N,        !- Name
     SET EMS_ActBlindStatus_F7_APT4_N = 6,
-    IF ((EMS_T_F7_APT4_N > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_N 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT4_N > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_N 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT4_N = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT4_N = 80.0,
@@ -21429,7 +21429,7 @@
   EnergyManagementSystem:Program,
     EMS_Prog_Blind_F7_APT4_W,        !- Name
     SET EMS_ActBlindStatus_F7_APT4_W = 6,
-    IF ((EMS_T_F7_APT4_W > 22.0) || (@TrendMax EMS_Ttrend_F7_APT4_W 6 > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
+    IF ((EMS_T_F7_APT4_W > 22.0) || ((@TrendMax EMS_Ttrend_F7_APT4_W 6) > 22.0)) && ((@TrendMax EMS_Sol_GlobalTrend 6) > 300.0),
       SET EMS_ActBlindSlat_F7_APT4_W = 90.0,
     ELSEIF (@TrendMax EMS_Sol_GlobalTrend 6) > 300.0,
       SET EMS_ActBlindSlat_F7_APT4_W = 80.0,

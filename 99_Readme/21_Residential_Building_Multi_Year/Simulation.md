@@ -40,6 +40,6 @@ The run then cuts each weather file to the years of the simulation, by itself. T
 As in case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)), in `21_Residential_Building_Multi_Year/90_Output/`, not kept in git:
 
 - `02_Series/<weather file>.csv` and `.rds`: the series of all the years simulated, at the output frequency, with the time in UTC.
-- `03_Summary/annual_summary.csv`: one row per weather file and year, with the heating and cooling energy and the hours outside the setpoints of that year, separately for the residential zones and for the retail unit, as in case 20.
+- `03_Summary/annual_summary.csv`: one row per weather file and year, with the heating and cooling energy and the hours outside the setpoints of that year, separately for the residential zones and for the retail unit, as in case 20. The columns `warnings`, `severe_errors` and `fatal_errors` count the messages of EnergyPlus for the whole run, so every year of one weather file shows the same counts.
 - `03_Summary/<weather file>_eplustbl.htm`: the tables of EnergyPlus for the whole run.
 - `00_Model/`: the model of the run and the cut weather files. With `keep_raw_output` = 0, the cut weather files are removed at the end of the run.
