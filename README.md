@@ -65,18 +65,28 @@ The typical-year files (TMYx, SWEC) are not distributed with this repository. Th
 
 How to run a case and how to read its results is explained in `99_Readme/<case>/Simulation.md`, for example [`99_Readme/20_Residential_Building/Simulation.md`](99_Readme/20_Residential_Building/Simulation.md).
 
+## Heating and cooling capacities
+
+The heating and cooling systems of the building have limited capacities, like real equipment. Each case sizes them for the climate of each weather file before it simulates the model with it, so that a cold climate gets more heating and a hot climate more cooling. The sizing uses the annual heating and cooling degree-days of the weather file (HDD and CDD, from the daily mean temperatures, with a base of 15 °C). Case 21 uses their mean over all the complete years of its multi-year weather file. The capacities are, before rounding up to the next 500 W:
+
+- heating of each apartment zone: 33 · √HDD W;
+- heating of the retail unit: 5.5 · HDD W;
+- cooling of the retail unit: 550 · √CDD W.
+
+For Bilbao (SWEC typical year) this gives 1 000 W per apartment zone, 5 000 W of heating and 13 000 W of cooling in the retail unit, the values written in the models of the cases. Each system can also keep the capacity of the model. The formulas, their settings and more examples are explained in [`99_Readme/20_Residential_Building/Simulation.md`](99_Readme/20_Residential_Building/Simulation.md).
+
 ## How to run a case
 
 1. Install [EnergyPlus 26.1](https://github.com/NatLabRockies/EnergyPlus/releases/tag/v26.1.0) and R.
 2. Copy the weather files to simulate into `11_Weather_Files/` (see "Weather data" above). Case 21 can run with the example file of Bilbao, which is already there.
-3. Choose the weather files to simulate in `<case>/02_Config/11_Weather_selection.csv`.
+3. Choose the weather files to simulate in `<case>/02_Config/11_Weather_selection.csv`. It lists every weather file of SIM_Reference_Climate for the case (151 typical years for cases 20 and 22, 20 ten-year ERA5 locations for case 21); only Bilbao is selected at first.
 4. Run the `Main.R` of the case from the root of the repository, for example:
 
    ```bash
    Rscript 20_Residential_Building/Main.R
    ```
 
-The results (the series of the output variables as CSV and RDS files, an annual summary and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes per weather file, and its series take several hundred MB.
+The results (the model simulated with each weather file, with its capacities, the series of the output variables as CSV and RDS files, an annual summary with the degree-days and the capacities of each weather file, and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes per weather file, and its series take several hundred MB.
 
 ## Future development
 

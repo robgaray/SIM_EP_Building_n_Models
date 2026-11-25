@@ -48,8 +48,16 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 1. `01_initiation.R`: paths, functions, configuration and its validation, libraries.
 2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, found in `11_Weather_Files/01_Typical_Years/` with `select_weather_runs()`.
-3. `03_simulation.R`: checks the EnergyPlus program and the version of the model, and runs EnergyPlus once per weather file, several at a time, into `90_Output/01_Raw/<weather file>/`.
-4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
+3. `03_simulation.R`: checks the EnergyPlus program and the version of the model; sizes the heating and cooling capacities for each weather file and writes its model, `90_Output/00_Model/<weather file>.idf` (see "Sizing of the heating and cooling" below); and runs EnergyPlus once per weather file, with its model, several at a time, into `90_Output/01_Raw/<weather file>/`.
+4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the degree-days and the capacities of the run, the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
+
+## Sizing of the heating and cooling
+
+Each case has one copy of three functions in its `03_Functions/`, and its settings in `02_Config/13_HVAC_Sizing.csv` (`22_HVAC_Sizing.csv` in case 22):
+
+- `compute_degree_days()`: the annual heating and cooling degree-days of a weather file, from the daily mean of its dry-bulb temperature (base 15 °C). In case 21, the mean over every complete year of the multi-year file.
+- `compute_hvac_capacities()`: the capacity of each system sized from the degree-days (`degree_days`), as coefficient · DD^exponent rounded up to the next 500 W, or NA when the system keeps the capacity of the model (`model`).
+- `set_hvac_capacities()`: writes the copy of the model with those capacities, in the `ZoneHVAC:IdealLoadsAirSystem` objects (with `find_idf_objects()`), keeps the ratio of the cooling air flow to the cooling capacity of the retail unit, and returns the capacities of the copy.
 
 ## 13_HVAC_Variants
 
@@ -64,7 +72,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 As case 20, with these differences:
 
 - `02_weather_selection.R` takes the multi-year files (`.epw.gz` or `.epw`) of `11_Weather_Files/02_Multi_Year/`, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. `cut_epw_years()` reads the compressed file directly, so no full uncompressed copy is written. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
-- `03_simulation.R` first writes `90_Output/00_Model/Residential_Building_Multi_Year_run.idf` with `write_multi_year_model()`: a RunPeriod from 1 January of `first_year` to 31 December of `last_year`, with the day of the week of its first day, `Treat Weather as Actual` and `Use Weather File Holidays and Special Days` set to `Yes`, and every `Output:Variable` reported at `output_frequency` (`Timestep` or `Hourly`).
+- `03_simulation.R` first writes `90_Output/00_Model/Residential_Building_Multi_Year_run.idf` with `write_multi_year_model()`: a RunPeriod from 1 January of `first_year` to 31 December of `last_year`, with the day of the week of its first day, `Treat Weather as Actual` and `Use Weather File Holidays and Special Days` set to `Yes`, and every `Output:Variable` reported at `output_frequency` (`Timestep` or `Hourly`). The heating and cooling are then sized from the whole multi-year file of each weather file, not from its cut file, and each copy of that model is written to `90_Output/00_Model/<weather file>_<first_year>-<last_year>.idf`.
 - `04_results.R` reads the years of the run, leap days included, and gives the annual summary of each year. With `keep_raw_output` = 0, it removes the cut weather file with the files of EnergyPlus.
 
 ## Code of case 22
@@ -75,7 +83,7 @@ As case 20, with these differences:
 2. `02_occupancy_profiles.R`: calendar, households and occupants, vacations, types of day, Markov chains of the occupants and of the retail unit, and the occupancy schedule of each zone, saved in `90_Output/00_Occupancy/`.
 3. `03_stochastic_model.R`: writes `90_Output/00_Occupancy/Residential_Building_Stochastic.idf` from the base model, with the schedules as `Schedule:File` objects.
 4. `04_occupancy_figures.R`: graphs of the occupancy in `90_Output/04_Figures/`.
-5. to 7. `05_weather_selection.R`, `06_simulation.R`, `07_results.R`: as steps 2 to 4 of case 20, with the model written in step 3.
+5. to 7. `05_weather_selection.R`, `06_simulation.R`, `07_results.R`: as steps 2 to 4 of case 20, with the model written in step 3, whose copies with the capacities of each weather file go to `90_Output/00_Model/`.
 
 ## Relations between the folders
 
@@ -85,6 +93,12 @@ SIM_Reference_Climate (independent tool, run by the user)
 11_Weather_Files/01_Typical_Years/ (cases 20, 22)
 11_Weather_Files/02_Multi_Year/ (case 21, cut to its years)
         │ .epw (case 21: .epw.gz or .epw)
-        ├─> EnergyPlus ─> <case>/90_Output/
-<case>/05_Models/*.idf ──┘
+        ├─> degree-days ─> capacities ──┐
+        │                               v
+        │   <case>/05_Models/*.idf ─> <case>/90_Output/00_Model/<weather file>.idf
+        │                               │
+        └──────────> EnergyPlus <───────┘
+                         │
+                         v
+                 <case>/90_Output/
 ```
