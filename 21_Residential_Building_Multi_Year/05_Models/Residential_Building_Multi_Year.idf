@@ -25622,10 +25622,10 @@
     ,                                   !- Minimum Cooling Supply Air Humidity Ratio
     LimitCapacity,                      !- Heating Limit
     ,                                   !- Maximum Heating Air Flow Rate
-    16000,                              !- Maximum Sensible Heating Capacity
+    5000,                               !- Maximum Sensible Heating Capacity
     LimitFlowRateAndCapacity,           !- Cooling Limit
-    0.4142,                             !- Maximum Cooling Air Flow Rate
-    5000,                               !- Maximum Total Cooling Capacity
+    1.0769,                             !- Maximum Cooling Air Flow Rate
+    13000,                              !- Maximum Total Cooling Capacity
     ,                                   !- Heating Availability Schedule Name
     ,                                   !- Cooling Availability Schedule Name
     None,                               !- Dehumidification Control Type

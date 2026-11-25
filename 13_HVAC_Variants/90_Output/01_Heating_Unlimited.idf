@@ -25621,10 +25621,10 @@
     ,                                   !- Minimum Cooling Supply Air Humidity Ratio
     NoLimit,                      !- Heating Limit
     ,                                   !- Maximum Heating Air Flow Rate
-    ,                              !- Maximum Sensible Heating Capacity
+    ,                               !- Maximum Sensible Heating Capacity
     NoLimit,           !- Cooling Limit
     ,                             !- Maximum Cooling Air Flow Rate
-    ,                               !- Maximum Total Cooling Capacity
+    ,                              !- Maximum Total Cooling Capacity
     ,                                   !- Heating Availability Schedule Name
     AlwaysOff,                                   !- Cooling Availability Schedule Name
     None,                               !- Dehumidification Control Type
