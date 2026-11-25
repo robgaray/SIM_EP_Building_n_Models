@@ -1,32 +1,33 @@
 # Structure of the repository
 
-The repository is a heavy project: each EnergyPlus building model is a part of its own, which runs on its own. Only the documentation is shared. The weather files are kept in a separate repository, `SIM_Reference_Climate` (<https://github.com/robgaray/SIM_Reference_Climate>).
+The repository is a heavy project: each EnergyPlus building model is a part of its own, which runs on its own. Only the documentation and the input folder of weather files are shared.
 
 ## Shared folders
 
+- `11_Weather_Files/`: the weather files, which the user copies there by hand (see "Weather files" below).
 - `99_Readme/`: one readme folder per process, with the same number and name as its folder (for example `99_Readme/20_Residential_Building/`).
 
 There is no shared code and no shared postprocessing. Everything a model needs, apart from the weather files, is inside its own folder.
 
 ## Weather files
 
-The weather files come from the repository `SIM_Reference_Climate`, at the same paths as in that repository:
+The weather files are not downloaded by the code. The user copies them into `11_Weather_Files/`, at the root of the repository:
 
-- `11_Standard_Climate_Files/00_Weather_files.csv`: the catalogue of the typical years (TMYx and the SWEC file of Bilbao). The files themselves are not stored in that repository, because of their licence: its script `11_Standard_Climate_Files/Main.R` downloads them into `11_Standard_Climate_Files/90_Output/<name>/<name>.epw`. Each row gives, in `source_url`, the `.zip` file of climate.onebuilding.org that holds the `.epw` file, or `-` when there is none (the SWEC file). Used by cases 20 and 22.
-- `12_Multi_Year_Data/90_Output/02_Weather/`: the ten-year files (ERA5, 2016 to 2025, with leap days) of 20 locations, compressed with gzip (`<name>/<name>.epw.gz`), listed in `00_Weather_files.csv` of that folder. Used by case 21.
+- `01_Typical_Years/`: typical-year files (`.epw`), used by cases 20 and 22 (key `typical_weather_folder` of their table of paths).
+- `02_Multi_Year/`: files of several real years, compressed with gzip (`.epw.gz`) or not (`.epw`), used by case 21 (key `multi_year_weather_folder`).
 
-Each model finds the catalogue and the selected weather files with `get_climate_file()` (one copy in the `03_Functions/` of each model):
+Each file is in a folder of its own, `<name>/<name>.epw` or `<name>/<name>.epw.gz`, as the independent repository `SIM_Reference_Climate` (<https://github.com/robgaray/SIM_Reference_Climate>) writes them, or directly in the folder, `<name>.epw`. The extensions accepted by each case are `weather_extensions` of its `02_Config/10_Simulation.csv`.
 
-1. In the local copy of the weather repository, the folder `../SIM_Reference_Climate` (key `climate_repository_folder` of the table of paths).
-2. In the cache of the model, `01_Input/Weather_cache/` (key `weather_cache_folder`), which git ignores, at the same path as in the weather repository.
-3. Downloaded into the cache. The catalogue, and the `.epw.gz` files of case 21, come from GitHub, at the address `climate_raw_url` of `02_Config/10_Simulation.csv`. The typical years of cases 20 and 22 come from the `.zip` file of their `source_url`, from which only the `.epw` file is kept. A file with no address (`-`) stops the run and asks to run `11_Standard_Climate_Files/Main.R` in a local copy of the weather repository. A failed download stops the run with the address it was tried from.
+Git ignores the content of both folders, apart from their `.gitkeep` and `.gitignore` files and one example: the ten-year ERA5 file of Bilbao, `02_Multi_Year/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025.epw.gz`.
+
+Each model lists the weather files it is simulated with in `02_Config/11_Weather_selection.csv`, by name. `select_weather_runs()` (one copy in the `03_Functions/` of each model) checks the selection, finds each selected file, and reads its city and time zone from its `LOCATION` line with `read_epw_location()`. A selected file that is missing stops the run, with every missing file and the folder to copy it into.
 
 ## Folder of a model
 
 Each model has a numbered folder of its own, from `20_` on (`20_Residential_Building/`, then `21_...`, `22_...`, and so on), with:
 
 - `Main.R`: the entry point of the model, run from the root of the repository (`Rscript 20_Residential_Building/Main.R`).
-- `01_Input/`: inputs of this model only. `01_Input/Weather_cache/` holds the weather files downloaded from GitHub or climate.onebuilding.org.
+- `01_Input/`: inputs of this model only, when needed.
 - `02_Config/`: the configuration of the model, with its table of paths.
 - `03_Functions/`: the functions of the model, one per file.
 - `04_Scripts/`: the scripts, in the order `Main.R` runs them: the simulation with EnergyPlus and the treatment of its results.
@@ -46,7 +47,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 `20_Residential_Building/Main.R` runs, in order:
 
 1. `01_initiation.R`: paths, functions, configuration and its validation, libraries.
-2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, checked against the catalogue `11_Standard_Climate_Files/00_Weather_files.csv` of the weather repository, and found or downloaded with `get_climate_file()`.
+2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, found in `11_Weather_Files/01_Typical_Years/` with `select_weather_runs()`.
 3. `03_simulation.R`: checks the EnergyPlus program and the version of the model, and runs EnergyPlus once per weather file, several at a time, into `90_Output/01_Raw/<weather file>/`.
 4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
 
@@ -62,7 +63,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 As case 20, with these differences:
 
-- `02_weather_selection.R` takes the ten-year files (`.epw.gz`) of the catalogue `12_Multi_Year_Data/90_Output/02_Weather/00_Weather_files.csv` of the weather repository, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. `cut_epw_years()` reads the compressed file directly, so no full uncompressed copy is written. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
+- `02_weather_selection.R` takes the multi-year files (`.epw.gz` or `.epw`) of `11_Weather_Files/02_Multi_Year/`, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. `cut_epw_years()` reads the compressed file directly, so no full uncompressed copy is written. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
 - `03_simulation.R` first writes `90_Output/00_Model/Residential_Building_Multi_Year_run.idf` with `write_multi_year_model()`: a RunPeriod from 1 January of `first_year` to 31 December of `last_year`, with the day of the week of its first day, `Treat Weather as Actual` and `Use Weather File Holidays and Special Days` set to `Yes`, and every `Output:Variable` reported at `output_frequency` (`Timestep` or `Hourly`).
 - `04_results.R` reads the years of the run, leap days included, and gives the annual summary of each year. With `keep_raw_output` = 0, it removes the cut weather file with the files of EnergyPlus.
 
@@ -79,9 +80,11 @@ As case 20, with these differences:
 ## Relations between the folders
 
 ```
-SIM_Reference_Climate (local copy), GitHub or climate.onebuilding.org
-        │ ──> <case>/01_Input/Weather_cache/ (only when downloaded)
-        │ .epw (case 21: .epw.gz, cut to its years)
+SIM_Reference_Climate (independent tool, run by the user)
+        │ copied by hand
+11_Weather_Files/01_Typical_Years/ (cases 20, 22)
+11_Weather_Files/02_Multi_Year/ (case 21, cut to its years)
+        │ .epw (case 21: .epw.gz or .epw)
         ├─> EnergyPlus ─> <case>/90_Output/
 <case>/05_Models/*.idf ──┘
 ```

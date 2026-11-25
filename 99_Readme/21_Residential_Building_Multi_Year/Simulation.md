@@ -6,7 +6,7 @@ Case 21 simulates the residential building of case 20, described in [`99_Readme/
 
 The years are set in `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv`, with `first_year` and `last_year`. By default they are 2023 to 2025. The run goes from 1 January of `first_year` to 31 December of `last_year`.
 
-The years are simulated as actual years: each day has its real day of the week, and the leap days (29 February) are included. Any years from 2016 to 2025 can be chosen, as those are the years that the weather files hold.
+The years are simulated as actual years: each day has its real day of the week, and the leap days (29 February) are included. Any years of the weather files can be chosen: 2016 to 2025 for the ten-year ERA5 files.
 
 ## Weather
 
@@ -26,9 +26,9 @@ The run then cuts each weather file to the years of the simulation, by itself. T
 ## How to run it
 
 1. Install EnergyPlus 26.1 and R.
-2. Optionally, clone SIM_Reference_Climate next to this repository. Without it, the run downloads only the weather files it needs.
-3. Choose the weather files in `21_Residential_Building_Multi_Year/02_Config/11_Weather_selection.csv`: write 1 in the column `run` of each one to simulate. At first, Bilbao, Sevilla and Helsinki are selected.
-4. Check `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv`: the years (`first_year`, `last_year`), the output frequency (`output_frequency`), and the other parameters, as for case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)).
+2. Copy the weather files to simulate into `11_Weather_Files/02_Multi_Year/` (see "Weather" above). The file of Bilbao is already there.
+3. Choose the weather files in `21_Residential_Building_Multi_Year/02_Config/11_Weather_selection.csv`: write 1 in the column `run` of each one to simulate. A new weather file is added as a new row. At first, only Bilbao is selected; Sevilla and Helsinki are listed, but not selected.
+4. Check `21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv`: the years (`first_year`, `last_year`), the output frequency (`output_frequency`), the extensions of the weather files (`weather_extensions`, `.epw.gz .epw`), and the other parameters, as for case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)).
 5. Run, from the root of the repository:
 
    ```bash

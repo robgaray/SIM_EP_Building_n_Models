@@ -12,6 +12,6 @@
 folder,script,title,description
 -(text),-(text),-(text),-(text)
 13_HVAC_Variants,Main.R,13 HVAC variants,Writes the HVAC variants of the model: heating and cooling of the apartments and of the retail unit with unlimited / manual / automatic sizing.
-20_Residential_Building,Main.R,20 Residential building,Simulates the residential building with EnergyPlus for one typical year with the selected weather files of the SIM_Reference_Climate repository.
-21_Residential_Building_Multi_Year,Main.R,21 Multi-year,Simulates the residential building over the real years of its configuration (2023 to 2025 by default) cut from the ten-year ERA5 weather files of the SIM_Reference_Climate repository.
+20_Residential_Building,Main.R,20 Residential building,Simulates the residential building with EnergyPlus for one typical year with the selected weather files of 11_Weather_Files/01_Typical_Years.
+21_Residential_Building_Multi_Year,Main.R,21 Multi-year,Simulates the residential building over the real years of its configuration (2023 to 2025 by default) cut from the multi-year weather files of 11_Weather_Files/02_Multi_Year (the ten-year ERA5 file of Bilbao by default).
 22_Residential_Building_Stochastic_Occupancy,Main.R,22 Stochastic occupancy,Draws the stochastic occupancy of every apartment and of the retail unit and simulates the building with it.

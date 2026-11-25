@@ -30,7 +30,7 @@
 #       frontmatter of an editor.
 #   12. dated_names: the agent documents are named with their date.
 #   13. config_units: every configuration file fills in its units.
-#   14. paths_table: the table of paths exists, and every path of
+#   14. paths_table: each table of paths exists, and every path of
 #       it that must exist does exist.
 # The forbidden folders and the private folders are never read:
 # the files are listed by git, which ignores the private folders,
@@ -455,7 +455,7 @@ def check_dated_names(config, files):
 # -------------------------------------------------------------
 # Function: check_config_units, check_paths_table
 # Overall description: every configuration file fills in its
-#   units, and every path of the table of paths marked to be
+#   units, and every path of each table of paths marked to be
 #   checked exists.
 # Inputs: the configuration and the list of files.
 # Outputs: a list of findings.
@@ -489,17 +489,16 @@ def check_config_units(config, files):
 
 
 def check_paths_table(config, files):
-    table = setting(config, "general", "paths_table")
-    if not table:
-        return []
-    if not os.path.isfile(table):
-        return [f"{table}: the table of paths does not exist"]
-    rows = config_rows(table)
     findings = []
-    for row in rows[2:]:
-        if len(row) == 3 and row[2].strip() == "1":
-            if not os.path.exists(row[1]):
-                findings.append(f"{table}: {row[0]} not found: {row[1]}")
+    for table in settings(config, "general", "paths_table"):
+        if not os.path.isfile(table):
+            findings.append(f"{table}: the table of paths does not exist")
+            continue
+        for row in config_rows(table)[2:]:
+            if len(row) == 3 and row[2].strip() == "1":
+                if not os.path.exists(row[1]):
+                    findings.append(f"{table}: {row[0]} not found: "
+                                    f"{row[1]}")
     return findings
 
 

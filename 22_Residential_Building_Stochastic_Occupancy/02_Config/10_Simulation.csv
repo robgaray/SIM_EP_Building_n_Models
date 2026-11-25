@@ -13,15 +13,9 @@
 # - reference_year: the year given to the typical year of the
 #   weather files, to build the time of the series. It shall not
 #   be a leap year, as the weather files hold 365 days.
-# - weather_catalogue: the catalogue of the weather files, as a
-#   path inside the weather repository SIM_Reference_Climate, with
-#   / between folders.
-# - climate_raw_url: the address of the files of the weather
-#   repository on GitHub, from where the catalogue is downloaded
-#   when it is neither in its local copy nor in the cache of the
-#   model. A weather file that is in neither is downloaded from
-#   the address of its row of the catalogue (source_url).
-# - download_timeout: the longest time a download may take.
+# - weather_extensions: the extensions a weather file may have,
+#   separated by spaces, in order of preference. EnergyPlus reads
+#   only weather files that are not compressed (.epw).
 # - retail_pattern: regular expression of the keys of EnergyPlus
 #   (zones and ideal loads systems) of the retail unit, compared
 #   without regard to case. The annual summary is given separately
@@ -41,9 +35,7 @@ keep_raw_output,0,-(boolean 0/1)
 reference_year,2023,year
 #
 # Weather files
-weather_catalogue,11_Standard_Climate_Files/00_Weather_files.csv,-(text)
-climate_raw_url,https://raw.githubusercontent.com/robgaray/SIM_Reference_Climate/main/,-(text)
-download_timeout,600,s
+weather_extensions,.epw,-(text)
 #
 # Annual summary
 retail_pattern,^RETAIL,-(text)

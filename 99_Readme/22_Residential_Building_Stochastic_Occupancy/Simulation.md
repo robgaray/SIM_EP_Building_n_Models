@@ -6,7 +6,7 @@ Case 22 simulates the residential building of case 20 with a stochastic occupanc
 
 1. Install EnergyPlus 26.1 and R.
 2. If needed, change the occupancy in `22_Residential_Building_Stochastic_Occupancy/02_Config/13_Occupancy.csv` to `19_Retail_targets.csv` (see [`Occupancy_Profiles.md`](Occupancy_Profiles.md), §11).
-3. Choose the weather files in `22_Residential_Building_Stochastic_Occupancy/02_Config/11_Weather_selection.csv`, and check `10_Simulation.csv`, as for case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)). The weather files are found or downloaded as in case 20, and the downloaded ones are kept in `22_Residential_Building_Stochastic_Occupancy/01_Input/Weather_cache/`.
+3. Choose the weather files in `22_Residential_Building_Stochastic_Occupancy/02_Config/11_Weather_selection.csv`, and check `10_Simulation.csv`, as for case 20 (see [`99_Readme/20_Residential_Building/Simulation.md`](../20_Residential_Building/Simulation.md)). The weather files are typical years, copied by the user into `11_Weather_Files/01_Typical_Years/` as in case 20, and nothing is downloaded. At first, only the SWEC file of Bilbao, `ESP_Bilbao.08250_SWEC`, is selected.
 4. Run, from the root of the repository:
 
    ```bash

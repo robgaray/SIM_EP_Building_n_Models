@@ -1,0 +1,6 @@
+# Typical-year weather files, copied here by the user. They stay
+# out of git, as their sources do not allow their redistribution,
+# apart from the files that keep the folder.
+/*
+!/.gitkeep
+!/.gitignore

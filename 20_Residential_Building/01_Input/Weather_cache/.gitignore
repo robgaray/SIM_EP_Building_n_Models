@@ -1,6 +1,0 @@
-# Weather files downloaded from the weather repository
-# SIM_Reference_Climate. They stay out of git, apart from the
-# files that keep the folder.
-/*
-!/.gitkeep
-!/.gitignore

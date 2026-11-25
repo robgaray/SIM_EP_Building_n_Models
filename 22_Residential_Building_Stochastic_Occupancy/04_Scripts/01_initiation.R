@@ -146,8 +146,8 @@
 # validate_parameters checks the type and the range of every value
 # of each parameter file against the table of parameter ranges,
 # and stops the execution with a message that lists every failure.
-# The weather selection is checked against the catalogue of
-# weather files when it is read, in 05_weather_selection.R.
+# The weather selection is checked, and its files looked for,
+# when it is read, in 05_weather_selection.R.
 # -------------------------------------------------------------
 {
   validate_parameters(

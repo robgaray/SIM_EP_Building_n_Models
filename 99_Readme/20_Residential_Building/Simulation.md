@@ -8,35 +8,27 @@ The model is simulated for a full year once per selected weather file. For each 
 
 ## Weather files
 
-The weather files come from the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate). Its catalogue, `11_Standard_Climate_Files/00_Weather_files.csv`, lists the typical years that this case can be simulated with: one typical meteorological year (TMYx) per location, from [climate.onebuilding.org](https://climate.onebuilding.org), and the SWEC file of Bilbao.
+The model is simulated with typical-year weather files (`.epw`). This repository does not hold them, and the run does not download them. The user copies them into the folder `11_Weather_Files/01_Typical_Years/`, at the root of the repository, which every case of typical years shares.
 
-Each selected weather file is looked for in this order:
+Each weather file can be copied in a folder of its own, `<name>/<name>.epw`, or directly as `<name>.epw`. The first layout is the one that the repository [SIM_Reference_Climate](https://github.com/robgaray/SIM_Reference_Climate) writes, so its folders can be copied as they are. SIM_Reference_Climate is an independent tool: it gets the typical meteorological years (TMYx) of [climate.onebuilding.org](https://climate.onebuilding.org) and the SWEC file of Bilbao, and keeps their sources and licences. Any other typical-year `.epw` file can also be used.
 
-1. In the local copy of SIM_Reference_Climate, a folder `SIM_Reference_Climate` next to the folder of this repository, when its weather files have been downloaded there.
-2. In `20_Residential_Building/01_Input/Weather_cache/`, where an earlier run left it. This cache is not kept in git.
-3. On climate.onebuilding.org: the `.zip` file of the weather file, given by the catalogue, is downloaded, and its `.epw` file is kept in the cache.
-
-The catalogue itself is taken from the local copy, or else downloaded from GitHub into the cache. Only the catalogue and the selected weather files are downloaded.
-
-The SWEC file of Bilbao has no download address. When it is not in the local copy or in the cache, the run stops and asks to clone SIM_Reference_Climate next to this repository and to run `Rscript 11_Standard_Climate_Files/Main.R` in it, which gets its typical years. A failed download also stops the run, with the address it was tried from.
+The weather files to simulate are listed in `20_Residential_Building/02_Config/11_Weather_selection.csv`, by their name without the extension. The city and the time zone of each one are read from the file itself. When a selected file is not in `11_Weather_Files/01_Typical_Years/`, the run stops before simulating anything, names every missing file, and says where to copy it.
 
 ## Requirements
 
 - EnergyPlus 26.1, installed from the official EnergyPlus releases. The model is written for that version, and the run stops before starting if the version does not match.
 - R, run from the root of the repository.
-- Optionally, a local copy of SIM_Reference_Climate next to this repository. Without it, an internet connection is needed the first time each weather file is used.
+- The selected weather files, copied into `11_Weather_Files/01_Typical_Years/` (see "Weather files" above).
 
 ## How to run it
 
-1. Choose the weather files in `20_Residential_Building/02_Config/11_Weather_selection.csv`: write 1 in the column `run` of each weather file to simulate. At first, only the SWEC file of Bilbao is selected. Each weather file gives several hundred MB of results while it runs.
+1. Copy the weather files into `11_Weather_Files/01_Typical_Years/`, and choose them in `20_Residential_Building/02_Config/11_Weather_selection.csv`: write 1 in the column `run` of each weather file to simulate. A new weather file is added as a new row. At first, only the SWEC file of Bilbao, `ESP_Bilbao.08250_SWEC`, is selected. Each weather file gives several hundred MB of results while it runs.
 2. Check `20_Residential_Building/02_Config/10_Simulation.csv`:
    - `energyplus_executable`: `energyplus` when EnergyPlus is in the PATH of the system, or the full path of the program otherwise.
    - `parallel_runs`: the number of simulations that run at the same time. On Windows they always run one by one.
    - `keep_raw_output`: 1 to keep every file that EnergyPlus writes, 0 to remove them once the results are saved.
    - `reference_year`: the year given to the typical year of the weather files. It shall not be a leap year.
-   - `weather_catalogue`: the catalogue of the weather files, as a path inside SIM_Reference_Climate.
-   - `climate_raw_url`: the address of the files of SIM_Reference_Climate on GitHub, from where the catalogue is downloaded when there is no local copy.
-   - `download_timeout`: the longest time, in seconds, that a download may take.
+   - `weather_extensions`: the extension of the weather files, `.epw`.
 3. Run, from the root of the repository:
 
    ```bash

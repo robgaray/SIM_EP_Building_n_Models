@@ -36,7 +36,7 @@ general,max_listed,25
 #   folder.
 # - config_folder: a folder of configuration files of the project.
 # - function_folder: a folder of files of one function each.
-# - paths_table: the table of paths of the project.
+# - paths_table: a table of paths of the project, one per part.
 # -------------------------------------------------------------
 general,code_extension,.R
 general,code_extension,.sh
@@ -56,7 +56,10 @@ general,function_folder,21_Residential_Building_Multi_Year/05_Models
 general,config_folder,22_Residential_Building_Stochastic_Occupancy/02_Config
 general,function_folder,22_Residential_Building_Stochastic_Occupancy/03_Functions
 general,function_folder,22_Residential_Building_Stochastic_Occupancy/05_Models
+general,paths_table,13_HVAC_Variants/02_Config/05_File_paths.csv
 general,paths_table,20_Residential_Building/02_Config/05_File_paths.csv
+general,paths_table,21_Residential_Building_Multi_Year/02_Config/05_File_paths.csv
+general,paths_table,22_Residential_Building_Stochastic_Occupancy/02_Config/05_File_paths.csv
 #
 # -------------------------------------------------------------
 # Limits
