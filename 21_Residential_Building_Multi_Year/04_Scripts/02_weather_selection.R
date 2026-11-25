@@ -35,6 +35,8 @@
 #                    [h]
 #                  - weather_file: the path of its .epw file cut
 #                    to the years of the simulation
+#                  - source_weather_file: the path of the weather
+#                    file of several years, as the user copied it
 #   The cut weather files, in paths$cut_weather_folder.
 # -------------------------------------------------------------
 # Code outline
@@ -73,9 +75,13 @@
 # cut_epw_years keeps the rows of the years of the simulation,
 # leap days included, updates the header to them, and stops the
 # execution if the weather file does not hold every day of them.
-# The path of each weather file is then that of its cut file.
+# The path of each weather file is then that of its cut file, and
+# the path of the file of several years is kept, as the sizing of
+# the heating and cooling reads all its years.
 # -------------------------------------------------------------
 {
+  weather_runs$source_weather_file <- weather_runs$weather_file
+
   for (CONT_001 in seq_len(nrow(weather_runs))) {
     {
       cut_file <- file.path(paths$cut_weather_folder,

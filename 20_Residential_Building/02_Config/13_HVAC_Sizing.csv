@@ -1,0 +1,59 @@
+# 13_HVAC_Sizing.csv
+# Configuration file: capacities of the heating and cooling systems
+# -------------------------------------------------------------
+# The capacities of the ideal loads systems of the model are sized
+# for the climate of each weather file, from its heating and
+# cooling degree-days, and written into a copy of the model that
+# is simulated with that weather file.
+# - hdd_base_temperature, cdd_base_temperature: the base
+#   temperatures of the annual heating degree-days (HDD) and
+#   cooling degree-days (CDD). They are added up over the days of
+#   the year from the daily mean of the dry-bulb temperature of
+#   the weather file: HDD = sum of max(0, base - daily mean), and
+#   CDD = sum of max(0, daily mean - base).
+# - min_dry_bulb_temperature, max_dry_bulb_temperature: the range
+#   of the dry-bulb temperatures of a weather file. A value outside
+#   it, or missing, stops the execution.
+# - apt_heating_sizing, ret_heating_sizing, ret_cooling_sizing: how
+#   the capacity of each system is set:
+#   - degree_days: from the degree-days of the weather file, with
+#     the coefficient and the exponent of the system
+#   - model: the capacity that the model gives, which is kept
+#   The systems are the heating of each apartment zone (apt_heating,
+#   with HDD), the heating of the retail unit (ret_heating, with
+#   HDD) and the cooling of the retail unit (ret_cooling, with CDD).
+# - <system>_coefficient, <system>_exponent: the capacity of each
+#   system is coefficient * DD ^ exponent, in W, DD being the
+#   degree-days of the system.
+# - capacity_step: the capacity is rounded up to the next multiple
+#   of this step, and it is at least one step. The maximum cooling
+#   air flow of the retail unit keeps the ratio to the cooling
+#   capacity that the model gives.
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# Degree-days
+hdd_base_temperature,15,degC
+cdd_base_temperature,15,degC
+min_dry_bulb_temperature,-70,degC
+max_dry_bulb_temperature,70,degC
+#
+# Sizing of each system: degree_days or model
+apt_heating_sizing,degree_days,-(text)
+ret_heating_sizing,degree_days,-(text)
+ret_cooling_sizing,degree_days,-(text)
+#
+# Heating of each apartment zone, from HDD
+apt_heating_coefficient,33,W/(K.d)^exponent
+apt_heating_exponent,0.5,-
+#
+# Heating of the retail unit, from HDD
+ret_heating_coefficient,5.5,W/(K.d)^exponent
+ret_heating_exponent,1,-
+#
+# Cooling of the retail unit, from CDD
+ret_cooling_coefficient,550,W/(K.d)^exponent
+ret_cooling_exponent,0.5,-
+#
+# Rounding
+capacity_step,500,W

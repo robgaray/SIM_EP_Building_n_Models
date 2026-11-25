@@ -34,6 +34,8 @@
 #   - 10_Simulation.csv: the simulation with EnergyPlus
 #   - 11_Weather_selection.csv: the weather files simulated
 #   - 12_Output_variables.csv: the output variables kept
+#   - 13_HVAC_Sizing.csv: the sizing of the heating and cooling
+#     capacities
 # -------------------------------------------------------------
 # Outputs
 #   paths      : list. The paths of the files and folders.
@@ -46,6 +48,8 @@
 #                  and whether each one is simulated
 #                - output_variables: data frame, the output
 #                  variables kept, with their ranges
+#                - hvac_sizing: list, the sizing of the heating and
+#                  cooling capacities
 #   The functions and the libraries, loaded in the session.
 # -------------------------------------------------------------
 # Code outline
@@ -116,7 +120,8 @@
     parameter_ranges  = read_config_table(file = paths$parameter_ranges_file),
     simulation        = read_config_parameters(file = paths$simulation_file),
     weather_selection = read_config_table(file = paths$weather_selection_file),
-    output_variables  = read_config_table(file = paths$output_variables_file)
+    output_variables  = read_config_table(file = paths$output_variables_file),
+    hvac_sizing       = read_config_parameters(file = paths$hvac_sizing_file)
   )
 }
 
@@ -140,6 +145,28 @@
     ranges   = parameters$parameter_ranges,
     file_key = "simulation_file"
   )
+
+  validate_parameters(
+    values   = parameters$hvac_sizing,
+    ranges   = parameters$parameter_ranges,
+    file_key = "hvac_sizing_file"
+  )
+
+  # The capacity of each system is sized from the degree-days or
+  # kept as the model gives it; no other sizing exists.
+  sizing_modes <- unlist(parameters$hvac_sizing[c("apt_heating_sizing",
+                                                  "ret_heating_sizing",
+                                                  "ret_cooling_sizing")])
+  wrong_modes  <- sizing_modes[!sizing_modes %in% c("degree_days",
+                                                    "model")]
+
+  if (length(wrong_modes) > 0) {
+    stop(paste0("The sizing of a system shall be degree_days or ",
+                "model: ", paste(names(wrong_modes), "=", wrong_modes,
+                                 collapse = ", ")))
+  }
+
+  rm(list = c("sizing_modes", "wrong_modes"))
 
   # The output variables are reported at the time step of the
   # model or every hour, the two frequencies whose series have one

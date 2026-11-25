@@ -11,7 +11,8 @@
 # 22_Residential_Building_Stochastic_Occupancy/04_Scripts/ in
 # order: it draws the occupancy, writes the model with it, draws
 # its graphs, simulates the model with the selected typical-year
-# weather files, and treats the results. The weather files are
+# weather files, with heating and cooling capacities sized for the
+# climate of each one, and treats the results. The weather files are
 # those that the user has copied into
 # 11_Weather_Files/01_Typical_Years/.
 # -------------------------------------------------------------
@@ -25,6 +26,8 @@
 #   In 22_Residential_Building_Stochastic_Occupancy/90_Output/:
 #   - 00_Occupancy/: the households, occupants, vacations and
 #     occupancy schedules, and the model of the case
+#   - 00_Model/: the model of the case for each weather file, with
+#     the heating and cooling capacities sized for its climate
 #   - 04_Figures/: the graphs of the occupancy
 #   - 02_Series/: the series of each weather file, as CSV and RDS
 #   - 03_Summary/: the annual summary of every weather file, and
@@ -109,8 +112,10 @@
 
 # -------------------------------------------------------------
 # 6. Simulation
-# 06_simulation.R checks EnergyPlus and the model, and simulates
-# the model once per weather file, several at a time.
+# 06_simulation.R checks EnergyPlus and the model, sizes the
+# heating and cooling capacities for the degree-days of each
+# weather file, and simulates the model with these capacities once
+# per weather file, several at a time.
 # -------------------------------------------------------------
 {
   source(file.path("22_Residential_Building_Stochastic_Occupancy",

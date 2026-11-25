@@ -38,6 +38,8 @@
 #     occupancy
 #   - 20_Plots.csv: the graphs of the occupancy
 #   - 21_Lighting.csv: the lighting tied to the occupancy
+#   - 22_HVAC_Sizing.csv: the sizing of the heating and cooling
+#     capacities
 #   The base model, for the names of its zones.
 # -------------------------------------------------------------
 # Outputs
@@ -58,6 +60,8 @@
 #                - plots: list, the graphs of the occupancy
 #                - lighting: data frame, the lighting of each type
 #                  of zone
+#                - hvac_sizing: list, the sizing of the heating and
+#                  cooling capacities
 #   The functions and the libraries, loaded in the session.
 # -------------------------------------------------------------
 # Code outline
@@ -137,7 +141,8 @@
     apartment_zones   = read_config_table(file = paths$apartment_zones_file),
     retail_targets    = read_config_table(file = paths$retail_targets_file),
     plots             = read_config_parameters(file = paths$plots_file),
-    lighting          = read_config_table(file = paths$lighting_file)
+    lighting          = read_config_table(file = paths$lighting_file),
+    hvac_sizing       = read_config_parameters(file = paths$hvac_sizing_file)
   )
 }
 
@@ -191,6 +196,28 @@
     ranges   = parameters$parameter_ranges,
     file_key = "plots_file"
   )
+
+  validate_parameters(
+    values   = parameters$hvac_sizing,
+    ranges   = parameters$parameter_ranges,
+    file_key = "hvac_sizing_file"
+  )
+
+  # The capacity of each system is sized from the degree-days or
+  # kept as the model gives it; no other sizing exists.
+  sizing_modes <- unlist(parameters$hvac_sizing[c("apt_heating_sizing",
+                                                  "ret_heating_sizing",
+                                                  "ret_cooling_sizing")])
+  wrong_modes  <- sizing_modes[!sizing_modes %in% c("degree_days",
+                                                    "model")]
+
+  if (length(wrong_modes) > 0) {
+    stop(paste0("The sizing of a system shall be degree_days or ",
+                "model: ", paste(names(wrong_modes), "=", wrong_modes,
+                                 collapse = ", ")))
+  }
+
+  rm(list = c("sizing_modes", "wrong_modes"))
 
   # The profiles are written at the time step of the model, so both
   # shall agree. The Timestep object gives the time steps per hour.

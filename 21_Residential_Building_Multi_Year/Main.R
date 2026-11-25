@@ -14,8 +14,9 @@
 # (the ten-year file of Bilbao is kept there as an example), and
 # they are cut to the years of the simulation. It runs the scripts of
 # 21_Residential_Building_Multi_Year/04_Scripts/ in order: the
-# selection of the weather files, the simulation and the
-# treatment of its results.
+# selection of the weather files, the simulation, with heating and
+# cooling capacities sized for the climate of each weather file,
+# and the treatment of its results.
 # -------------------------------------------------------------
 # Inputs
 #   21_Residential_Building_Multi_Year/02_Config/: the configuration files of
@@ -27,9 +28,11 @@
 #   - 02_Series/: the series of each weather file, as CSV and RDS
 #   - 03_Summary/: the annual summary of every weather file, and
 #     the tables of EnergyPlus
-#   - 00_Model/: the model that is simulated, and the weather
-#     files cut to the years of the simulation (removed with the
-#     files of EnergyPlus)
+#   - 00_Model/: the model with the years of the simulation, its
+#     copy for each weather file, with the heating and cooling
+#     capacities sized for its climate, and the weather files cut
+#     to the years of the simulation (removed with the files of
+#     EnergyPlus)
 #   - 01_Raw/: the files of EnergyPlus, when keep_raw_output is 1
 #     or when a run failed
 # -------------------------------------------------------------
@@ -73,8 +76,10 @@
 # -------------------------------------------------------------
 # 3. Simulation
 # 03_simulation.R writes the model with the years of the
-# simulation, checks EnergyPlus and the model, and simulates the
-# model once per weather file, several at a time.
+# simulation, checks EnergyPlus and the model, sizes the heating
+# and cooling capacities for the mean degree-days of each weather
+# file, and simulates the model with these capacities once per
+# weather file, several at a time.
 # -------------------------------------------------------------
 {
   source(file.path("21_Residential_Building_Multi_Year",

@@ -10,13 +10,15 @@
 # step that EnergyPlus reports them, checks their ranges, and
 # saves them as a CSV file and as an RDS file. It also saves the
 # tables of EnergyPlus (eplustbl.htm) and adds a row to the annual
-# summary of all the runs. The summary also gives the number of
-# warnings, severe errors and fatal errors of the error file of
-# the run (eplusout.err), which is read before the folder of the
-# run may be removed, and each run with severe errors is named in
-# the console. When keep_raw_output is 0, the folder
-# of the run and its cut weather file are then removed. At the
-# end, the execution stops if any run failed, naming its log.
+# summary of all the runs, with the degree-days of the weather
+# file and the heating and cooling capacities of the model. The
+# summary also gives the number of warnings, severe errors and
+# fatal errors of the error file of the run (eplusout.err), which
+# is read before the folder of the run may be removed, and each
+# run with severe errors is named in the console. When
+# keep_raw_output is 0, the folder of the run and its cut weather
+# file are then removed. At the end, the execution stops if any
+# run failed, naming its log.
 # -------------------------------------------------------------
 # Inputs
 #   weather_runs : data frame, from 03_simulation.R
@@ -26,10 +28,19 @@
 # -------------------------------------------------------------
 # Outputs
 #   annual_summary : data frame. One row per run that ended well
-#                    and year, with the columns name, city and
-#                    year, the totals of the year, and the
-#                    columns warnings, severe_errors and
-#                    fatal_errors, the counts of the whole run,
+#                    and year, with the columns:
+#                    - name and city
+#                    - hdd and cdd: the mean annual heating and
+#                      cooling degree-days of the weather file,
+#                      over all its complete years [K.d]
+#                    - apt_heating_capacity_W,
+#                      ret_heating_capacity_W and
+#                      ret_cooling_capacity_W: the capacities of
+#                      the model simulated [W]
+#                    - year and the totals of the year
+#                    - warnings, severe_errors and fatal_errors,
+#                      the counts of the whole run
+#                    Every column but year and the totals is
 #                    repeated in every year of the run.
 #   In 21_Residential_Building_Multi_Year/90_Output/:
 #   - 02_Series/<name>.csv and <name>.rds: the series of each run,
@@ -122,11 +133,17 @@
                                paste0(run_name, ".rds")))
 
       # summarise_series adds up the energies and times of the
-      # annual summary.
+      # annual summary, after the degree-days and the capacities
+      # of the run.
       summary_rows[[run_name]] <- cbind(
-        data.frame(name             = run_name,
-                   city             = weather_runs$city[CONT_001],
-                   stringsAsFactors = FALSE),
+        data.frame(name                   = run_name,
+                   city                   = weather_runs$city[CONT_001],
+                   hdd                    = weather_runs$hdd[CONT_001],
+                   cdd                    = weather_runs$cdd[CONT_001],
+                   apt_heating_capacity_W = weather_runs$apt_heating_capacity[CONT_001],
+                   ret_heating_capacity_W = weather_runs$ret_heating_capacity[CONT_001],
+                   ret_cooling_capacity_W = weather_runs$ret_cooling_capacity[CONT_001],
+                   stringsAsFactors       = FALSE),
         summarise_series(
           series    = series,
           variables = parameters$output_variables,

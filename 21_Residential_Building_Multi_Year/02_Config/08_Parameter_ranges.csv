@@ -25,3 +25,19 @@ simulation_file,last_year,integer,first_year,2100
 simulation_file,output_frequency,text,-,-
 simulation_file,weather_extensions,text,-,-
 simulation_file,retail_pattern,text,-,-
+#
+# Capacities of the heating and cooling systems
+hvac_sizing_file,hdd_base_temperature,number,0,30
+hvac_sizing_file,cdd_base_temperature,number,0,30
+hvac_sizing_file,min_dry_bulb_temperature,number,-100,max_dry_bulb_temperature
+hvac_sizing_file,max_dry_bulb_temperature,number,min_dry_bulb_temperature,100
+hvac_sizing_file,apt_heating_sizing,text,-,-
+hvac_sizing_file,ret_heating_sizing,text,-,-
+hvac_sizing_file,ret_cooling_sizing,text,-,-
+hvac_sizing_file,apt_heating_coefficient,number,0,-
+hvac_sizing_file,apt_heating_exponent,number,0,2
+hvac_sizing_file,ret_heating_coefficient,number,0,-
+hvac_sizing_file,ret_heating_exponent,number,0,2
+hvac_sizing_file,ret_cooling_coefficient,number,0,-
+hvac_sizing_file,ret_cooling_exponent,number,0,2
+hvac_sizing_file,capacity_step,number,1,100000

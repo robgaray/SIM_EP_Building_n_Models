@@ -8,8 +8,9 @@
 # Entry point of the part of the residential building of Bilbao.
 # It runs the scripts of 20_Residential_Building/04_Scripts/ in
 # order: the simulation of the EnergyPlus model of the part with
-# the selected typical-year weather files, and the treatment of
-# its results. The weather files are those that the user has
+# the selected typical-year weather files, with heating and
+# cooling capacities sized for the climate of each one, and the
+# treatment of its results. The weather files are those that the user has
 # copied into 11_Weather_Files/01_Typical_Years/.
 # -------------------------------------------------------------
 # Inputs
@@ -20,6 +21,8 @@
 # -------------------------------------------------------------
 # Outputs
 #   In 20_Residential_Building/90_Output/:
+#   - 00_Model/: the model of each weather file, with the heating
+#     and cooling capacities sized for its climate
 #   - 02_Series/: the series of each weather file, as CSV and RDS
 #   - 03_Summary/: the annual summary of every weather file, and
 #     the tables of EnergyPlus
@@ -64,8 +67,10 @@
 
 # -------------------------------------------------------------
 # 3. Simulation
-# 03_simulation.R checks EnergyPlus and the model, and simulates
-# the model once per weather file, several at a time.
+# 03_simulation.R checks EnergyPlus and the model, sizes the
+# heating and cooling capacities for the degree-days of each
+# weather file, and simulates the model with these capacities once
+# per weather file, several at a time.
 # -------------------------------------------------------------
 {
   source(file.path("20_Residential_Building",
