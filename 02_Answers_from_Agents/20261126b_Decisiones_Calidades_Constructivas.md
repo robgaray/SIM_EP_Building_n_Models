@@ -11,5 +11,7 @@ Respuestas del usuario a las preguntas de `20261126_Propuesta_Calidades_Construc
 - **29A, con redondeo:** cada época lleva sus propias capas. Los espesores (del aislante y de las demás capas) y las calidades se redondean a cifras enteras; la U resultante es la de la capa redondeada.
 - **30A:** los puentes térmicos se representan con un aumento equivalente de la U de la fachada en cada nivel.
 - **Aislamiento por fuera:** todas las soluciones de aislamiento, de obra nueva y de rehabilitación, van por el exterior (fachada con aislamiento exterior continuo, cubierta con el aislante sobre el forjado). Por eso el aumento de U por puentes térmicos es el de aislamiento exterior continuo (del orden de 0,2 W/m²K) en todos los niveles aislados, y el de muro sin aislar (de 0,2 a 0,3 W/m²K) en los niveles sin aislante.
+- **32A:** el local comercial sigue el nivel del edificio en fachada, ventanas, suelo e infiltración, y conserva su ventilación y sus horarios. Sus fórmulas de potencia se reajustan también.
+- **33A:** se implementa en cada caso, en el paso de simulación, con sus propias tablas y funciones; ninguna parte depende de otra.
 
-Pendiente: las preguntas 28.1, 29.1 y 31 a 36.
+Pendiente: las preguntas 28.1, 29.1, 30.1, 31, 34, 35 y 36 (la respuesta «31.1A» está por aclarar).
