@@ -44,4 +44,18 @@ Respuestas a las preguntas 37 a 54 de `20261126c_Datos_Calidades_Constructivas.m
 - **53A:** las rehabilitaciones según el CTE 2013 usan el más exigente entre su tabla 2.3 y el edificio de referencia.
 - **54A:** `Model_Documentation.md` da las dos U de la fachada: 0,51 con la resistencia exterior normal y 0,49 con el coeficiente que fija el modelo.
 
-Pendiente: las capas de cada país (39C) y las fuentes de las épocas recientes fuera de España (40).
+## Respuestas a las capas por país y las épocas recientes
+
+Respuestas a las preguntas 55 a 62 de `20261126d_Capas_Paises_y_Epocas_Recientes.md`.
+
+- **55A:** los ficheros SWEC llevan la zona del anejo B de 2019 con la altitud de la capital de su anejo G: Girona `C2`, Zaragoza `C3`, Toledo `D3`, Ourense `C3`, Valencia `B3` y Granada `C3`.
+- **56A:** en otros países, las capas reproducen la U de la construcción de mayor superficie de cada elemento de TABULA, no la media del edificio.
+- **57A:** en los elementos sin aislante de otros países, la conductividad del relleno o de la hoja principal se calibra para dar la U de TABULA, entre 0,3 y 3 veces el valor de catálogo; si no llega, se deja en el límite y se marca. Modifica la decisión 29.1A fuera de España.
+- **58C:** en otros países el aislamiento también va siempre por fuera, como en España; los puentes térmicos son los españoles (0,25 W/m²K, y 0,05 en `CTE2019`).
+- **59A:** la permeabilidad de otros países es la de las zonas frías españolas en todas las tipologías.
+- **60A:** en los niveles recientes de otros países, cada elemento toma el menor valor entre el último edificio de TABULA y la norma del periodo. Las normas citadas de memoria se contrastan en su texto antes de implementarlas.
+- **61A:** en los niveles recientes, Milán lleva la zona E, Roma la D y Nápoles la C del decreto italiano de 2015.
+- **62A:** los tipos y rangos de los campos nuevos son los propuestos.
+- **Documentación:** el readme debe justificar con claridad cada elección: fuentes, reglas, valores y lo que no está verificado.
+
+La fase 1 termina al regenerar las tablas con estas respuestas y contrastar las normas recientes.
