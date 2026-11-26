@@ -619,7 +619,7 @@ This section documents *how* the design intent of §[§2](#2-building-geometry)�
 
 Interzone surface pairs (floor/ceiling and partition pairs) use the `Surface` outside boundary condition. Each half of the pair explicitly cross-references its counterpart by name, using a construction with the material layer order reversed — per EnergyPlus's requirement that a construction's layers be read from the "outside" (the side away from the zone that owns the surface) inward.
 
-`SurfaceProperty:ConvectionCoefficients` overrides the outside-face convection coefficient on every apartment and retail exterior wall (64 surfaces), fixing it at 7.7 W/m²K to represent the sheltered, still-air-equivalent condition of the ventilated façade cavity discussed in [§3.1](#31-exterior-wall--ventilated-façade), instead of the wind-exposed correlation EnergyPlus would otherwise apply outdoors. Only the first convection coefficient field is used on each surface; the object's second, optional override is left blank.
+`SurfaceProperty:ConvectionCoefficients` overrides the outside-face convection coefficient on every apartment and retail exterior wall (60 surfaces: 56 apartment walls and 4 retail walls), fixing it at 7.7 W/m²K to represent the sheltered, still-air-equivalent condition of the ventilated façade cavity discussed in [§3.1](#31-exterior-wall--ventilated-façade), instead of the wind-exposed correlation EnergyPlus would otherwise apply outdoors. Only the first convection coefficient field is used on each surface; the object's second, optional override is left blank.
 
 ### 9.3 Ventilation Objects
 

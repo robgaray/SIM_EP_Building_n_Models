@@ -15,5 +15,10 @@ Respuestas del usuario a las preguntas de `20261126_Propuesta_Calidades_Construc
 - **33A:** se implementa en cada caso, en el paso de simulación, con sus propias tablas y funciones; ninguna parte depende de otra.
 - **30.1A:** las fachadas aisladas llevan SATE con revoco en las rehabilitaciones y en `NBE79`, `CTE2006` y `CTE2013`; solo `CTE2019` lleva fachada ventilada con aplacado, como el modelo actual.
 - **31A:** la infiltración y la ventilación siguen la época: infiltración por el anejo H del DB-HE; ventilación natural antes de 2006 (0,63 ren/h en total), mecánica constante en `CTE2006` y `CTE2013`, y la actual en `CTE2019`. Un cambio de ventanas reduce la infiltración.
+- **28.1A:** las calidades de los países europeos salen de las tipologías nacionales de TABULA/EPISCOPE, llevando sus periodos a las épocas más próximas del catálogo. Los países sin TABULA toman los valores del país vecino o más parecido que la tenga. En esos países, las rehabilitaciones usan los dos niveles de TABULA («habitual» y «avanzada») en lugar de las versiones del CTE.
+- **29.1A:** los espesores se redondean a centímetros enteros, hacia arriba, para no superar la U exigida. Las conductividades y las U de las ventanas toman su valor de catálogo.
+- **34A:** primero el caso 20, hasta validarlo; después se copia a los casos 21 y 22.
+- **35A:** cada coeficiente de potencia se corrige con la razón entre el coeficiente de pérdidas H de la variante y el del modelo base, con un exponente por sistema ajustado en unas 60 simulaciones. La decisión consolidada de las potencias se actualizará tras el ajuste, con un texto que el usuario apruebe.
+- **36A:** se corrige `Model_Documentation.md`: el coeficiente de convección fijo se aplica a 60 superficies, no a 64.
 
-Pendiente: las preguntas 28.1, 29.1, 34, 35 y 36.
+Todas las preguntas están contestadas. La implementación empieza cuando el usuario lo indique.
