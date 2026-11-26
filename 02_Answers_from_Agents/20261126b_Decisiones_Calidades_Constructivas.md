@@ -21,4 +21,27 @@ Respuestas del usuario a las preguntas de `20261126_Propuesta_Calidades_Construc
 - **35A:** cada coeficiente de potencia se corrige con la razón entre el coeficiente de pérdidas H de la variante y el del modelo base, con un exponente por sistema ajustado en unas 60 simulaciones. La decisión consolidada de las potencias se actualizará tras el ajuste, con un texto que el usuario apruebe.
 - **36A:** se corrige `Model_Documentation.md`: el coeficiente de convección fijo se aplica a 60 superficies, no a 64.
 
-Todas las preguntas están contestadas. La implementación empieza cuando el usuario lo indique.
+## Respuestas a los datos de la fase 1
+
+Respuestas a las preguntas 37 a 54 de `20261126c_Datos_Calidades_Constructivas.md`.
+
+- **37B:** los ficheros SWEC, que representan una ciudad, llevan la zona de esa ciudad (Valencia `B3`, Granada `C3`; Toledo y Ourense también la de la ciudad). Los demás ficheros llevan la zona que da la altitud de su estación.
+- **38A:** los países sin tipología en TABULA toman la del país asignado en la tabla «Fuente de cada país»; Lisboa `B2`, Oporto `C1` y Andorra `E1`.
+- **39C:** cada país lleva capas propias por época y elemento, no las españolas.
+- **40:** para las épocas recientes de otros países (después del último edificio de TABULA) se buscan fuentes documentales alternativas antes de decidir.
+- **41B:** la infiltración de otros países se calcula por el anejo H, como en España, con la permeabilidad de la época.
+- **42A:** puentes térmicos de 0,05 W/m²K en `CTE2019` y 0,25 en los demás niveles aislados. Modifica la decisión «Aislamiento por fuera» para `CTE2019`.
+- **43A:** puentes térmicos de 0,20 en `PRE1940`, 0,25 en `1940_1959` y 0,30 en `1960_1979`.
+- **44A:** el aumento de U se escribe como conductividad equivalente del aislante, o de la hoja principal si no hay aislante; los espesores no cambian.
+- **45A:** aireación constante igual en todas las variantes con ventilación natural (0,19 l/s·m²); al cambiar las ventanas baja el aire total.
+- **46A:** ventilación mecánica de `CTE2006` y `CTE2013` para un piso de 3 dormitorios, 2 baños y cocina: 48 l/s constantes por vivienda.
+- **47A:** se añaden dos ventanas fuera del catálogo: 1,6 W/m²K (calculada con vidrio y marco del CEC) y 1,4 W/m²K (argón, sin verificar).
+- **48A:** las rehabilitaciones ponen solo lo que pide la norma; 0 cm si el elemento ya cumple.
+- **49B:** el forjado entre el local y las viviendas no cambia en ningún nivel.
+- **50A:** los tipos y rangos de los campos son los propuestos.
+- **51A:** absorción solar 0,6 en el enfoscado antiguo y 0,4 en el revoco del SATE, con la convección exterior que calcula EnergyPlus.
+- **52A:** en la rehabilitación avanzada de TABULA se toma el mejor de los dos valores cuando la publicada es peor que la habitual.
+- **53A:** las rehabilitaciones según el CTE 2013 usan el más exigente entre su tabla 2.3 y el edificio de referencia.
+- **54A:** `Model_Documentation.md` da las dos U de la fachada: 0,51 con la resistencia exterior normal y 0,49 con el coeficiente que fija el modelo.
+
+Pendiente: las capas de cada país (39C) y las fuentes de las épocas recientes fuera de España (40).

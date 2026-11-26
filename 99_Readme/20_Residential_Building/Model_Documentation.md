@@ -139,7 +139,7 @@ The exterior wall follows a ventilated-cavity ("fachada ventilada") design per I
 
 ¹ Not used by the simulation: this surface's outside-face convection coefficient is fixed directly by `SurfaceProperty:ConvectionCoefficients` rather than calculated from roughness (see [§9.2](#92-geometry-objects)). The value is listed for completeness only.
 
-**U-value: 0.51 W/m²K**
+**U-value: 0.51 W/m²K** with the standard exterior surface resistance (0.04 m²K/W). With the exterior coefficient that the model fixes (7.7 W/m²K, 0.13 m²K/W), the U-value that the simulation uses is 0.49 W/m²K.
 
 ### 3.2 Roof
 
@@ -313,7 +313,7 @@ All windows use a simplified double-glazing system, defined directly by performa
 
 | Construction | U-value (W/m²K) |
 |---|---|
-| Exterior wall | 0.51 |
+| Exterior wall | 0.51 (0.49 with the fixed exterior coefficient of the model) |
 | Roof (uninsulated) | 2.91 |
 | Floor: garage / retail | 0.325 |
 | Floor: retail / apartments (apartment zones) | 0.398 |
