@@ -9,5 +9,7 @@ Respuestas del usuario a las preguntas de `20261126_Propuesta_Calidades_Construc
 - **25.1B:** los tres paquetes se aplican a los cuatro niveles anteriores al CTE (`PRE1940`, `1940_1959`, `1960_1979` y `NBE79`), cada uno con las exigencias de reforma del CTE 2006, del 2013 y del 2019: 36 rehabilitaciones. Los edificios sin reformar se mantienen: son los siete niveles de obra nueva. En total, 43 variantes, además de `MODEL`.
 - **28C:** los climas del resto de Europa toman las calidades de las normas de su propio país y época, no las españolas. Afecta a 36 países (51 años tipo en los casos 20 y 22) y a 10 de las 20 ubicaciones del caso 21.
 - **29A, con redondeo:** cada época lleva sus propias capas. Los espesores (del aislante y de las demás capas) y las calidades se redondean a cifras enteras; la U resultante es la de la capa redondeada.
+- **30A:** los puentes térmicos se representan con un aumento equivalente de la U de la fachada en cada nivel.
+- **Aislamiento por fuera:** todas las soluciones de aislamiento, de obra nueva y de rehabilitación, van por el exterior (fachada con aislamiento exterior continuo, cubierta con el aislante sobre el forjado). Por eso el aumento de U por puentes térmicos es el de aislamiento exterior continuo (del orden de 0,2 W/m²K) en todos los niveles aislados, y el de muro sin aislar (de 0,2 a 0,3 W/m²K) en los niveles sin aislante.
 
-Pendiente: las preguntas 28.1, 29.1 y 30 a 36.
+Pendiente: las preguntas 28.1, 29.1 y 31 a 36.
