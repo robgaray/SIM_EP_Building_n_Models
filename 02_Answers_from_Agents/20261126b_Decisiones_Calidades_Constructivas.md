@@ -13,5 +13,7 @@ Respuestas del usuario a las preguntas de `20261126_Propuesta_Calidades_Construc
 - **Aislamiento por fuera:** todas las soluciones de aislamiento, de obra nueva y de rehabilitación, van por el exterior (fachada con aislamiento exterior continuo, cubierta con el aislante sobre el forjado). Por eso el aumento de U por puentes térmicos es el de aislamiento exterior continuo (del orden de 0,2 W/m²K) en todos los niveles aislados, y el de muro sin aislar (de 0,2 a 0,3 W/m²K) en los niveles sin aislante.
 - **32A:** el local comercial sigue el nivel del edificio en fachada, ventanas, suelo e infiltración, y conserva su ventilación y sus horarios. Sus fórmulas de potencia se reajustan también.
 - **33A:** se implementa en cada caso, en el paso de simulación, con sus propias tablas y funciones; ninguna parte depende de otra.
+- **30.1A:** las fachadas aisladas llevan SATE con revoco en las rehabilitaciones y en `NBE79`, `CTE2006` y `CTE2013`; solo `CTE2019` lleva fachada ventilada con aplacado, como el modelo actual.
+- **31A:** la infiltración y la ventilación siguen la época: infiltración por el anejo H del DB-HE; ventilación natural antes de 2006 (0,63 ren/h en total), mecánica constante en `CTE2006` y `CTE2013`, y la actual en `CTE2019`. Un cambio de ventanas reduce la infiltración.
 
-Pendiente: las preguntas 28.1, 29.1, 30.1, 31, 34, 35 y 36 (la respuesta «31.1A» está por aclarar).
+Pendiente: las preguntas 28.1, 29.1, 34, 35 y 36.
