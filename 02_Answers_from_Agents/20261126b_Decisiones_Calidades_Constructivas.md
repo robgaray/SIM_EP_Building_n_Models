@@ -58,4 +58,11 @@ Respuestas a las preguntas 55 a 62 de `20261126d_Capas_Paises_y_Epocas_Recientes
 - **62A:** los tipos y rangos de los campos nuevos son los propuestos.
 - **Documentación:** el readme debe justificar con claridad cada elección: fuentes, reglas, valores y lo que no está verificado.
 
-La fase 1 termina al regenerar las tablas con estas respuestas y contrastar las normas recientes.
+## Respuestas al cierre de los datos
+
+Respuestas a las preguntas 63 y 64 de `20261127_Cierre_Datos_Calidades_Constructivas.md`.
+
+- **63A:** en los dos niveles recientes de Suecia (y de Finlandia, que toma su tipología), cada elemento toma el valor de Noruega (TEK17) cuando es menor que el de TABULA. Es una excepción a la regla 60A.
+- **64A:** una columna nueva `envelope_source` en `11_Weather_selection.csv` dice qué tipología lleva cada fichero: `-` para la de su país, y `ITA_D` o `ITA_C` en los ficheros de Roma y Nápoles.
+
+Con esto quedan decididos todos los datos de la fase 1.
