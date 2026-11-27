@@ -59,7 +59,7 @@ The typical-year files (TMYx, SWEC) are not distributed with this repository. Th
 
 | Folder | Case | Simulated period | Status | Description of the model |
 | --- | --- | --- | --- | --- |
-| `20_Residential_Building/` | High-rise residential building with ground-floor retail and underground garage, Bilbao (CTE climate zone C1). 66 thermal zones, 60 windows with controlled shading. | One typical year, at a time step of 10 minutes | Ready. First run with the Bilbao weather file done. | [`99_Readme/20_Residential_Building/Model_Documentation.md`](99_Readme/20_Residential_Building/Model_Documentation.md) |
+| `20_Residential_Building/` | High-rise residential building with ground-floor retail and underground garage, Bilbao (CTE climate zone C1). 66 thermal zones, 60 windows with controlled shading. It can be simulated with 68 envelope variants: the model as it is written, seven new-build levels from before 1940 to the Spanish building code of 2019, and retrofits, with the values of the climate zone of each Spanish weather file or of the building typology of the country of the others. | One typical year, at a time step of 10 minutes | Ready. Run with the Bilbao weather file; envelope variants validated in several climates. | [`99_Readme/20_Residential_Building/Model_Documentation.md`](99_Readme/20_Residential_Building/Model_Documentation.md). Envelope variants: [`99_Readme/20_Residential_Building/Envelope_Variants.md`](99_Readme/20_Residential_Building/Envelope_Variants.md) |
 | `21_Residential_Building_Multi_Year/` | The same building as case 20, simulated over consecutive real years, with weather files cut from multi-year weather files, such as the ten-year ERA5 file of Bilbao kept as an example. | From `first_year` to `last_year` (2023 to 2025 by default), leap days included, with hourly output | Ready. Run for Bilbao, Sevilla and Helsinki. | Building: [`99_Readme/20_Residential_Building/Model_Documentation.md`](99_Readme/20_Residential_Building/Model_Documentation.md). Simulation: [`99_Readme/21_Residential_Building_Multi_Year/Simulation.md`](99_Readme/21_Residential_Building_Multi_Year/Simulation.md) |
 | `22_Residential_Building_Stochastic_Occupancy/` | The same building as case 20, with a stochastic occupancy: households of 1 to 5 people (10 % of the apartments empty), occupants with student, worker, unemployed or retired profiles, telework, vacations and holidays, and the moves of each occupant between the public and private zones of its apartment, drawn as Markov chains; the retail unit also has a stochastic occupancy. | One typical year, at a time step of 10 minutes | Ready. | Building: [`99_Readme/20_Residential_Building/Model_Documentation.md`](99_Readme/20_Residential_Building/Model_Documentation.md). Occupancy: [`99_Readme/22_Residential_Building_Stochastic_Occupancy/Occupancy_Profiles.md`](99_Readme/22_Residential_Building_Stochastic_Occupancy/Occupancy_Profiles.md) |
 
@@ -73,20 +73,20 @@ The heating and cooling systems of the building have limited capacities, like re
 - heating of the retail unit: 5.5 · HDD W;
 - cooling of the retail unit: 550 · √CDD W.
 
-For Bilbao (SWEC typical year) this gives 1 000 W per apartment zone, 5 000 W of heating and 13 000 W of cooling in the retail unit, the values written in the models of the cases. Each system can also keep the capacity of the model. The formulas, their settings and more examples are explained in [`99_Readme/20_Residential_Building/Simulation.md`](99_Readme/20_Residential_Building/Simulation.md).
+For Bilbao (SWEC typical year) this gives 1 000 W per apartment zone, 5 000 W of heating and 13 000 W of cooling in the retail unit, the values written in the models of the cases. Each system can also keep the capacity of the model. In case 20, the capacities also follow the envelope variant simulated: each formula is multiplied by the ratio of the heat loss coefficient of the variant to that of the model, raised to an exponent fitted for each system, so that an old building gets more heating than a new one. The formulas, their settings and more examples are explained in [`99_Readme/20_Residential_Building/Simulation.md`](99_Readme/20_Residential_Building/Simulation.md).
 
 ## How to run a case
 
 1. Install [EnergyPlus 26.1](https://github.com/NatLabRockies/EnergyPlus/releases/tag/v26.1.0) and R.
 2. Copy the weather files to simulate into `11_Weather_Files/` (see "Weather data" above). Case 21 can run with the example file of Bilbao, which is already there.
-3. Choose the weather files to simulate in `<case>/02_Config/11_Weather_selection.csv`. It lists every weather file of SIM_Reference_Climate for the case (151 typical years for cases 20 and 22, 20 ten-year ERA5 locations for case 21); only Bilbao is selected at first.
+3. Choose the weather files to simulate in `<case>/02_Config/11_Weather_selection.csv`. It lists every weather file of SIM_Reference_Climate for the case (151 typical years for cases 20 and 22, 20 ten-year ERA5 locations for case 21); only Bilbao is selected at first. In case 20, choose also the envelope variants in `20_Residential_Building/02_Config/14_Envelope_variants.csv`; only the model as it is written is selected at first.
 4. Run the `Main.R` of the case from the root of the repository, for example:
 
    ```bash
    Rscript 20_Residential_Building/Main.R
    ```
 
-The results (the model simulated with each weather file, with its capacities, the series of the output variables as CSV and RDS files, an annual summary with the degree-days and the capacities of each weather file, and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes per weather file, and its series take several hundred MB.
+The results (the model simulated in each run, with its capacities, the series of the output variables as CSV and RDS files, an annual summary with the degree-days and the capacities of each run, and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. A run is one weather file, and in case 20 one weather file with one envelope variant. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes, and its series take several hundred MB.
 
 ## Future development
 

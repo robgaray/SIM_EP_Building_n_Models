@@ -116,6 +116,8 @@ Four vertical shading planes are placed 20 m from each façade, matching the bui
 
 All opaque constructions are built up from named material layers. Layer order and thermal properties represent realistic residential construction practice for the CTE C1 climate zone.
 
+This section describes the model as it is written, which case 20 simulates as the envelope variant `MODEL`. The other envelope variants of case 20 replace the layers of the façade (§3.1), of the floor over the garage (§3.3) and of the floor between the top floor and the attic (§3.7), the windows (§3.12), the infiltration (§4.1) and the ventilation of the apartments (§4.4) with those of another period or of a retrofit. They are explained in `Envelope_Variants.md`, in this same folder.
+
 Each construction below is documented as a single, complete table listing every layer in build-up order, together with the full thermal properties of every material — thickness, conductivity (k), density (ρ), specific heat (cp), and surface roughness. Layers are listed from the "outside" face of the assembly to the "inside" face, as noted for each element; the resulting U-value follows the table.
 
 Solar and visible absorptance are only physically meaningful for a construction's two **exposed** faces — the outermost layer's outer surface and the innermost layer's inner surface — since these are the only surfaces that can receive incident radiation. These properties are therefore listed only for the first and last layer of each construction; buried, sandwiched layers show "—" for both.
@@ -335,7 +337,7 @@ Three independent ventilation mechanisms operate in parallel, each addressing a 
 
 ### 4.1 Infiltration (All Conditioned Zones)
 
-A constant, uncontrolled infiltration rate of **0.2 ACH** is applied to every conditioned zone (apartments and retail). This represents unintentional envelope air leakage at all times.
+A constant, uncontrolled infiltration rate of **0.2 ACH** is applied to every conditioned zone (apartments and retail). This represents unintentional envelope air leakage at all times. The envelope variants of case 20 replace it by a constant flow computed from the air tightness of their façade and windows (see `Envelope_Variants.md`).
 
 ### 4.2 Passive (Free) Cooling Ventilation — Apartments Only
 
@@ -360,6 +362,8 @@ Independent of the passive/cooling ventilation above, both apartments and the re
 |---|---|---|
 | Apartments | 3 L/s per person + 0.35 L/s per m², continuous background | Always, scaled by occupied fraction |
 | Retail | 3.8 L/s per person + constant 0.5 ACH background | 09:30–21:30 only (30 min before/after the 10:00–21:00 trading hours); fully zero outside this window and on Sundays |
+
+The envelope variants of case 20 before 2006 replace the outdoor air of the apartments by a constant airing of 0.19 L/s per m², and those of 2006 and 2013 by a constant mechanical flow of 0.48 L/s per m² (see `Envelope_Variants.md`). The retail unit keeps its ventilation in every variant.
 
 ---
 
@@ -417,7 +421,7 @@ The formulas were fitted on annual simulations of the model with 102 typical yea
 | Helsinki, TMYx | 3,138 | 222 | 2,000 W | 17,500 W | 8,500 W |
 | Sevilla, TMYx | 389 | 1,959 | 1,000 W | 2,500 W | 24,500 W |
 
-The base temperatures, the coefficients, the exponents and the rounding step are settings of each case, and each system can instead keep the capacity that the model gives (see the `Simulation.md` readme of each case).
+The base temperatures, the coefficients, the exponents and the rounding step are settings of each case, and each system can instead keep the capacity that the model gives (see the `Simulation.md` readme of each case). In case 20, the capacities also follow the envelope variant simulated, through its heat loss coefficient (see `Envelope_Variants.md`); with the envelope of the model they are those of the formulas above.
 
 ### 5.4 Heating Availability — Heating Degree Day Gate
 

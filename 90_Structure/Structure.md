@@ -38,7 +38,7 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 | Folder | Model | Status |
 | --- | --- | --- |
-| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf` | Ready; run with EnergyPlus 26.1. |
+| `20_Residential_Building/` | Residential building in Bilbao (CTE zone C1), `Residential_Building.idf`, with its envelope variants | Ready; run with EnergyPlus 26.1. |
 | `21_Residential_Building_Multi_Year/` | The building of case 20 (`Residential_Building_Multi_Year.idf`) simulated over the real years `first_year` to `last_year` of `02_Config/10_Simulation.csv` (2023 to 2025 by default), as actual years with leap days, with the ten-year ERA5 weather files cut to those years | Ready; run with EnergyPlus 26.1 for Bilbao, Sevilla and Helsinki, 2023 to 2025. |
 | `22_Residential_Building_Stochastic_Occupancy/` | The building of case 20 (`Residential_Building_Base.idf`) with stochastic occupancy schedules, drawn in R and read by the model as `Schedule:File` objects | Ready. |
 
@@ -46,18 +46,28 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 
 `20_Residential_Building/Main.R` runs, in order:
 
-1. `01_initiation.R`: paths, functions, configuration and its validation, libraries.
-2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, found in `11_Weather_Files/01_Typical_Years/` with `select_weather_runs()`.
-3. `03_simulation.R`: checks the EnergyPlus program and the version of the model; sizes the heating and cooling capacities for each weather file and writes its model, `90_Output/00_Model/<weather file>.idf` (see "Sizing of the heating and cooling" below); and runs EnergyPlus once per weather file, with its model, several at a time, into `90_Output/01_Raw/<weather file>/`.
-4. `04_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<weather file>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the degree-days and the capacities of the run, the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
+1. `01_initiation.R`: paths, functions, configuration and its validation, libraries. The parameter files are checked against `02_Config/08_Parameter_ranges.csv` with `validate_parameters()`, and the tables of the envelope and the weather selection against `02_Config/27_Envelope_field_ranges.csv` with `validate_config_table()`. `validate_envelope_tables()` then checks that the envelope tables agree with each other.
+2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, found in `11_Weather_Files/01_Typical_Years/` with `select_weather_runs()`, with their `cte_zone` and `envelope_source`.
+3. `03_envelope_variants.R`: pairs each selected weather file with each envelope variant with `run = 1` in `02_Config/14_Envelope_variants.csv`, and writes the model of each pair, `90_Output/00_Model/<run>.idf`, with the envelope of its variant (see "Envelope variants" below). A run is named `<weather file>__<variant>`, or `<weather file>` for `MODEL`.
+4. `04_simulation.R`: checks the EnergyPlus program and the version of the model; sizes the heating and cooling capacities of each run for the degree-days of its weather file and the heat loss coefficient of its envelope, and writes them into its model (see "Sizing of the heating and cooling" below); and runs EnergyPlus once per run, several at a time, into `90_Output/01_Raw/<run>/`.
+5. `05_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<run>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the weather file, the envelope variant, its heat loss coefficients, the degree-days and the capacities of the run, the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
+
+## Envelope variants
+
+Only case 20 has envelope variants. Its configuration holds the tables of the variants (`14_Envelope_variants.csv`), their general parameters (`15_Envelope_general.csv`), the Spanish levels (`16_` to `20_`) and those of other countries (`21_` to `26_`). The tables that document their sources, which the code does not read, are in `99_Readme/20_Residential_Building/Envelope_Sources/`. The functions, in `20_Residential_Building/03_Functions/`:
+
+- `resolve_envelope_source()`: the source of the values of a weather file: `ESP` and the winter zone of its `cte_zone`, or the typology of its country (`21_Envelope_countries.csv`) or of its `envelope_source`.
+- `build_envelope_variant()`: the envelope of a variant for a source: the layers of each element (`build_layer_set()`), the insulation of a retrofit (`add_layer_insulation()`), the thermal bridges of the facade as an equivalent conductivity (`apply_thermal_bridge()`), the window, the permeabilities and the ventilation. It gives `NULL` when the standard of a retrofit does not apply to the source.
+- `write_envelope_variant()`: writes that envelope into the lines of the model: new materials and constructions for the facade, the ceiling of the top floor and the floor over the garage (and their reversed constructions), the glazing, the infiltration of each zone with a facade (DB-HE annex H, with the areas of `compute_zone_geometry()`), the outdoor air of the apartments, and the removal of the fixed exterior convection coefficients of a facade that is not ventilated.
+- `compute_heat_loss_coefficients()`: the heat loss coefficient of an apartment zone and of the retail unit of a model, from its constructions, areas, infiltration and outdoor air (read with `read_idf_fields()`).
 
 ## Sizing of the heating and cooling
 
 Each case has one copy of three functions in its `03_Functions/`, and its settings in `02_Config/13_HVAC_Sizing.csv` (`22_HVAC_Sizing.csv` in case 22):
 
 - `compute_degree_days()`: the annual heating and cooling degree-days of a weather file, from the daily mean of its dry-bulb temperature (base 15 °C). In case 21, the mean over every complete year of the multi-year file.
-- `compute_hvac_capacities()`: the capacity of each system sized from the degree-days (`degree_days`), as coefficient · DD^exponent rounded up to the next 500 W, or NA when the system keeps the capacity of the model (`model`).
-- `set_hvac_capacities()`: writes the copy of the model with those capacities, in the `ZoneHVAC:IdealLoadsAirSystem` objects (with `find_idf_objects()`), keeps the ratio of the cooling air flow to the cooling capacity of the retail unit, and returns the capacities of the copy.
+- `compute_hvac_capacities()`: the capacity of each system sized from the degree-days (`degree_days`), as coefficient · DD^exponent rounded up to the next 500 W, or NA when the system keeps the capacity of the model (`model`). In case 20 the formula is also multiplied by (H / H_base)^h_exponent, the ratio of the heat loss coefficient of the run to that of the model as it is written.
+- `set_hvac_capacities()`: writes the copy of the model with those capacities (in case 20, into the model of the run that `03_envelope_variants.R` wrote), in the `ZoneHVAC:IdealLoadsAirSystem` objects (with `find_idf_objects()`), keeps the ratio of the cooling air flow to the cooling capacity of the retail unit, and returns the capacities of the copy.
 
 ## 13_HVAC_Variants
 
@@ -69,7 +79,7 @@ Each case has one copy of three functions in its `03_Functions/`, and its settin
 
 ## Code of case 21
 
-As case 20, with these differences:
+As case 20 without its envelope variants (its scripts `03_simulation.R` and `04_results.R` do what steps 4 and 5 of case 20 do, for one model per weather file), with these differences:
 
 - `02_weather_selection.R` takes the multi-year files (`.epw.gz` or `.epw`) of `11_Weather_Files/02_Multi_Year/`, and cuts each one to the years `first_year` to `last_year` of `02_Config/10_Simulation.csv` with `cut_epw_years()`, into `90_Output/00_Model/Weather/`. `cut_epw_years()` reads the compressed file directly, so no full uncompressed copy is written. The cut file keeps the leap days, says so in its header, and its `DATA PERIODS` gives the cut dates.
 - `03_simulation.R` first writes `90_Output/00_Model/Residential_Building_Multi_Year_run.idf` with `write_multi_year_model()`: a RunPeriod from 1 January of `first_year` to 31 December of `last_year`, with the day of the week of its first day, `Treat Weather as Actual` and `Use Weather File Holidays and Special Days` set to `Yes`, and every `Output:Variable` reported at `output_frequency` (`Timestep` or `Hourly`). The heating and cooling are then sized from the whole multi-year file of each weather file, not from its cut file, and each copy of that model is written to `90_Output/00_Model/<weather file>_<first_year>-<last_year>.idf`.
@@ -83,7 +93,7 @@ As case 20, with these differences:
 2. `02_occupancy_profiles.R`: calendar, households and occupants, vacations, types of day, Markov chains of the occupants and of the retail unit, and the occupancy schedule of each zone, saved in `90_Output/00_Occupancy/`.
 3. `03_stochastic_model.R`: writes `90_Output/00_Occupancy/Residential_Building_Stochastic.idf` from the base model, with the schedules as `Schedule:File` objects.
 4. `04_occupancy_figures.R`: graphs of the occupancy in `90_Output/04_Figures/`.
-5. to 7. `05_weather_selection.R`, `06_simulation.R`, `07_results.R`: as steps 2 to 4 of case 20, with the model written in step 3, whose copies with the capacities of each weather file go to `90_Output/00_Model/`.
+5. to 7. `05_weather_selection.R`, `06_simulation.R`, `07_results.R`: as steps 2, 4 and 5 of case 20, without envelope variants, with the model written in step 3, whose copies with the capacities of each weather file go to `90_Output/00_Model/`.
 
 ## Relations between the folders
 
@@ -94,8 +104,10 @@ SIM_Reference_Climate (independent tool, run by the user)
 11_Weather_Files/02_Multi_Year/ (case 21, cut to its years)
         │ .epw (case 21: .epw.gz or .epw)
         ├─> degree-days ─> capacities ──┐
+        │       (case 20: envelope      │
+        │        variant, H) ──────────>│
         │                               v
-        │   <case>/05_Models/*.idf ─> <case>/90_Output/00_Model/<weather file>.idf
+        │   <case>/05_Models/*.idf ─> <case>/90_Output/00_Model/<run>.idf
         │                               │
         └──────────> EnergyPlus <───────┘
                          │

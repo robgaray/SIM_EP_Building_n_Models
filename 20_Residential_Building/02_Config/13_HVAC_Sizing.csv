@@ -31,8 +31,11 @@
 #   (of an apartment zone for apt_heating, of the retail unit for
 #   ret_heating and ret_cooling) and H_base that of the model as it
 #   is written, so that the envelope of the model keeps the
-#   capacities of the degree-days. The exponents were fitted on
-#   annual simulations of envelope variants without capacity limits.
+#   capacities of the degree-days. The exponents were fitted on 60
+#   annual simulations without capacity limits (12 climates, the
+#   model and 4 variants in each), on the 99th percentile of the
+#   hourly load of each system. The cooling of the retail unit
+#   shows no clear relation with H, and is not corrected (0).
 # - air_heat_capacity: the heat capacity of a cubic metre of air,
 #   with which the infiltration and the ventilation enter H
 # - capacity_step: the capacity is rounded up to the next multiple
@@ -66,8 +69,8 @@ ret_cooling_coefficient,550,W/(K.d)^exponent
 ret_cooling_exponent,0.5,-
 #
 # Correction for the envelope
-apt_heating_h_exponent,1,-
-ret_heating_h_exponent,1,-
+apt_heating_h_exponent,1.01,-
+ret_heating_h_exponent,1.09,-
 ret_cooling_h_exponent,0,-
 air_heat_capacity,1206,J/m3K
 #
