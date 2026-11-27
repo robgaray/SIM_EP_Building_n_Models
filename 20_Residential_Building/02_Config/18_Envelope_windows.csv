@@ -1,0 +1,34 @@
+# 18_Envelope_windows.csv
+# Configuration file: catalogue of windows
+# -------------------------------------------------------------
+# One row per window. The model describes a window by its thermal
+# transmittance and its solar heat gain coefficient, frame
+# included. The air permeability of the windows is not here: it is
+# set by level and zone.
+# - window: the name of the window
+# - frame, glazing: their description
+# - u_frame, u_glass: the thermal transmittance of each part
+# - g_glass: the solar factor of the glazing at normal incidence
+# - u_window: the thermal transmittance of the window, with 20 % of
+#   frame, from the tables of the CEC (Catalogo de Elementos
+#   Constructivos del CTE), which the model takes
+# - shgc: the solar heat gain coefficient of the window, which the
+#   model takes: 0.8 * g_glass + 0.2 * 0.04 * u_frame * 0.8 (frame
+#   of 20 % and of solar absorptance 0.8, as in the CEC)
+# - source: the table of the CEC, or how the value was obtained
+# -------------------------------------------------------------
+window,frame,glazing,u_frame,u_glass,g_glass,u_window,shgc,source
+-(text),-(text),-(text),W/m2K,W/m2K,-,W/m2K,-,-(text)
+wood_single,Wood,Single 4 mm,2.2,5.7,0.85,5.0,0.69,CEC 4.3.1.1.4
+metal_single,Metal without thermal break,Single 4 mm,5.7,5.7,0.85,5.7,0.72,CEC 4.3.1.1.1
+metal_double_6,Metal without thermal break,Double 4-6-4,5.7,3.3,0.76,3.8,0.64,CEC 4.3.1.1.1
+metal_tb4_double_6,Metal with thermal break 4 to 12 mm,Double 4-6-4,4.0,3.3,0.76,3.4,0.63,CEC 4.3.1.1.2
+metal_tb4_double_12,Metal with thermal break 4 to 12 mm,Double 4-12-4,4.0,2.8,0.76,3.1,0.63,CEC 4.3.1.1.2
+metal_tb12_double_12,Metal with thermal break over 12 mm,Double 4-12-4,3.2,2.8,0.76,2.9,0.63,CEC 4.3.1.1.3
+pvc2_double_12,PVC with two chambers,Double 4-12-4,2.2,2.8,0.76,2.7,0.62,CEC 4.3.1.1.5
+metal_tb12_lowe_12,Metal with thermal break over 12 mm,Double 4-12-4 low emissivity,3.2,1.8,0.63,2.3,0.52,CEC 4.3.1.1.3
+pvc2_lowe_12,PVC with two chambers,Double 4-12-4 low emissivity,2.2,1.8,0.63,2.1,0.52,CEC 4.3.1.1.5
+pvc3_lowe_12,PVC with three chambers,Double 4-12-4 low emissivity,1.8,1.8,0.63,2.0,0.52,CEC 4.3.1.1.6
+pvc3_lowe_15,PVC with three chambers,Double 4-15-4 low emissivity,1.8,1.6,0.63,1.8,0.52,CEC 4.3.1.1.6
+pvc3_lowe03_15,PVC with three chambers,Double 4-15-4 emissivity up to 0.03,1.8,1.4,0.63,1.6,0.52,CEC 3.15.2 and 3.16; computed; not tabulated
+pvc5_lowe03_argon,PVC with five chambers,Double 4-16-4 emissivity up to 0.03 and argon,1.3,1.1,0.63,1.4,0.51,Not in CEC; typical of manufacturers; not verified

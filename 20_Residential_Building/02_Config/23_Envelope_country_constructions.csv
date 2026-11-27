@@ -1,0 +1,297 @@
+# 23_Envelope_country_constructions.csv
+# Configuration file: origin of the layer sets of other countries
+# -------------------------------------------------------------
+# One row per layer set of 24_Envelope_country_layers.csv: a
+# construction of a national typology of TABULA/EPISCOPE (file
+# tabula-values.xlsx, sheet Tab.Building.Constr) and where its
+# layers come from. The code checks that every set of the levels is
+# here and in the table of layers; the other columns document the
+# set.
+# - layer_set: the code of the construction in TABULA; .floor is
+#   added when a ceiling of TABULA is used as a floor, and +ins when
+#   an insulation layer is added to reach a recent level
+# - sources: the typologies that use it
+# - element: facade, roof or floor
+# - tabula_description: its description in TABULA
+# - layers_source: where the layers come from: tabula_layers
+#   (materials and thicknesses in the description of TABULA),
+#   tabula_type (type of construction in TABULA, thicknesses
+#   proposed), brochure (thickness from the national brochure of
+#   TABULA) or proposed (TABULA gives only a transmittance)
+# - insulation_position: where the source puts the insulation:
+#   external, core (in the cavity, in a sandwich panel or in a timber
+#   frame), internal, top (over the slab), between (joists or
+#   rafters), below or above (the slab of a floor), or none. In the
+#   model the insulation is always outside: on the facade, over the
+#   slab of the roof and under the slab of the floor.
+# - tabula_u: the thermal transmittance of the construction in
+#   TABULA, which the layers must not exceed
+# - tabula_insulation: the thickness of insulation that TABULA gives
+#   to the construction; 0 when it gives none
+# - insulation: the thickness adopted for the adjustable insulation
+#   layer: the lowest whole number of centimetres with which the
+#   transmittance does not exceed tabula_u; 0 when the set has none
+# - calibrated_material, calibrated_conductivity: in a set without
+#   insulation, the fill or the main layer and the conductivity that
+#   gives it tabula_u, within 0.3 and 3 times the value of the
+#   catalogue; - in a set with insulation
+# - note: remarks, and what the source does not give
+# -------------------------------------------------------------
+layer_set,sources,element,tabula_description,layers_source,insulation_position,tabula_u,tabula_insulation,insulation,calibrated_material,calibrated_conductivity,note
+-(text),-(text),-(text),-(text),-(text),-(text),W/m2K,cm,cm,-(text),W/mK,-(text)
+AT.Wall.ReEx.02.01,AUT,facade,solid brick wall,brochure,none,1.90,0,0,brick_solid,1.242,Brochure: solid brick masonry of 29 to 45 cm
+AT.Wall.ReEx.03.02,AUT,facade,masonry of honeycomb bricks,brochure,none,1.40,0,0,brick_perforated,0.608,Brochure: masonry of 25 to 38 cm
+AT.Wall.ReEx.04.01,AUT,facade,concrete sandwich panels,tabula_type,external,1.10,0,3,-,-,Sandwich panel; TABULA gives no insulation thickness; 58C: insulation moved from core to external
+AT.Wall.ReEx.06.02,AUT,facade,honeycomb concrete blocks with ETICS,tabula_type,external,0.35,10,10,-,-,-
+AT.Wall.ReEx.07.01,AUT,facade,prefabricated wood system walll,tabula_type,external,0.27,12,14,-,-,Timber system wall; studs not modelled; 58C: insulation moved from core to external
+AT.Wall.ReEx.08.04,AUT,facade,solid brick wall,tabula_type,external,0.35,8,9,-,-,-
+AT.Ceiling.ReEx.02.01,AUT,roof,wooden ceiling with filling; wooden planks,tabula_type,none,1.05,0,0,fill_slag,0.252,-
+AT.Ceiling.ReEx.03.02,AUT,roof,reinforced concrete; filling; floating screed,tabula_type,none,1.70,0,0,fill_slag,0.245,-
+AT.Ceiling.ReEx.04.01,AUT,roof,reinforced concrete; filling; insulation; floating screed,tabula_layers,top,0.90,4,4,-,-,Slab thickness proposed
+AT.Ceiling.ReEx.06.02,AUT,roof,reinforced concrete; filling; two layer composite board; screed,tabula_layers,top,0.20,20,19,-,-,Slab thickness proposed
+AT.Ceiling.ReEx.07.01,AUT,roof,reinforced concrete; filling; two layer composite board; screed,tabula_layers,top,0.20,20,19,-,-,Slab thickness proposed
+AT.Floor.ReEx.02.01,AUT,floor,brick vault ceiling,tabula_type,none,0.90,0,0,fill_slag,0.235,-
+AT.Floor.ReEx.03.01,AUT,floor,concrete ceiling with  2 cm impact sound insulation,tabula_layers,below,1.00,2,2,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+AT.Floor.ReEx.04.01,AUT,floor,concrete ceiling with 4 cm insulation: reinforced concrete; 4 cm insulation; screed,tabula_layers,below,0.80,4,4,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+AT.Floor.ReEx.06.01,AUT,floor,concrete ceiling with 10 cm insulation: reinforced concrete; 10 cm insulation; screed,tabula_layers,below,0.40,10,8,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+AT.Floor.ReEx.07.01,AUT,floor,concrete ceiling with 10 cm insulation: reinforced concrete; 10 cm insulation; screed,tabula_layers,below,0.40,10,8,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+BE.Wall.ReEx.01.02,BEL,facade,massive brickwork: masonry of clay bricks,tabula_type,none,2.20,0,0,brick_solid,1.203,-
+BE.Wall.ReEx.01.03,BEL,facade,cavity wall _ brickwork; air cavity (1st gen.): massive inner brickwall 19cm; 5cm non ventilated air cavity; 9cm outer wall,tabula_layers,none,1.70,0,0,brick_solid,1.272,-
+BE.Wall.ReEx.04.02,BEL,facade,cavity wall_brickwork with 6 cm insulation and air cavity: perforated inner brick wall with ventilated air cavity and 6cm insulation; 9cm outer wall,tabula_layers,external,0.60,6,4,-,-,Inner leaf thickness proposed; 58C: insulation moved from core to external
+BE.Wall.ReEx.05.01,BEL,facade,cavity wall_brickwork with 8 cm insulation and air cavity: perforated inner brick wall with ventilated air cavity and 8cm insulation; 9cm outer wall,tabula_layers,external,0.40,8,8,-,-,Inner leaf thickness proposed; 58C: insulation moved from core to external
+BE.Wall.ReEx.06.01,BEL,facade,cavity wall_brickwork with 12 cm insulation and air cavity: perforated inner brick wall with ventilated air cavity and 12 cm insulation; 9 cm outer wall,tabula_layers,external,0.23,12,15,-,-,Inner leaf thickness proposed; insulation differs from that of TABULA (12 cm); 58C: insulation moved from core to external
+BE.Roof.ReEx.01.03,BEL,roof,flat roof; no insulation (concrete structure): roofing; concrete structure; plaster,tabula_type,none,3.50,0,0,concrete_reinforced,2.963,Flat roof; slab thickness proposed
+BE.Roof.ReEx.04.04,BEL,roof,flat roof with 8 cm insulation: roofing; 8cm insulation; concrete structure or wood structure; plaster,tabula_layers,top,0.45,8,8,-,-,Flat roof; slab thickness proposed
+BE.Roof.ReEx.05.04,BEL,roof,flat roof with 12 cm insulation: roofing; 12cm insulation; concrete structure or wood structure; plaster,tabula_layers,top,0.30,12,13,-,-,Flat roof; slab thickness proposed
+BE.Roof.ReEx.06.02,BEL,roof,flat roof with 12 cm insulation PUR: roofing; 12cm insulation PUR; concrete structural floor; plaster,tabula_layers,top,0.21,12,13,-,-,Flat roof; slab thickness proposed
+BE.Floor.ReEx.01.02,BEL,floor,natural or ceramic stone floor: tiles 1cm; mortar 4cm; on ground,tabula_layers,none,0.85,0,0,concrete_mass,0.495,The transmittance of TABULA is that of a floor on the ground; slab proposed; transmittance of TABULA not reached
+BE.Floor.ReEx.02.01,BEL,floor,concrete ceiling: reinforced concrete; cement screed,tabula_type,none,0.85,0,0,concrete_reinforced,0.690,transmittance of TABULA not reached
+BE.Floor.ReEx.04.01,BEL,floor,concrete ceiling with 4 cm insulation: reinforced concrete; 4 cm insulation; cement screed,tabula_layers,below,0.70,4,4,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+BE.Floor.ReEx.04.02,BEL,floor,concrete ceiling with 6 cm insulation: reinforced concrete; 6 cm insulation; cement screed,tabula_layers,below,0.60,6,5,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+BE.Floor.ReEx.06.01,BEL,floor,concrete floor with 10 cm insulation: reinforced concrete; 10 cm insulation PUR foam; cement screed,tabula_layers,below,0.22,10,12,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+BG.Wall.ReEx.01.03,BGR,facade,Stone wall 60 cm,tabula_layers,none,1.40,0,0,stone_limestone,1.215,-
+BG.Wall.ReEx.02.03,BGR,facade,Solid bricks 38cm with plaster,tabula_layers,none,1.39,0,0,brick_solid,0.762,-
+BG.Wall.ReEx.04.01,BGR,facade,Prefabricated elements type 1: Prefabricated elements type 1: limestone plates 25mm; cinder-concrete 180mm; foam-concrete 95 mm,tabula_layers,none,0.93,0,0,concrete_light,0.542,Large panel: limestone plates 25 mm; cinder concrete 180 mm; foam concrete 95 mm
+BG.Wall.ReEx.06.02,BGR,facade,Hollow bricks; new type,tabula_type,external,0.34,0,9,-,-,TABULA names no insulation; hollow brick alone does not reach its transmittance
+BG.Ceiling.ReEx.01.01,BGR,roof,With structure of wooden visible beams,tabula_type,none,1.97,0,0,fill_clay_straw,0.689,-
+BG.Ceiling.ReEx.03.01,BGR,roof,Parquet above a concrete slab without insulation,tabula_type,none,2.10,0,0,concrete_reinforced,1.392,-
+BG.Roof.ReEx.04.01,BGR,roof,Warm flat roof,tabula_type,none,0.59,0,0,aac_500,0.110,Warm flat roof of a large-panel building; insulating layer proposed
+BG.Roof.ReEx.05.02,BGR,roof,Attic with concrete slab with insulation,tabula_type,top,0.18,0,22,-,-,-
+BG.Ceiling.ReEx.03.01.floor,BGR,floor,Parquet above a concrete slab without insulation,tabula_type,none,2.10,0,0,concrete_reinforced,6.900,transmittance of TABULA not reached
+BG.Ceiling.ReEx.06.01.floor,BGR,floor,Parquet above a concrete slab with insulation,tabula_type,below,0.61,0,5,-,-,-
+BG.Floor.ReEx.01.02,BGR,floor,With structure of wooden beams on the ground level,tabula_type,none,0.32,0,0,fill_slag,0.090,The transmittance of TABULA is that of a floor on the ground; transmittance of TABULA not reached
+CY.Wall.ReAv.04.09,CYP,facade,Insulated brick wall: Plaster and paint 0.025m; insulated brick 0.2 and insulation 0.03m plaster and paint 0.025m,tabula_layers,external,0.65,3,4,-,-,-
+CY.Wall.ReEx.01.01,CYP,facade,External brick wall without insulation: Cement plaster 0.025m; brick0.2m,tabula_layers,none,1.39,0,0,brick_hollow,0.397,-
+CY.Wall.ReEx.03.05,CYP,facade,Brick wall with insulation: Brick wall of 0.2m brick and cement plaster 0.025,tabula_layers,external,0.82,2,3,-,-,Position of the insulation not stated
+CY.Roof.ReAv.01.01,CYP,roof,Flat insulated roof: Flat insulated roof; bitumen 0.04m;screed 0;03m  lightweight concrete 0.03m; thermal insulation 0.05m; reinforced concrete 0.15m; paint 0.015m,tabula_layers,top,0.60,4,5,-,-,Flat roof
+CY.Roof.ReEx.01.01,CYP,roof,Flat roof without insulation: Bitumen 0.004m; screed 0.05m; reinforced concrete 0.15m; cement plaster 0.025m,tabula_layers,none,3.42,0,0,concrete_reinforced,4.861,Flat roof
+CY.Roof.ReEx.03.07,CYP,roof,Flat insulated roof under inclined roof: Flat insulated roof underinclined roof (ceramic tiles 0.02; bitumen 0.04; plaster 0.025m; reinforced concrete 0.15m; screed 0.05; insulation 0.05m),tabula_layers,top,0.77,4,4,-,-,58C: insulation moved from below to top
+CY.Floor.ReAv.01.01,CYP,floor,Thermally insulated Exposed Floor slab: Paint 0.015m; reinforced concrete 0.15m;  lightweight concrete &screed 0.06m; damp proof membrane 0.5cm thermal insulation 0.05m; floor finish 0.025m,tabula_layers,below,0.65,3,5,-,-,58C: insulation moved from above to below
+CY.Floor.ReEx.01.06,CYP,floor,Floor over unheated space: Floor above non heated area (finishing – mortar 2cm – screed 5cm – reinforced concrete 15cm - plaster 2cm),tabula_layers,none,2.94,0,0,concrete_reinforced,6.900,transmittance of TABULA not reached
+CY.Floor.ReEx.03.04,CYP,floor,Floor in contact with the ground with 5 cm inslulation: Floor with any finishing – mortar 2cm – lightweight concrete 8cm – insulation 4cm - reinforced concrete 15cm.,tabula_layers,below,0.77,3,4,-,-,58C: insulation moved from above to below
+CZ.Wall.ReEx.01.02,CZE,facade,masonry solid bricks 450 mm,tabula_layers,none,1.36,0,0,brick_solid,0.874,-
+CZ.Wall.ReEx.03.01,CZE,facade,masonry 375 mm: masonry 375 mm cavity brick CDk,tabula_layers,none,1.43,0,0,brick_perforated,0.794,-
+CZ.Wall.ReEx.04.07,CZE,facade,Sandwich wall element 220mm: RC th 100mm - Poly EPS 60mm - RC th 60mm,tabula_layers,external,1.08,0,4,-,-,Sandwich panel; 58C: insulation moved from core to external; its transmittance in TABULA counts its thermal bridges: layers fitted to 1.08 - 0.25
+CZ.Wall.ReEx.05.02,CZE,facade,precast concrete sandwich wall element  EPS 80mm: precast concrete sandwich wall element  with 80 mm polystyrene,tabula_layers,external,0.87,0,6,-,-,Sandwich panel; concrete thicknesses proposed; 58C: insulation moved from core to external; its transmittance in TABULA counts its thermal bridges: layers fitted to 0.87 - 0.25
+CZ.Wall.ReEx.06.01,CZE,facade,Honeycomb brick 175mm - 120mm insulation,tabula_layers,external,0.33,0,10,-,-,The national text gives 80 mm of EPS
+CZ.Wall.ReEx.07.01,CZE,facade,honeycomb brick,tabula_layers,none,0.25,0,0,clay_block_light,0.101,-
+CZ.Wall.ReEx.07.01+ins,CZE,facade,honeycomb brick,tabula_layers,external,0.25,0,1,clay_block_light,0.101,CZ.Wall.ReEx.07.01 with a layer of ins_eps added outside to reach a recent level; its thickness is set by the level
+CZ.Ceiling.ReEx.01.01,CZE,roof,timber joist ceiling; slag filled: traditional timber joist ceiling with (open-nail) flooring;  dead floor - laggings - (peeled; trimmed slabs; joints filled with clay);  slag (sound and heat insulati,tabula_type,none,1.20,0,0,fill_slag,0.404,-
+CZ.Ceiling.ReEx.03.01,CZE,roof,timber joist ceiling with thin insulation layer between joists,tabula_type,none,1.30,0,0,fill_slag,0.447,-
+CZ.Roof.ReEx.04.02,CZE,roof,warm flat roof,tabula_layers,top,0.58,0,6,-,-,Flat roof; slab proposed
+CZ.Roof.ReEx.05.01,CZE,roof,double skin roof (cold flat roof): double skin roof (cold flat roof) with ventilated air gap and thermal insulation,tabula_layers,top,0.35,0,11,-,-,Flat roof with two skins
+CZ.Roof.ReEx.06.02,CZE,roof,concrete roof insulated: concrete roof insulated with 140 mm of mineral fibre,tabula_layers,top,0.32,0,12,-,-,Slab thickness proposed
+CZ.Roof.ReEx.07.01,CZE,roof,concrete roof insulated: concrete roof insulated with 180 mm of mineral fibre,tabula_layers,top,0.20,18,19,-,-,Slab thickness proposed
+CZ.Floor.ReEx.01.02,CZE,floor,steel beams; brickwork vault; wooden flooring,tabula_type,none,0.80,0,0,fill_slag,0.177,-
+CZ.Floor.ReEx.03.03,CZE,floor,concrete ceiling: reinforced concrete; 10 mm insulation; cement screed,tabula_layers,below,1.50,0,1,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+CZ.Floor.ReEx.04.05,CZE,floor,concrete ceiling: reinforced concrete; 10 mm insulation; cement screed,tabula_layers,below,1.50,0,1,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+CZ.Floor.ReEx.05.03,CZE,floor,reinforced concrete floor slab th. 200 mm: reinforced concrete slab above basement; th. 200 mm,tabula_layers,below,1.28,0,2,-,-,58C: insulation moved from above to below
+CZ.Floor.ReEx.06.01,CZE,floor,concrete ceiling with 8 cm insulation: reinforced concrete; 8 cm insulation; cement screed,tabula_layers,below,0.45,0,7,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+CZ.Floor.ReEx.07.02,CZE,floor,concrete slab 150mm + polystyrene EPS 100Z 120mm.,tabula_layers,below,0.40,12,9,-,-,insulation differs from that of TABULA (12 cm); 58C: insulation moved from above to below
+DE.Wall.ReEx.03.02,DEU,facade,brickwork; two layers,tabula_type,none,1.40,0,0,brick_solid,0.945,Brochure: one or two leaves of solid brick; no thicknesses
+DE.Wall.ReEx.04.01,DEU,facade,masonry of hollow blocks or honeycomb bricks,tabula_type,none,1.20,0,0,brick_perforated,0.490,-
+DE.Wall.ReEx.06.02,DEU,facade,concrete panels: sandwich elements (3 layers),tabula_type,external,1.10,0,3,-,-,Sandwich panel; TABULA gives no insulation thickness; 58C: insulation moved from core to external
+DE.Wall.ReEx.08.01,DEU,facade,masonry of light honeycomb bricks / light mortar,tabula_type,none,0.60,0,0,clay_block_light,0.207,-
+DE.Wall.ReEx.11.01,DEU,facade,masonry with 12 cm render insulation system,tabula_layers,external,0.28,12,12,-,-,Masonry thickness proposed
+DE.Ceiling.ReEx.03.01,DEU,roof,wooden beam ceiling: wooden beams; cavity filled with clay; sand or cinders,tabula_type,none,0.80,0,0,fill_slag,0.195,-
+DE.Ceiling.ReEx.04.02,DEU,roof,concrete ceiling: reinforced concrete; 1 cm insulation; cement screed,tabula_layers,top,1.60,1,2,-,-,Slab thickness proposed
+DE.Ceiling.ReEx.06.01,DEU,roof,concrete ceiling with 5 cm insulation: reinforced concrete; 5 cm insulation; cement screed,tabula_layers,top,0.60,5,6,-,-,Slab thickness proposed
+DE.Ceiling.ReEx.08.01,DEU,roof,concrete ceiling with 10 cm insulation: reinforced concrete; 10 cm insulation; cement screed,tabula_layers,top,0.40,10,9,-,-,Slab thickness proposed
+DE.Roof.ReEx.11.04,DEU,roof,flat roof with 20 cm insulation: reinforced concrete; 20 cm insulation; roofing,tabula_layers,top,0.20,20,19,-,-,Flat roof; slab thickness proposed
+DE.Floor.ReEx.03.03,DEU,floor,concrete ceiling with steel beams and wooden flooring: steel beams; in-situ concrete; timber boards on flooring sleepers; cinder filling,tabula_type,none,1.00,0,0,fill_slag,0.155,-
+DE.Floor.ReEx.04.02,DEU,floor,cavity blocks ceiling: cavity elements; reinforcement; concrete filling; melted asphalt or cement sreed,tabula_type,none,2.10,0,0,slab_ceramic,2.670,transmittance of TABULA not reached
+DE.Floor.ReEx.06.01,DEU,floor,concrete ceiling with 2 cm insulation: reinforced concrete; 2 cm insulation; cement screed,tabula_layers,below,1.00,2,3,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+DE.Floor.ReEx.08.01,DEU,floor,concrete ceiling with 6 cm insulation: reinforced concrete; 6 cm insulation; cement screed,tabula_layers,below,0.60,6,5,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+DE.Floor.ReEx.11.01,DEU,floor,concrete ceiling with 8 cm insulation: reinforced concrete; 8 cm insulation; cement screed,tabula_layers,below,0.35,8,10,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+DK.Wall.ReEx.01.07,DNK,facade,48 cm brick (massive),tabula_layers,none,1.20,0,0,brick_solid,0.764,-
+DK.Wall.ReEx.01.13,DNK,facade,12 cm Brick + 50 mm insulation,tabula_layers,external,0.62,5,6,-,-,Wall insulated from the inside after it was built; 58C: insulation moved from internal to external
+DK.Wall.ReEx.02.16,DNK,facade,19 cm lightweight concrete + 50 mm insulation,tabula_layers,external,0.46,5,4,-,-,58C: insulation moved from internal to external
+DK.Wall.ReEx.02.24,DNK,facade,12 cm Brick + 100 mm insulation,tabula_layers,external,0.34,10,11,-,-,58C: insulation moved from internal to external
+DK.Wall.ReEx.02.26,DNK,facade,12 cm Brick + 150 mm insulation,tabula_layers,external,0.24,15,16,-,-,58C: insulation moved from internal to external
+DK.Wall.ReEx.10.07,DNK,facade,42 cm brick insulated with 190 mm and 110 mm tiled concrete,tabula_layers,external,0.18,0,19,-,-,58C: insulation moved from core to external
+DK.Ceiling.ReEx.01.01,DNK,roof,Boards / Rafter / no insulation,tabula_layers,none,1.90,0,0,timber,0.247,-
+DK.Ceiling.ReEx.01.04,DNK,roof,Boards / Rafter; 100 mm insulation,tabula_layers,top,0.38,10,9,-,-,58C: insulation moved from between to top
+DK.Ceiling.ReEx.01.14,DNK,roof,Concrete + 100 mm insulation,tabula_layers,top,0.33,10,11,-,-,Slab thickness proposed
+DK.Ceiling.ReEx.01.16,DNK,roof,Concrete + 200 mm insulation,tabula_layers,top,0.19,20,20,-,-,Slab thickness proposed
+DK.Ceiling.ReEx.10.07,DNK,roof,Concrete + 400 mm insulation,tabula_layers,top,0.10,0,39,-,-,Slab thickness proposed
+DK.Floor.ReEx.01.01,DNK,floor,Floor boards on rafter / no insulation,tabula_layers,none,1.90,0,0,timber,0.450,transmittance of TABULA not reached
+DK.Floor.ReEx.01.02,DNK,floor,Boards / 15 cm x 15 cm  Rafter / 50 mm insulation,tabula_layers,below,0.52,5,6,-,-,58C: insulation moved from between to below
+DK.Floor.ReEx.01.15,DNK,floor,Boards / Concrete,tabula_layers,none,1.40,0,0,concrete_reinforced,0.861,-
+DK.Floor.ReEx.01.19,DNK,floor,Boards / Concrete / 200 mm insulation,tabula_layers,below,0.19,20,19,-,-,58C: insulation moved from above to below
+DK.Floor.ReEx.01.30,DNK,floor,Floor / Concrete / 200 mm insulation,tabula_layers,below,0.14,20,26,-,-,The transmittance of TABULA is that of a floor on the ground; insulation differs from that of TABULA (20 cm)
+DK.Floor.ReEx.10.07,DNK,floor,Floor / Concrete / 200 mm insulation,tabula_layers,below,0.14,0,26,-,-,The transmittance of TABULA is that of a floor on the ground; insulation differs from that of TABULA (20 cm)
+FR.Wall.ReEx.01.04,FRA,facade,Briques pleines; 22 cm; enduit intérieur 2  cm,tabula_layers,none,2.50,0,0,brick_solid,1.129,-
+FR.Wall.ReEx.02.06,FRA,facade,Mur en béton; 20 cm + enduit 2 côtés,tabula_layers,none,3.00,0,0,concrete_mass,1.772,-
+FR.Wall.ReEx.04.01,FRA,facade,béton banché 23 cm isolés par 4 cm de polystyrène (ITI),tabula_layers,external,0.78,4,4,-,-,58C: insulation moved from internal to external
+FR.Wall.ReEx.07.01,FRA,facade,Béton 16 cm + 8 cm PSE ou Laine minérale Th35 + plâtre type BA13 ou brique plâtrière,tabula_layers,external,0.36,8,10,-,-,58C: insulation moved from internal to external
+FR.Wall.ReEx.09.01,FRA,facade,Béton 18 cm + 12 cm PSE Th38  + enduit 1;5 cm (ITE),tabula_layers,external,0.29,12,13,-,-,-
+FR.Wall.ReEx.10.06,FRA,facade,MOB 14 cm LdR Th35 (15% bois) + doublage intérieur 4 cm Th32,tabula_layers,external,0.24,4,16,-,-,Timber frame wall with 14 + 4 cm of insulation; studs not modelled; 58C: insulation moved from core to external
+FR.Roof.ReEx.02.03,FRA,roof,Toiture terrasse; dalle béton; enduit intérieur,tabula_layers,none,3.20,0,0,concrete_reinforced,2.584,Flat roof; slab thickness proposed
+FR.Roof.ReEx.07.01,FRA,roof,Toiture terrasse: béton plein 20 cm + 8 cm PSE Th40 ou 6 cm PUR Th30,tabula_layers,top,0.43,8,8,-,-,Flat roof
+FR.Roof.ReEx.09.01,FRA,roof,Toiture terrasse 20 cm béton + 8 cm PUR Th24,tabula_layers,top,0.28,8,10,-,-,Flat roof
+FR.Roof.ReEx.10.01,FRA,roof,Toiture terrasse 20 cm béton + 20 cm PUR Th24,tabula_layers,top,0.12,20,23,-,-,Flat roof; insulation differs from that of TABULA (20 cm)
+FR.Floor.ReEx.01.05,FRA,floor,Plancher sur terre plein; béton avec granulat lourds 20 cm,tabula_layers,none,2.90,0,0,concrete_mass,4.950,The transmittance of TABULA is that of a floor on the ground; transmittance of TABULA not reached
+FR.Floor.ReEx.02.04,FRA,floor,Dalle béton 20 cm; sans isolation,tabula_layers,none,2.50,0,0,concrete_reinforced,4.000,-
+FR.Floor.ReEx.07.01,FRA,floor,Béton plein 20 cm + 8 cm isolant Th35 en sous-face,tabula_layers,below,0.42,10,8,-,-,-
+FR.Floor.ReEx.09.03,FRA,floor,(plancher sur extérieur) Dalle béton 20 cm isolée sous chape par 16 cm de laine minérale,tabula_layers,below,0.20,16,19,-,-,insulation differs from that of TABULA (16 cm); 58C: insulation moved from above to below
+FR.Floor.ReEx.09.04,FRA,floor,Dalle béton + 12 cm XPS/PSE Th35 sous dalle,tabula_layers,below,0.27,0,12,-,-,-
+GB.Wall.ReEx.01.02,GBR,facade,Solid brick( as built),tabula_type,none,2.10,0,0,brick_solid,0.812,Thickness of a one-brick wall; proposed
+GB.Wall.ReEx.04.01,GBR,facade,masonry: masonry cavity walled with narrow bricks,tabula_type,none,1.60,0,0,concrete_block,0.559,Leaf thicknesses proposed
+GB.Wall.ReEx.07.04,GBR,facade,cavity walls with insulation,tabula_type,external,0.28,0,11,-,-,Leaf thicknesses proposed; 58C: insulation moved from core to external
+GB.Roof.ReEx.01.01,GBR,roof,Pitched with gables: Gable / hipped trussed roof,proposed,top,2.30,0,1,-,-,Pitched roof: the transmittance of TABULA counts the roof space
+GB.Roof.ReEx.01.02,GBR,roof,flat roof,tabula_type,none,2.30,0,0,concrete_reinforced,0.751,Flat roof; slab proposed
+GB.Roof.ReEx.04.04,GBR,roof,flat (SAP age band 67 to 75),tabula_type,top,1.50,1,2,-,-,Flat roof; slab proposed
+GB.Roof.ReEx.06.07,GBR,roof,Pitched (SAP age  91 to 2002),tabula_layers,top,0.35,15,11,-,-,Pitched roof with insulation over the ceiling; insulation differs from that of TABULA (15 cm)
+GB.Roof.ReEx.08.11,GBR,roof,pitched (built post 2010),tabula_layers,top,0.16,25,24,-,-,Pitched roof with insulation over the ceiling
+GB.Floor.ReEx.01.03,GBR,floor,flat,proposed,none,0.45,0,0,concrete_mass,0.495,The transmittance of TABULA is that of a floor on the ground; no description; transmittance of TABULA not reached
+GB.Floor.ReEx.06.04,GBR,floor,post 1990 floor,proposed,none,0.45,0,0,concrete_mass,0.495,The transmittance of TABULA is that of a floor on the ground; no description; transmittance of TABULA not reached
+GB.Floor.ReEx.07.06,GBR,floor,post 2010,proposed,below,0.22,0,16,-,-,No description; 58C: insulation moved from above to below
+GR.Wall.ReEx.01.06,GRC_B,facade,Brickwork 20cm - Plastered on both sides: plaster 2cm - brick 20cm - plaster 2cm,tabula_layers,none,2.20,0,0,brick_hollow,0.788,-
+GR.Wall.ReEx.03.01,GRC_B GRC_C,facade,Double Brickwork 10cm - Plastered on both sides  and Load bearing structure - Reinforced concrete - Plastered on both sides / 5cm insulation: plaster 2cm - brick 10cm -  insulation 5cm  - brick 10cm -,tabula_layers,external,0.70,5,4,-,-,58C: insulation moved from core to external
+GR.Wall.ReEx.04.03,GRC_B GRC_C,facade,Double Brickwork 10cm - Plastered on both sides- 7cm insulation: plaster 2cm - brick 10cm -  insulation 7cm  - brick 10cm - plaster 2cm,tabula_layers,external,0.45,7,7,-,-,58C: insulation moved from core to external
+GR.Roof.ReEx.01.01,GRC_B GRC_C,roof,Conventional flat roof: Conventional flat roof (plaster 2cm – reinforced concrete 15cm – lightweight concrete 10cm – water proof layer),tabula_layers,none,3.05,0,0,concrete_reinforced,5.876,Flat roof
+GR.Roof.ReEx.03.01,GRC_B GRC_C,roof,Conventional flat roof - 6cm insulation: Conventional flat roof (plaster 2cm – reinforced concrete 15cm – insulation 6cm- lightweight concrete 10cm – water proof layer),tabula_layers,top,0.50,6,6,-,-,Flat roof
+GR.Roof.ReEx.04.03,GRC_B,roof,Tilted reinforced concrete slab with ceramic tiles - 7cm insulation: Tilted reinforced concrete slab with ceramic tiles (plaster 2cm - reinforced concrete 15cm - water proof layer – insulation 7cm- ti,tabula_layers,top,0.45,7,7,-,-,Pitched concrete slab
+GR.Floor.ReEx.01.01,GRC_B GRC_C,floor,Pilotis: (finishing – mortar 2cm – lightweight concrete 8cm – reinforced concrete 15cm - plaster 2cm),tabula_layers,none,2.75,0,0,concrete_reinforced,6.900,Floor over an open ground floor; transmittance of TABULA not reached
+GR.Floor.ReEx.01.03,GRC_B GRC_C,floor,Slab on grade: (finishing – mortar 2cm – lightweight concrete 8cm – reinforced concrete 15cm),tabula_layers,none,3.10,0,0,concrete_reinforced,6.900,The transmittance of TABULA is that of a floor on the ground; transmittance of TABULA not reached
+GR.Floor.ReEx.03.01,GRC_B GRC_C,floor,Pilotis; 6 cm inslulation: (finishing – mortar 2cm – lightweight concrete 8cm – reinforced concrete 15cm – insulation 6cm- plaster 2cm),tabula_layers,below,0.50,6,6,-,-,Floor over an open ground floor
+GR.Floor.ReEx.04.04,GRC_B GRC_C,floor,Slab on grade; 4 cm inslulation: (finishing – mortar 2cm – lightweight concrete 8cm – insulation 4cm -reinforced concrete 15cm),tabula_layers,below,0.90,4,3,-,-,The transmittance of TABULA is that of a floor on the ground; 58C: insulation moved from above to below
+GR.Wall.ReEx.01.10,GRC_C,facade,Double Brickwork 10cm - Plastered on both sides: plaster 2cm - brick 10cm - air cavity 10cm - brick 10cm - plaster 2cm,tabula_layers,none,2.20,0,0,brick_hollow,1.500,transmittance of TABULA not reached
+GR.Wall.ReEx.01.13,GRC_C,facade,Double Brickwork 10cm with slightly ventilated air layer - Unplastered on one side: plaster 2cm - brick 10cm - air cavity 10cm - brick 10cm,tabula_layers,none,2.51,0,0,brick_hollow,1.500,transmittance of TABULA not reached
+GR.Roof.ReEx.04.04,GRC_C,roof,Conventional flat roof - 8cm insulation: Conventional flat roof (plaster 2cm – reinforced concrete 15cm – insulation 8cm- lightweight concrete 10cm – water proof layer),tabula_layers,top,0.40,8,8,-,-,Flat roof
+HU.Wall.ReEx.01.02,HUN,facade,solid brick wall 51cm; 1;10: plaster (1;5cm) brick wall (51cm); plaster (1;5cm),tabula_layers,none,1.10,0,0,brick_solid,0.741,-
+HU.Wall.ReEx.03.01,HUN,facade,B30 walling block wall; 1;36: plaster (2cm); B30 walling block (30cm); plaster (1.5cm),tabula_layers,none,1.37,0,0,brick_perforated,0.588,-
+HU.Wall.ReEx.04.01,HUN,facade,thermal ins. walling block 30cm; 0;49: plaster (2cm); thermal ins. ceramic walling block (30cm); plaster (2cm),tabula_layers,none,0.49,0,0,clay_block_light,0.166,-
+HU.Wall.ReEx.05.02,HUN,facade,thermal ins. walling block 30cm + ins; 0;22: plaster (2cm); thermal ins. (10cm); ceramic walling block (30cm); plaster (2cm),tabula_layers,external,0.22,10,13,-,-,insulation differs from that of TABULA (10 cm)
+HU.Ceiling.ReEx.01.02,HUN,roof,solid wooden slab; 0;64: clay (6cm); wooden beams (20cm); reed (1.5 cm);  plaster (2cm),tabula_layers,none,0.64,0,0,timber,0.164,-
+HU.Ceiling.ReEx.02.02,HUN,roof,RC. attic slab with boiler slag inflill; 1;13: boiler slag infill (15cm); reinforced concrete slab (20 cm); plaster (1.5cm);,tabula_layers,none,1.13,0,0,fill_slag,0.266,-
+HU.Ceiling.ReEx.04.01,HUN,roof,attic slab; reinforced  cocrete;+ins 0;35: mineral wool insulation (10cm); reinforced concrete slab (20cm); plaster,tabula_layers,top,0.35,10,11,-,-,-
+HU.Roof.ReEx.04.01,HUN,roof,pitched roof; insulated 0.25: tile (2cm); lath; waterproofing; mineral wool insulation between rafters (15cm); vapour barrier; plasterboard (1.25cm);,tabula_layers,top,0.25,15,15,-,-,Pitched roof with insulation between the rafters; 58C: insulation moved from between to top
+HU.Floor.ReEx.01.02,HUN,floor,Prussian vault: vaulted brick ceiling; 0;97: ceramic tiles (2 cm); concrete (5 cm); boiler slag infill (15 cm); brick vault between steel beams (12 cm),tabula_layers,none,0.97,0,0,fill_slag,0.299,-
+HU.Floor.ReEx.02.03,HUN,floor,reinforced concrete basement slab 0;87: linoleum (0.5cm); concrete (5cm); polistyrene (2cm); rc. slab (16.5cm),tabula_layers,below,0.88,0,3,-,-,58C: insulation moved from above to below
+HU.Floor.ReEx.04.01,HUN,floor,basement slab; mon. rc.; +ins 0;42: parquet (2cm); concrete (6cm); polistyrene (2cm); rc. slab (20cm); thermal insulation (5cm),tabula_layers,below,0.42,5,5,-,-,-
+HU.Floor.ReEx.05.02,HUN,floor,basement slab; mon. rc.; +ins 0;24: parquet (2cm); concrete (6cm); polistyrene (4cm); rc. slab (20cm); thermal insulation (10cm),tabula_layers,below,0.24,10,10,-,-,-
+IE.Wall.ReEx.01.04,IRL,facade,300mm cavity,tabula_layers,none,1.78,0,0,concrete_block,0.864,Cavity wall of 300 mm; leaf thicknesses proposed
+IE.Wall.ReEx.07.01,IRL,facade,300mm cavity partially filled,tabula_layers,external,0.60,5,5,-,-,Cavity wall of 300 mm; leaf thicknesses proposed; 58C: insulation moved from core to external
+IE.Wall.ReEx.09.03,IRL,facade,reinforced concrete wall; externally insulated,tabula_layers,external,0.27,10,14,-,-,Concrete thickness proposed; insulation differs from that of TABULA (10 cm)
+IE.Wall.ReEx.10.01,IRL,facade,generic wall,proposed,external,0.21,0,18,-,-,Generic wall in TABULA; the layers of the previous period are proposed
+IE.Roof.ReEx.01.03,IRL,roof,Flat roof,tabula_type,none,2.30,0,0,timber,0.194,Flat timber roof
+IE.Roof.ReEx.06.03,IRL,roof,Flat roof,tabula_type,top,0.40,0,9,-,-,Flat timber roof; TABULA gives no insulation thickness; 58C: insulation moved from between to top
+IE.Roof.ReEx.09.03,IRL,roof,Flat roof,tabula_type,top,0.22,0,17,-,-,Flat timber roof; TABULA gives no insulation thickness; 58C: insulation moved from between to top
+IE.Roof.ReEx.10.02,IRL,roof,Pitched roof; insulated on rafter,tabula_layers,top,0.16,25,24,-,-,Pitched roof with insulation on the rafters; 58C: insulation moved from between to top
+IE.Floor.ReEx.01.01,IRL,floor,Solid ground floor. Low PA ratio (0.2 to 0.3),tabula_type,none,1.08,0,0,concrete_mass,0.495,The transmittance of TABULA is that of a floor on the ground; transmittance of TABULA not reached
+IE.Floor.ReEx.06.02,IRL,floor,Solid ground floor. Medium PA ratio (0.4 to 0.5),tabula_type,none,1.22,0,0,concrete_mass,0.495,The transmittance of TABULA is that of a floor on the ground; transmittance of TABULA not reached
+IE.Floor.ReEx.09.01,IRL,floor,All floors; U-value = 0.25,proposed,below,0.50,0,6,-,-,The transmittance of TABULA is that of a floor on the ground; its description gives 0.25 W/m2K and its value 0.50; 58C: insulation moved from above to below
+IE.Floor.ReEx.10.01,IRL,floor,Solid floor insulated 0.21,proposed,below,0.42,0,8,-,-,The transmittance of TABULA is that of a floor on the ground; its description gives 0.21 W/m2K and its value 0.42; 58C: insulation moved from above to below
+IT.Wall.ReEx.01.06,ITA ITA_C ITA_D,facade,Solid brick masonry (38 cm),tabula_layers,none,1.48,0,0,brick_solid,0.835,-
+IT.Wall.ReEx.03.01,ITA ITA_C ITA_D,facade,Hollow wall brick masonry (30 cm),tabula_layers,none,1.15,0,0,brick_hollow,0.335,Hollow wall of 30 cm; leaf thicknesses proposed
+IT.Wall.ReEx.03.02,ITA ITA_C ITA_D,facade,Hollow wall brick masonry (40 cm),tabula_layers,none,1.10,0,0,brick_hollow,0.431,Hollow wall of 40 cm; leaf thicknesses proposed
+IT.Wall.ReEx.07.03,ITA ITA_C ITA_D,facade,Hollow brick masonry (40 cm); medium insulation,tabula_layers,external,0.59,0,4,-,-,Wall of 40 cm; TABULA gives no insulation thickness; 58C: insulation moved from core to external
+IT.Wall.ReEx.08.01,ITA ITA_C ITA_D,facade,Honeycomb bricks masonry (high thermal resistance); high insulation,tabula_type,external,0.34,0,7,-,-,TABULA gives no thicknesses
+IT.Ceiling.ReEx.01.04,ITA ITA_C ITA_D,roof,Vault ceiling with bricks and steel beams,tabula_type,none,2.60,0,0,slab_brick_vault,0.803,-
+IT.Ceiling.ReEx.03.01,ITA ITA_C ITA_D,roof,Ceiling with reinforced brick-concrete slab,tabula_type,none,1.65,0,0,slab_ceramic,0.539,-
+IT.Ceiling.ReEx.07.01,ITA ITA_C ITA_D,roof,Ceiling with reinforced brick-concrete slab; medium insulation,tabula_type,top,0.69,0,4,-,-,TABULA gives no insulation thickness
+IT.Ceiling.ReEx.08.01,ITA ITA_C ITA_D,roof,Ceiling with reinforced brick-concrete slab; high insulation,tabula_type,top,0.30,0,12,-,-,TABULA gives no insulation thickness
+IT.Floor.ReEx.01.03,ITA ITA_C ITA_D,floor,Vault floor with bricks and steel beams,tabula_type,none,1.87,0,0,slab_brick_vault,0.833,-
+IT.Floor.ReEx.03.01,ITA ITA_C ITA_D,floor,Floor with reinforced brick-concrete slab,tabula_type,none,1.30,0,0,slab_ceramic,0.582,-
+IT.Floor.ReEx.07.01,ITA ITA_C ITA_D,floor,Floor with reinforced brick-concrete slab; medium insulation,tabula_type,below,0.77,0,3,-,-,TABULA gives no insulation thickness; 58C: insulation moved from above to below
+IT.Floor.ReEx.08.01,ITA ITA_C ITA_D,floor,Floor with reinforced brick-concrete slab; high insulation,tabula_type,below,0.33,0,10,-,-,TABULA gives no insulation thickness; 58C: insulation moved from above to below
+NL.Wall.ReEx.01.02,NLD,facade,cavity walls; not afterwards insulated,tabula_type,none,1.61,0,0,brick_solid,0.522,Cavity wall; leaf thicknesses proposed
+NL.Wall.ReEx.02.01,NLD,facade,-,proposed,none,1.45,0,0,concrete_block,0.382,No description in TABULA and no brochure; layers proposed
+NL.Wall.ReEx.04.01,NLD,facade,-,proposed,external,0.36,0,9,-,-,No description in TABULA and no brochure; layers proposed; 58C: insulation moved from core to external
+NL.Wall.ReEx.05.01,NLD,facade,-,proposed,external,0.27,0,13,-,-,No description in TABULA and no brochure; layers proposed; 58C: insulation moved from core to external
+NL.Wall.ReEx.06.01,NLD,facade,-,proposed,external,0.21,0,17,-,-,No description in TABULA and no brochure; layers proposed; 58C: insulation moved from core to external
+NL.Roof.ReEx.01.12,NLD,roof,flat roof; not afterwards insulated; with cavity walls,tabula_type,none,1.54,0,0,timber,0.150,Flat roof; timber structure proposed
+NL.Roof.ReEx.02.11,NLD,roof,flat roof,tabula_type,top,0.89,0,4,-,-,Flat roof; layers proposed
+NL.Roof.ReEx.04.11,NLD,roof,flat roof,tabula_type,top,0.36,0,10,-,-,Flat roof; layers proposed
+NL.Roof.ReEx.05.11,NLD,roof,flat roof,tabula_type,top,0.23,0,16,-,-,Flat roof; layers proposed
+NL.Roof.ReEx.06.11,NLD,roof,flat roof,tabula_type,top,0.16,0,24,-,-,Flat roof; layers proposed
+NL.Floor.ReEx.01.02,NLD,floor,not afterwards insulated; with cavity walls,proposed,none,1.72,0,0,timber,0.125,No description in TABULA and no brochure; layers proposed
+NL.Floor.ReEx.02.01,NLD,floor,-,proposed,none,2.33,0,0,slab_hollow_core,3.881,No description in TABULA and no brochure; layers proposed
+NL.Floor.ReEx.04.01,NLD,floor,-,proposed,below,0.36,0,9,-,-,No description in TABULA and no brochure; layers proposed
+NL.Floor.ReEx.05.01,NLD,floor,-,proposed,below,0.27,0,13,-,-,No description in TABULA and no brochure; layers proposed
+NL.Floor.ReEx.06.01,NLD,floor,-,proposed,below,0.27,0,13,-,-,No description in TABULA and no brochure; layers proposed
+NO.Wall.ReAv.05.300,NOR,facade,timber frame; 150mm min.wool; 50mm thermal bridge break,tabula_layers,external,0.29,15,13,-,-,Timber frame of 150 mm with a 50 mm thermal break; studs not modelled; 58C: insulation moved from core to external
+NO.Wall.ReAv.07.300,NOR,facade,timber frame; 200mm min.wool; 100mm thermal bridge break,tabula_layers,external,0.22,20,17,-,-,Timber frame of 200 mm with a 100 mm thermal break; studs not modelled; insulation differs from that of TABULA (20 cm); 58C: insulation moved from core to external
+NO.Wall.ReEx.01.26,NOR,facade,-,proposed,none,1.11,0,0,aac_600,0.294,Second data set of this building in TABULA (present state); layers proposed; Not in the table of constructions of TABULA
+NO.Wall.ReEx.01.53,NOR,facade,Masonry wall with light concrete insulation,tabula_type,none,0.76,0,0,aac_600,0.228,Masonry with lightweight concrete; thickness proposed
+NO.Wall.ReEx.06.03,NOR,facade,double timber framework; 35 cm insulation,tabula_layers,external,0.12,35,32,-,-,Double timber frame; studs not modelled; insulation differs from that of TABULA (35 cm); 58C: insulation moved from core to external
+NO.Roof.ReAv.05.300,NOR,roof,concrete slab; 180mm min.wool: flat roof to the exterior,tabula_layers,top,0.20,18,19,-,-,Slab thickness proposed
+NO.Roof.ReAv.07.300,NOR,roof,concrete hollow core slab; 220mm min.wool: flat roof to the exterior,tabula_layers,top,0.14,22,28,-,-,insulation differs from that of TABULA (22 cm)
+NO.Roof.ReEx.01.09,NOR,roof,-,proposed,top,0.31,0,12,-,-,Second data set of this building in TABULA (present state); layers proposed; Not in the table of constructions of TABULA
+NO.Roof.ReEx.01.14,NOR,roof,I-beams / 500mm insulation,tabula_layers,top,0.08,50,49,-,-,Roof of I-beams; 58C: insulation moved from between to top
+NO.Roof.ReEx.05.02,NOR,roof,Roof / 150mm insulation,tabula_layers,top,0.28,15,13,-,-,58C: insulation moved from between to top
+NO.Floor.ReAv.05.300,NOR,floor,Concrete slab; 120mm min.wool: Floor towards unheated basement; effective U-value: 0.20,tabula_layers,below,0.27,12,13,-,-,Slab thickness proposed
+NO.Floor.ReAv.07.300,NOR,floor,250mm ground plate; 100mm reinforced concrete: Floor towards unheated basement; effective U-value: 0.15,tabula_layers,below,0.15,25,25,-,-,-
+NO.Floor.ReEx.01.04,NOR,floor,-,proposed,none,2.38,0,0,concrete_reinforced,6.900,Second data set of this building in TABULA (present state); layers proposed; Not in the table of constructions of TABULA; transmittance of TABULA not reached
+NO.Floor.ReEx.02.06,NOR,floor,Concrete floor on ground /LECA gravels,tabula_type,none,0.90,0,0,fill_expanded_clay,0.168,The transmittance of TABULA is that of a floor on the ground
+NO.Floor.ReEx.06.01,NOR,floor,Concrete floor on ground / 350mm insulation: eff. U 0;08,tabula_layers,below,0.11,35,34,-,-,The transmittance of TABULA is that of a floor on the ground
+PL.Wall.ReEx.01.02,POL,facade,2 brick wall,brochure,none,1.55,0,0,brick_solid,1.201,Wall of two bricks (51 cm)
+PL.Wall.ReEx.02.01,POL,facade,2 brick wall,brochure,none,1.55,0,0,brick_solid,1.201,Wall of two bricks (51 cm)
+PL.Wall.ReEx.03.03,POL,facade,PrefconConcretePanels,brochure,none,1.30,0,0,aac_600,0.437,Brochure: external walls of 24 cm of aerated concrete in the large-panel systems
+PL.Wall.ReEx.05.03,POL,facade,hollowbloks,proposed,external,0.18,0,20,-,-,Hollow blocks in TABULA; with a transmittance of 0.18 that they cannot give without insulation
+PL.Wall.ReEx.07.01,POL,facade,brickwall & internal  insulation (3 layer),tabula_type,external,0.19,0,19,-,-,Wall of three layers; thicknesses proposed; 58C: insulation moved from core to external
+DE.Roof.SyAv.09.01,POL,roof,average U-value for roofs or top ceilings / single-unit housing / construction years 1995 ... 2009 (SUH III) / not refurbished: see TABULA Thematic Report TR2,proposed,top,0.33,0,11,-,-,TABULA gives this Polish building an average German roof; layers proposed
+PL.Roof.ReEx.01.02,POL,roof,Flat roof nonventilated,proposed,none,0.90,0,0,fill_slag,0.185,Flat roof; no description in TABULA; layers proposed
+PL.Roof.ReEx.02.02,POL,roof,Flat roof nonventilated,proposed,top,0.50,0,7,-,-,Flat roof; no description in TABULA; layers proposed
+PL.Roof.ReEx.04.01,POL,roof,Flat roof ventilated,proposed,top,0.50,0,7,-,-,Flat roof; no description in TABULA; layers proposed
+PL.Floor.ReEx.01.02,POL,floor,Suspended floor,proposed,none,1.80,0,0,slab_ceramic,1.470,Suspended floor; no description in TABULA; layers proposed
+PL.Floor.ReEx.02.02,POL,floor,Suspended floor,proposed,none,1.50,0,0,slab_ceramic,0.844,Suspended floor; no description in TABULA; layers proposed
+PL.Floor.ReEx.03.02,POL,floor,Suspended floor,proposed,none,1.30,0,0,slab_ceramic,0.605,Suspended floor; no description in TABULA; layers proposed
+PL.Floor.ReEx.05.02,POL,floor,Suspended floor,proposed,below,0.80,0,3,-,-,Suspended floor; no description in TABULA; layers proposed; 58C: insulation moved from above to below
+PL.Floor.ReEx.07.02,POL,floor,Suspended floor,proposed,below,0.50,0,6,-,-,Suspended floor; no description in TABULA; layers proposed; 58C: insulation moved from above to below
+RS.Wall.ReEx.01.03,SRB,facade,brick wall; plastered both sides,brochure,none,1.33,0,0,brick_solid,0.715,Brochure: brick walls of 29 to 44 cm with 2 cm of plaster
+RS.Wall.ReEx.02.03,SRB,facade,brick wall; plastered both sides,brochure,none,1.26,0,0,brick_solid,0.663,Brochure: brick walls of 29 to 44 cm with 2 cm of plaster
+RS.Wall.ReEx.04.05,SRB,facade,plastered clay block wall; marble aggregate façade,tabula_type,none,1.61,0,0,brick_hollow,0.484,-
+RS.Wall.ReEx.07.05,SRB,facade,insulated hollow clay block; brick façade,tabula_type,external,0.42,0,7,-,-,TABULA gives no thicknesses; 58C: insulation moved from core to external
+RS.Wall.ReEx.08.07,SRB,facade,insulated thermal block wall; plastered both sides,tabula_type,external,0.28,0,10,-,-,TABULA gives no thicknesses
+RS.Ceiling.ReEx.02.01,SRB,roof,rammed earth on ribbed slab construction with straw plaster ceiling,tabula_type,none,1.16,0,0,fill_clay_straw,0.363,-
+RS.Ceiling.ReEx.03.01,SRB,roof,rammed earth on ribbed slab construction with straw plaster ceiling,tabula_type,none,1.09,0,0,fill_clay_straw,0.320,-
+RS.Ceiling.ReEx.06.02,SRB,roof,insulated semiprefabricated hollow clay block slab,tabula_type,top,0.30,0,12,-,-,TABULA gives no thicknesses
+RS.Roof.ReEx.04.01,SRB,roof,insulated concrete flat roof; asphalt roofing,tabula_type,top,1.07,0,3,-,-,Flat roof; TABULA gives no thicknesses
+RS.Roof.ReEx.08.02,SRB,roof,flat roof; cement screed roofing; on insulated concrete slab,tabula_type,top,0.15,0,22,-,-,Flat roof; TABULA gives no thicknesses
+RS.Floor.ReEx.02.03,SRB,floor,wood decking on sleepers in sand bedding on concrete slab,tabula_type,none,0.59,0,0,fill_slag,0.090,The transmittance of TABULA is that of a floor on the ground; sand bedding in TABULA; transmittance of TABULA not reached
+RS.Floor.ReEx.03.02,SRB,floor,parquet on ribbed slab construction,tabula_type,none,1.47,0,0,slab_hollow_core,1.164,-
+RS.Floor.ReEx.04.04,SRB,floor,parquet in wood cement screed on concreet slab,tabula_type,none,1.35,0,0,concrete_reinforced,0.794,-
+RS.Floor.ReEx.07.03,SRB,floor,parquet flooring on insulated  semiprefabricated hollow clay block slab,tabula_type,below,0.43,0,7,-,-,TABULA gives no thicknesses; 58C: insulation moved from above to below
+RS.Floor.ReEx.08.04,SRB,floor,ceramic tiles  on insulated reinforced concrete slab,tabula_type,below,0.28,0,13,-,-,TABULA gives no thicknesses
+SI.Wall.ReEx.02.05,SVN,facade,Wall concrete no insulation,tabula_type,none,2.80,0,0,concrete_mass,1.829,Concrete thickness proposed
+SI.Wall.ReEx.03.05,SVN,facade,Wall concrete with thin insulation (5 cm),tabula_layers,external,0.62,5,5,-,-,Position of the insulation not stated; concrete thickness proposed
+SI.Wall.ReEx.05.03,SVN,facade,Honeycomb brick wall with thick insulation (15 cm),tabula_layers,external,0.23,15,15,-,-,-
+SI.Ceiling.ReEx.01.03,SVN,roof,Concrete Ceiling no insulation,tabula_layers,none,1.80,0,0,concrete_reinforced,1.023,Slab thickness proposed
+SI.Ceiling.ReEx.03.01,SVN,roof,Concrete ceiling with medium insulation (5 cm),tabula_layers,top,0.67,5,5,-,-,Slab thickness proposed
+SI.Roof.ReEx.05.03,SVN,roof,Flat roof with thick insulation (20 cm),tabula_layers,top,0.20,20,16,-,-,Flat roof; slab thickness proposed; insulation differs from that of TABULA (20 cm)
+SI.Ceiling.ReEx.02.01.floor,SVN,floor,Concrete ceiling with thin insulation (2 cm),tabula_layers,below,1.00,2,2,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+SI.Ceiling.ReEx.05.01.floor,SVN,floor,Concrete ceiling with tick insulation (30 cm),tabula_layers,below,0.13,30,29,-,-,Slab thickness proposed; 58C: insulation moved from above to below
+SE.Wall.ReEx.01.02,SWE,facade,Wall Multi-Family House …1960,proposed,none,0.58,0,0,aac_500,0.166,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed. Brochure: aerated concrete blocks in one example
+SE.Wall.ReEx.02.02,SWE,facade,Wall Multi-Family House 1961- 1975,proposed,external,0.41,0,9,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed; 58C: insulation moved from core to external
+SE.Wall.ReEx.04.02,SWE,facade,Wall Multi-Family House 1986-1995,proposed,external,0.22,0,17,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed; 58C: insulation moved from core to external
+SE.Wall.ReEx.05.02,SWE,facade,Wall Multi-Family House 1996-2005,proposed,external,0.20,0,19,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed; 58C: insulation moved from core to external
+SE.Ceiling.ReEx.01.02,SWE,roof,horizontal wind,proposed,top,0.36,0,10,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed
+SE.Ceiling.ReEx.02.02,SWE,roof,horizontal wind,proposed,top,0.20,0,19,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed
+SE.Ceiling.ReEx.04.02,SWE,roof,horizontal wind,proposed,top,0.15,0,26,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed
+SE.Ceiling.ReEx.05.02,SWE,roof,horizontal wind,proposed,top,0.13,0,30,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed
+SE.Floor.ReEx.01.02,SWE,floor,concrete slab,proposed,below,0.36,0,10,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed. The transmittance of TABULA is that of a floor on the ground
+SE.Floor.ReEx.02.02,SWE,floor,concrete slab,proposed,below,0.28,0,13,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed. The transmittance of TABULA is that of a floor on the ground
+SE.Floor.ReEx.04.02,SWE,floor,concrete slab,proposed,below,0.26,0,14,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed. The transmittance of TABULA is that of a floor on the ground
+SE.Floor.ReEx.05.02,SWE,floor,concrete slab,proposed,below,0.22,0,17,-,-,Average transmittance of the stock in TABULA (BETSI survey); no construction; layers proposed. The transmittance of TABULA is that of a floor on the ground

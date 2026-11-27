@@ -1,0 +1,49 @@
+# 20_Envelope_retrofit_requirements.csv
+# Configuration file: Spanish requirements of the retrofits
+# -------------------------------------------------------------
+# One row per version of the CTE and winter zone: what that version
+# asks of an element of an existing building that is renewed. A
+# retrofit package applies them to its elements: W the windows, W+F
+# the windows and the facade, W+F+R the windows, the facade and the
+# ceiling of the top floor.
+# - version: the version of the CTE the retrofit complies with
+# - zone: the winter zone of the CTE (alpha, A to E)
+# - facade_u_max, roof_u_max: the highest thermal transmittance of
+#   the element after the retrofit, without thermal bridges. The
+#   insulation added is the lowest whole number of centimetres that
+#   does not exceed it; none when the element already complies.
+#   CTE2013 takes the stricter of its table 2.3 and the reference
+#   building (the values of 2006).
+# - window_u_max: the highest thermal transmittance of the new window
+# - window: the window of the catalogue that is fitted: the
+#   double-glazed one with the highest transmittance that does not
+#   exceed window_u_max
+# - window_permeability: the air flow coefficient of the new window
+#   at 100 Pa
+# -------------------------------------------------------------
+version,zone,facade_u_max,roof_u_max,window_u_max,window,window_permeability
+-(text),-(text),W/m2K,W/m2K,W/m2K,-(text),m3/h.m2
+#
+# CTE 2006
+CTE2006,alpha,0.94,0.5,5.2,metal_double_6,50
+CTE2006,A,0.94,0.5,5.2,metal_double_6,50
+CTE2006,B,0.82,0.45,4.4,metal_double_6,50
+CTE2006,C,0.73,0.41,3.45,metal_tb4_double_6,27
+CTE2006,D,0.66,0.38,2.95,metal_tb12_double_12,27
+CTE2006,E,0.57,0.35,2.925,pvc2_double_12,27
+#
+# CTE 2013
+CTE2013,alpha,0.94,0.5,5.2,metal_double_6,50
+CTE2013,A,0.94,0.5,5.2,metal_double_6,50
+CTE2013,B,0.82,0.45,4.2,metal_double_6,50
+CTE2013,C,0.73,0.41,3.1,metal_tb4_double_12,27
+CTE2013,D,0.6,0.38,2.7,pvc2_double_12,27
+CTE2013,E,0.55,0.35,2.5,metal_tb12_lowe_12,27
+#
+# CTE 2019
+CTE2019,alpha,0.8,0.55,3.2,metal_tb4_double_12,27
+CTE2019,A,0.7,0.5,2.7,pvc2_double_12,27
+CTE2019,B,0.56,0.44,2.3,metal_tb12_lowe_12,27
+CTE2019,C,0.49,0.4,2.1,pvc2_lowe_12,9
+CTE2019,D,0.41,0.35,1.8,pvc3_lowe_15,9
+CTE2019,E,0.37,0.33,1.8,pvc3_lowe_15,9

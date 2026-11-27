@@ -1,0 +1,249 @@
+# 25_Envelope_country_levels.csv
+# Configuration file: new-build levels of other countries
+# -------------------------------------------------------------
+# One row per source typology and level. Each level takes the
+# multi-family building of the national typology of TABULA/EPISCOPE
+# whose construction period holds the middle year of its epoch
+# (1920, 1950, 1970, 1993, 2010, 2017 and 2025), or the nearest one:
+# an apartment block (AB) when there is one, otherwise a multi-family
+# house (MFH). Each element takes the construction of that building
+# with the largest area. In the two recent levels (CTE2013 and
+# CTE2019) each element takes the lowest transmittance among the
+# last building of TABULA and the regulation of the period, and the
+# insulation is thickened to reach it. Sweden (and Finland, which
+# takes its typology) takes the values of Norway (TEK17) in the
+# recent levels when they are lower. The insulation is always
+# outside. Ventilation follows the Spanish level of the same epoch.
+# - source: the typology (ISO 3166-1 alpha-3 code of its country;
+#   GRC_B and GRC_C are the climate zones B and C of Greece; ITA_D
+#   and ITA_C are the zones D and C of Italy, equal to ITA (zone E)
+#   except in the recent levels)
+# - level: the level of the catalogue
+# - tabula_building: the code of the building of TABULA
+# - year_from, year_to: its construction period; - when open
+# - facade_set, roof_set, floor_garage_set: the layer set of each
+#   element (24_Envelope_country_layers.csv). The roof is applied to
+#   the ceiling of the top floor and the floor to the floor over the
+#   garage.
+# - facade_insulation, roof_insulation, floor_garage_insulation: the
+#   thickness of the adjustable insulation layer of the set, in whole
+#   centimetres; 0 when it has none
+# - facade_u_target, roof_u_target, floor_u_target: the transmittance
+#   that the layers must not exceed: that of the construction in
+#   TABULA, or the value of the recent level. The Czech sandwich
+#   panels, whose transmittance in TABULA already counts their
+#   thermal bridges, take it less 0.25.
+# - facade_bridge: the increase of the transmittance of the facade
+#   for its thermal bridges, as in the Spanish levels
+# - facade_finish: render_old (uninsulated facade) or etics_render
+#   (render of an external insulation system)
+# - tabula_window: the window of TABULA
+# - window_u: its thermal transmittance; in the recent levels, the
+#   value of the level when it is lower
+# - g_glass: the solar factor of its glazing at normal incidence
+# - shgc: its solar heat gain coefficient: 0.8 * g_glass + 0.03 (20 %
+#   of frame, as in the Spanish catalogue), which the model takes
+# - opaque_permeability, window_permeability: the air flow
+#   coefficients at 100 Pa of the epoch (those of the cold Spanish
+#   zones), from which the infiltration is computed (DB-HE, annex H)
+# -------------------------------------------------------------
+source,level,tabula_building,year_from,year_to,facade_set,facade_insulation,facade_u_target,facade_bridge,facade_finish,roof_set,roof_insulation,roof_u_target,floor_garage_set,floor_garage_insulation,floor_u_target,tabula_window,window_u,g_glass,shgc,opaque_permeability,window_permeability
+-(text),-(text),-(text),year,year,-(text),cm,W/m2K,W/m2K,-(text),-(text),cm,W/m2K,-(text),cm,W/m2K,-(text),W/m2K,-,-,m3/h.m2,m3/h.m2
+#
+# Typology AUT
+AUT,PRE1940,AT.N.AB.02.Gen.ReEx,1919,1944,AT.Wall.ReEx.02.01,0,1.90,0.2,render_old,AT.Ceiling.ReEx.02.01,0,1.05,AT.Floor.ReEx.02.01,0,0.90,AT.Window.ReEx.02.02,2.20,0.65,0.55,29,100
+AUT,1940_1959,AT.N.AB.03.Gen.ReEx,1945,1960,AT.Wall.ReEx.03.02,0,1.40,0.25,render_old,AT.Ceiling.ReEx.03.02,0,1.70,AT.Floor.ReEx.03.01,2,1.00,AT.Window.ReEx.03.01,2.30,0.65,0.55,29,100
+AUT,1960_1979,AT.N.AB.04.Gen.ReEx,1961,1980,AT.Wall.ReEx.04.01,3,1.10,0.25,etics_render,AT.Ceiling.ReEx.04.01,4,0.90,AT.Floor.ReEx.04.01,4,0.80,AT.Window.ReEx.04.02,2.60,0.65,0.55,29,100
+AUT,NBE79,AT.N.AB.06.Gen.ReEx,1991,2000,AT.Wall.ReEx.06.02,10,0.35,0.25,etics_render,AT.Ceiling.ReEx.06.02,19,0.20,AT.Floor.ReEx.06.01,8,0.40,AT.Window.ReEx.06.01,1.40,0.65,0.55,29,50
+AUT,CTE2006,AT.N.AB.07.Gen.ReEx,2001,2010,AT.Wall.ReEx.07.01,14,0.27,0.25,etics_render,AT.Ceiling.ReEx.07.01,19,0.20,AT.Floor.ReEx.07.01,8,0.40,AT.Window.ReEx.07.01,1.40,0.65,0.55,29,27
+AUT,CTE2013,AT.N.AB.08.Gen.ReEx,2011,-,AT.Wall.ReEx.08.04,9,0.35,0.25,etics_render,AT.Ceiling.ReEx.07.01,19,0.20,AT.Floor.ReEx.07.01,12,0.30,AT.Window.ReEx.07.01,1.40,0.65,0.55,29,27
+AUT,CTE2019,AT.N.AB.08.Gen.ReEx,2011,-,AT.Wall.ReEx.08.04,9,0.35,0.05,etics_render,AT.Ceiling.ReEx.07.01,19,0.20,AT.Floor.ReEx.07.01,12,0.30,AT.Window.ReEx.07.01,1.40,0.65,0.55,16,9
+#
+# Typology BEL
+BEL,PRE1940,BE.N.MFH.01.Gen.ReEx,-,1945,BE.Wall.ReEx.01.02,0,2.20,0.2,render_old,BE.Roof.ReEx.01.03,0,3.50,BE.Floor.ReEx.01.02,0,0.85,BE.Window.ReEx.01.01,5.00,0.87,0.73,29,100
+BEL,1940_1959,BE.N.AB.02.Gen.ReEx,1946,1970,BE.Wall.ReEx.01.03,0,1.70,0.25,render_old,BE.Roof.ReEx.01.03,0,3.50,BE.Floor.ReEx.02.01,0,0.85,BE.Window.ReEx.01.01,5.00,0.87,0.73,29,100
+BEL,1960_1979,BE.N.AB.02.Gen.ReEx,1946,1970,BE.Wall.ReEx.01.03,0,1.70,0.3,render_old,BE.Roof.ReEx.01.03,0,3.50,BE.Floor.ReEx.02.01,0,0.85,BE.Window.ReEx.01.01,5.00,0.87,0.73,29,100
+BEL,NBE79,BE.N.AB.04.Gen.ReEx,1991,2005,BE.Wall.ReEx.04.02,4,0.60,0.25,etics_render,BE.Roof.ReEx.04.04,8,0.45,BE.Floor.ReEx.04.01,4,0.70,BE.Window.ReEx.03.04,3.50,0.75,0.63,29,50
+BEL,CTE2006,BE.N.AB.05.Gen.ReEx,2006,2011,BE.Wall.ReEx.05.01,8,0.40,0.25,etics_render,BE.Roof.ReEx.05.04,13,0.30,BE.Floor.ReEx.04.02,5,0.60,BE.Window.ReEx.04.02,2.00,0.60,0.51,29,27
+BEL,CTE2013,BE.N.AB.06.Gen.ReEx,2012,-,BE.Wall.ReEx.06.01,15,0.23,0.25,etics_render,BE.Roof.ReEx.06.02,13,0.21,BE.Floor.ReEx.06.01,12,0.22,BE.Window.ReEx.04.03,1.50,0.60,0.51,29,27
+BEL,CTE2019,BE.N.AB.06.Gen.ReEx,2012,-,BE.Wall.ReEx.06.01,15,0.23,0.05,etics_render,BE.Roof.ReEx.06.02,13,0.21,BE.Floor.ReEx.06.01,12,0.22,BE.Window.ReEx.04.03,1.50,0.60,0.51,16,9
+#
+# Typology BGR
+BGR,PRE1940,BG.N.MFH.02.Gen.ReEx,1919,1929,BG.Wall.ReEx.01.03,0,1.40,0.2,render_old,BG.Ceiling.ReEx.01.01,0,1.97,BG.Floor.ReEx.01.02,0,0.32,BG.Window.ReEx.01.01,5.88,0.85,0.71,29,100
+BGR,1940_1959,BG.N.AB.03.Gen.ReEx,1930,1959,BG.Wall.ReEx.02.03,0,1.39,0.25,render_old,BG.Ceiling.ReEx.03.01,0,2.10,BG.Ceiling.ReEx.03.01.floor,0,2.10,BG.Window.ReEx.02.01,2.32,0.75,0.63,29,100
+BGR,1960_1979,BG.N.AB.04.Gen.ReEx,1960,1998,BG.Wall.ReEx.04.01,0,0.93,0.3,render_old,BG.Roof.ReEx.04.01,0,0.59,BG.Ceiling.ReEx.03.01.floor,0,2.10,BG.Window.ReEx.05.04,2.60,0.75,0.63,29,100
+BGR,NBE79,BG.N.AB.04.Gen.ReEx,1960,1998,BG.Wall.ReEx.04.01,0,0.93,0.25,render_old,BG.Roof.ReEx.04.01,0,0.59,BG.Ceiling.ReEx.03.01.floor,0,2.10,BG.Window.ReEx.05.04,2.60,0.75,0.63,29,50
+BGR,CTE2006,BG.N.AB.06.Gen.ReEx,2009,-,BG.Wall.ReEx.06.02,9,0.34,0.25,etics_render,BG.Roof.ReEx.05.02,22,0.18,BG.Ceiling.ReEx.06.01.floor,5,0.61,BG.Window.ReEx.06.01,1.00,0.70,0.59,29,27
+BGR,CTE2013,BG.N.AB.06.Gen.ReEx,2009,-,BG.Wall.ReEx.06.02,12,0.28,0.25,etics_render,BG.Roof.ReEx.05.02,22,0.18,BG.Ceiling.ReEx.06.01.floor,6,0.50,BG.Window.ReEx.06.01,1.00,0.70,0.59,29,27
+BGR,CTE2019,BG.N.AB.06.Gen.ReEx,2009,-,BG.Wall.ReEx.06.02,13,0.26,0.05,etics_render,BG.Roof.ReEx.05.02,22,0.18,BG.Ceiling.ReEx.06.01.floor,6,0.50,BG.Window.ReEx.06.01,1.00,0.70,0.59,16,9
+#
+# Typology CYP
+CYP,PRE1940,CY.N.MFH.01.Gen.ReEx,-,1980,CY.Wall.ReEx.01.01,0,1.39,0.2,render_old,CY.Roof.ReEx.01.01,0,3.42,CY.Floor.ReEx.01.06,0,2.94,CY.Window.ReEx.01.02,6.10,0.58,0.49,29,100
+CYP,1940_1959,CY.N.MFH.01.Gen.ReEx,-,1980,CY.Wall.ReEx.01.01,0,1.39,0.25,render_old,CY.Roof.ReEx.01.01,0,3.42,CY.Floor.ReEx.01.06,0,2.94,CY.Window.ReEx.01.02,6.10,0.58,0.49,29,100
+CYP,1960_1979,CY.N.MFH.01.Gen.ReEx,-,1980,CY.Wall.ReEx.01.01,0,1.39,0.3,render_old,CY.Roof.ReEx.01.01,0,3.42,CY.Floor.ReEx.01.06,0,2.94,CY.Window.ReEx.01.02,6.10,0.58,0.49,29,100
+CYP,NBE79,CY.N.MFH.02.Gen.ReEx,1981,2006,CY.Wall.ReEx.01.01,0,1.39,0.25,render_old,CY.Roof.ReEx.01.01,0,3.42,CY.Floor.ReEx.01.06,0,2.94,CY.Window.ReEx.01.02,6.10,0.58,0.49,29,50
+CYP,CTE2006,CY.N.MFH.03.Gen.ReEx,2007,2013,CY.Wall.ReEx.03.05,3,0.82,0.25,etics_render,CY.Roof.ReEx.03.07,4,0.77,CY.Floor.ReEx.03.04,4,0.77,CY.Window.ReEx.03.06,3.20,0.51,0.44,29,27
+CYP,CTE2013,CY.N.MFH.04.Gen.ReEx,2014,-,CY.Wall.ReAv.04.09,8,0.40,0.25,etics_render,CY.Roof.ReAv.01.01,8,0.40,CY.Floor.ReAv.01.01,8,0.40,CY.Window.ReEx.03.06,2.90,0.51,0.44,29,27
+CYP,CTE2019,CY.N.MFH.04.Gen.ReEx,2014,-,CY.Wall.ReAv.04.09,8,0.40,0.05,etics_render,CY.Roof.ReAv.01.01,8,0.40,CY.Floor.ReAv.01.01,8,0.40,CY.Window.ReEx.03.06,2.25,0.51,0.44,16,9
+#
+# Typology CZE
+CZE,PRE1940,CZ.N.AB.01.Gen.ReEx,-,1920,CZ.Wall.ReEx.01.02,0,1.36,0.2,render_old,CZ.Ceiling.ReEx.01.01,0,1.20,CZ.Floor.ReEx.01.02,0,0.80,CZ.Window.ReEx.01.01,2.70,0.75,0.63,29,100
+CZE,1940_1959,CZ.N.AB.03.Gen.ReEx,1946,1960,CZ.Wall.ReEx.03.01,0,1.43,0.25,render_old,CZ.Ceiling.ReEx.03.01,0,1.30,CZ.Floor.ReEx.03.03,1,1.50,CZ.Window.ReEx.03.01,2.80,0.75,0.63,29,100
+CZE,1960_1979,CZ.N.AB.04.Gen.ReEx,1961,1980,CZ.Wall.ReEx.04.07,4,0.83,0.25,etics_render,CZ.Roof.ReEx.04.02,6,0.58,CZ.Floor.ReEx.04.05,1,1.50,CZ.Window.ReEx.04.01,2.80,0.75,0.63,29,100
+CZE,NBE79,CZ.N.AB.05.Gen.ReEx,1981,1994,CZ.Wall.ReEx.05.02,6,0.62,0.25,etics_render,CZ.Roof.ReEx.05.01,11,0.35,CZ.Floor.ReEx.05.03,2,1.28,CZ.Window.ReEx.05.05,2.80,0.75,0.63,29,50
+CZE,CTE2006,CZ.N.AB.06.Gen.ReEx,1995,2010,CZ.Wall.ReEx.06.01,10,0.33,0.25,etics_render,CZ.Roof.ReEx.06.02,12,0.32,CZ.Floor.ReEx.06.01,7,0.45,CZ.Window.ReEx.06.01,1.40,0.50,0.43,29,27
+CZE,CTE2013,CZ.N.MFH.07.Gen.ReEx,2011,-,CZ.Wall.ReEx.07.01+ins,1,0.24,0.25,etics_render,CZ.Roof.ReEx.07.01,19,0.20,CZ.Floor.ReEx.07.02,9,0.40,CZ.Window.ReEx.07.01,1.20,0.65,0.55,29,27
+CZE,CTE2019,CZ.N.MFH.07.Gen.ReEx,2011,-,CZ.Wall.ReEx.07.01+ins,4,0.21,0.05,etics_render,CZ.Roof.ReEx.07.01,19,0.20,CZ.Floor.ReEx.07.02,9,0.40,CZ.Window.ReEx.07.01,1.05,0.65,0.55,16,9
+#
+# Typology DEU
+DEU,PRE1940,DE.N.AB.03.Gen.ReEx,1919,1948,DE.Wall.ReEx.03.02,0,1.40,0.2,render_old,DE.Ceiling.ReEx.03.01,0,0.80,DE.Floor.ReEx.03.03,0,1.00,DE.Window.ReEx.06.03,3.00,0.75,0.63,29,100
+DEU,1940_1959,DE.N.AB.04.Gen.ReEx,1949,1957,DE.Wall.ReEx.04.01,0,1.20,0.25,render_old,DE.Ceiling.ReEx.04.02,2,1.60,DE.Floor.ReEx.04.02,0,2.10,DE.Window.ReEx.06.03,3.00,0.75,0.63,29,100
+DEU,1960_1979,DE.N.AB.06.Gen.ReEx,1969,1978,DE.Wall.ReEx.06.02,3,1.10,0.25,etics_render,DE.Ceiling.ReEx.06.01,6,0.60,DE.Floor.ReEx.06.01,3,1.00,DE.Window.ReEx.06.03,3.00,0.75,0.63,29,100
+DEU,NBE79,DE.N.MFH.08.Gen.ReEx,1984,1994,DE.Wall.ReEx.08.01,0,0.60,0.25,render_old,DE.Ceiling.ReEx.08.01,9,0.40,DE.Floor.ReEx.08.01,5,0.60,DE.Window.ReEx.06.03,3.00,0.75,0.63,29,50
+DEU,CTE2006,DE.N.MFH.11.Gen.ReEx,2010,2015,DE.Wall.ReEx.11.01,12,0.28,0.25,etics_render,DE.Roof.ReEx.11.04,19,0.20,DE.Floor.ReEx.11.01,10,0.35,DE.Window.ReEx.11.01,1.30,0.60,0.51,29,27
+DEU,CTE2013,DE.N.MFH.12.Gen.ReEx,2016,-,DE.Wall.ReEx.11.01,12,0.28,0.25,etics_render,DE.Roof.ReEx.11.04,19,0.20,DE.Floor.ReEx.11.01,10,0.35,DE.Window.ReEx.11.01,1.30,0.60,0.51,29,27
+DEU,CTE2019,DE.N.MFH.12.Gen.ReEx,2016,-,DE.Wall.ReEx.11.01,12,0.28,0.05,etics_render,DE.Roof.ReEx.11.04,19,0.20,DE.Floor.ReEx.11.01,10,0.35,DE.Window.ReEx.11.01,1.30,0.60,0.51,16,9
+#
+# Typology DNK
+DNK,PRE1940,DK.N.AB.02.Gen.ReEx,1851,1930,DK.Wall.ReEx.01.13,6,0.62,0.25,etics_render,DK.Ceiling.ReEx.01.04,9,0.38,DK.Floor.ReEx.01.02,6,0.52,DK.Window.ReEx.05.32,2.70,0.76,0.64,29,100
+DNK,1940_1959,DK.N.AB.03.Gen.ReEx,1931,1950,DK.Wall.ReEx.01.07,0,1.20,0.25,render_old,DK.Ceiling.ReEx.01.01,0,1.90,DK.Floor.ReEx.01.01,0,1.90,DK.Window.ReEx.05.22,2.80,0.76,0.64,29,100
+DNK,1960_1979,DK.N.AB.05.Gen.ReEx,1961,1972,DK.Wall.ReEx.02.16,4,0.46,0.25,etics_render,DK.Ceiling.ReEx.01.14,11,0.33,DK.Floor.ReEx.01.15,0,1.40,DK.Window.ReEx.05.32,2.70,0.76,0.64,29,100
+DNK,NBE79,DK.N.AB.07.Gen.ReEx,1979,1998,DK.Wall.ReEx.02.24,11,0.34,0.25,etics_render,DK.Ceiling.ReEx.01.16,20,0.19,DK.Floor.ReEx.01.19,19,0.19,DK.Window.ReEx.05.32,2.70,0.76,0.64,29,50
+DNK,CTE2006,DK.N.AB.09.Gen.ReEx,2007,2010,DK.Wall.ReEx.02.26,16,0.24,0.25,etics_render,DK.Ceiling.ReEx.01.16,20,0.19,DK.Floor.ReEx.01.30,26,0.14,DK.Window.ReEx.07.33,1.60,0.63,0.53,29,27
+DNK,CTE2013,DK.N.AB.10.Gen.ReEx,2011,-,DK.Wall.ReEx.10.07,19,0.18,0.25,etics_render,DK.Ceiling.ReEx.10.07,39,0.10,DK.Floor.ReEx.10.07,26,0.14,DK.Window.ReEx.10.07,1.05,0.35,0.31,29,27
+DNK,CTE2019,DK.N.AB.10.Gen.ReEx,2011,-,DK.Wall.ReEx.10.07,19,0.18,0.05,etics_render,DK.Ceiling.ReEx.10.07,39,0.10,DK.Floor.ReEx.10.07,26,0.14,DK.Window.ReEx.10.07,1.05,0.35,0.31,16,9
+#
+# Typology FRA
+FRA,PRE1940,FR.N.AB.02.Gen.ReEx,1915,1948,FR.Wall.ReEx.01.04,0,2.50,0.2,render_old,FR.Roof.ReEx.02.03,0,3.20,FR.Floor.ReEx.01.05,0,2.90,FR.Window.ReEx.05.01,2.80,0.75,0.63,29,100
+FRA,1940_1959,FR.N.AB.03.Gen.ReEx,1949,1967,FR.Wall.ReEx.02.06,0,3.00,0.25,render_old,FR.Roof.ReEx.02.03,0,3.20,FR.Floor.ReEx.02.04,0,2.50,FR.Window.ReEx.06.01,2.60,0.76,0.64,29,100
+FRA,1960_1979,FR.N.AB.04.Gen.ReEx,1968,1974,FR.Wall.ReEx.04.01,4,0.78,0.25,etics_render,FR.Roof.ReEx.02.03,0,3.20,FR.Floor.ReEx.02.04,0,2.50,FR.Window.ReEx.06.01,2.60,0.76,0.64,29,100
+FRA,NBE79,FR.N.AB.07.Gen.ReEx,1990,1999,FR.Wall.ReEx.07.01,10,0.36,0.25,etics_render,FR.Roof.ReEx.07.01,8,0.43,FR.Floor.ReEx.07.01,8,0.42,FR.Window.ReEx.06.02,3.30,0.76,0.64,29,50
+FRA,CTE2006,FR.N.AB.09.Gen.ReEx,2006,2012,FR.Wall.ReEx.09.01,13,0.29,0.25,etics_render,FR.Roof.ReEx.09.01,10,0.28,FR.Floor.ReEx.09.03,19,0.20,FR.Window.ReEx.08.01,1.60,0.63,0.53,29,27
+FRA,CTE2013,FR.N.AB.10.Gen.ReEx,2013,-,FR.Wall.ReEx.10.06,16,0.24,0.25,etics_render,FR.Roof.ReEx.10.01,23,0.12,FR.Floor.ReEx.09.04,12,0.27,FR.Window.ReEx.09.01,1.40,0.63,0.53,29,27
+FRA,CTE2019,FR.N.AB.10.Gen.ReEx,2013,-,FR.Wall.ReEx.10.06,16,0.24,0.05,etics_render,FR.Roof.ReEx.10.01,23,0.12,FR.Floor.ReEx.09.04,12,0.27,FR.Window.ReEx.09.01,1.40,0.63,0.53,16,9
+#
+# Typology GBR
+GBR,PRE1940,GB.ENG.MFH.02.Gen.ReEx,1919,1944,GB.Wall.ReEx.01.02,0,2.10,0.2,render_old,GB.Roof.ReEx.01.01,1,2.30,GB.Floor.ReEx.01.03,0,0.45,GB.Window.ReEx.01.01,4.80,0.85,0.71,29,100
+GBR,1940_1959,GB.ENG.AB.03.Gen.ReEx,1945,1964,GB.Wall.ReEx.01.02,0,2.10,0.25,render_old,GB.Roof.ReEx.01.02,0,2.30,GB.Floor.ReEx.01.03,0,0.45,GB.Window.ReEx.01.01,4.80,0.85,0.71,29,100
+GBR,1960_1979,GB.ENG.AB.04.Gen.ReEx,1965,1980,GB.Wall.ReEx.04.01,0,1.60,0.3,render_old,GB.Roof.ReEx.04.04,2,1.50,GB.Floor.ReEx.01.03,0,0.45,GB.Window.ReEx.04.02,3.10,0.76,0.64,29,100
+GBR,NBE79,GB.ENG.MFH.06.Gen.ReEx,1991,2003,GB.Wall.ReEx.04.01,0,1.60,0.25,render_old,GB.Roof.ReEx.06.07,11,0.35,GB.Floor.ReEx.06.04,0,0.45,GB.Window.ReEx.04.02,3.10,0.76,0.64,29,50
+GBR,CTE2006,GB.ENG.MFH.08.Gen.ReEx,2010,-,GB.Wall.ReEx.07.04,11,0.28,0.25,etics_render,GB.Roof.ReEx.08.11,24,0.16,GB.Floor.ReEx.07.06,16,0.22,GB.Window.ReEx.07.03,1.85,0.72,0.61,29,27
+GBR,CTE2013,GB.ENG.MFH.08.Gen.ReEx,2010,-,GB.Wall.ReEx.07.04,19,0.18,0.25,etics_render,GB.Roof.ReEx.08.11,30,0.13,GB.Floor.ReEx.07.06,29,0.13,GB.Window.ReEx.07.03,1.40,0.72,0.61,29,27
+GBR,CTE2019,GB.ENG.MFH.08.Gen.ReEx,2010,-,GB.Wall.ReEx.07.04,19,0.18,0.05,etics_render,GB.Roof.ReEx.08.11,36,0.11,GB.Floor.ReEx.07.06,29,0.13,GB.Window.ReEx.07.03,1.20,0.72,0.61,16,9
+#
+# Typology GRC_B
+GRC_B,PRE1940,GR.ZoneB.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.06,0,2.20,0.2,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_B,1940_1959,GR.ZoneB.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.06,0,2.20,0.25,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_B,1960_1979,GR.ZoneB.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.06,0,2.20,0.3,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_B,NBE79,GR.ZoneB.MFH.02.Gen.ReEx,1981,2000,GR.Wall.ReEx.01.06,0,2.20,0.25,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.01,0,2.75,GR.Window.ReEx.01.01,6.10,0.58,0.49,29,50
+GRC_B,CTE2006,GR.ZoneB.MFH.03.Gen.ReEx,2001,2010,GR.Wall.ReEx.03.01,4,0.70,0.25,etics_render,GR.Roof.ReEx.03.01,6,0.50,GR.Floor.ReEx.03.01,6,0.50,GR.Window.ReEx.02.07,4.10,0.51,0.44,29,27
+GRC_B,CTE2013,GR.ZoneB.MFH.04.Gen.ReEx,2011,-,GR.Wall.ReEx.04.03,7,0.45,0.25,etics_render,GR.Roof.ReEx.04.03,7,0.45,GR.Floor.ReEx.04.04,3,0.90,GR.Window.ReEx.04.02,3.00,0.55,0.47,29,27
+GRC_B,CTE2019,GR.ZoneB.MFH.04.Gen.ReEx,2011,-,GR.Wall.ReEx.04.03,7,0.45,0.05,etics_render,GR.Roof.ReEx.04.03,8,0.40,GR.Floor.ReEx.04.04,3,0.80,GR.Window.ReEx.04.02,2.60,0.55,0.47,16,9
+#
+# Typology GRC_C
+GRC_C,PRE1940,GR.ZoneC.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.10,0,2.20,0.2,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_C,1940_1959,GR.ZoneC.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.10,0,2.20,0.25,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_C,1960_1979,GR.ZoneC.MFH.01.Gen.ReEx,-,1980,GR.Wall.ReEx.01.10,0,2.20,0.3,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.03,0,3.10,GR.Window.ReEx.01.02,4.70,0.58,0.49,29,100
+GRC_C,NBE79,GR.ZoneC.MFH.02.Gen.ReEx,1981,2000,GR.Wall.ReEx.01.13,0,2.51,0.25,render_old,GR.Roof.ReEx.01.01,0,3.05,GR.Floor.ReEx.01.01,0,2.75,GR.Window.ReEx.01.01,6.10,0.58,0.49,29,50
+GRC_C,CTE2006,GR.ZoneC.MFH.03.Gen.ReEx,2001,2010,GR.Wall.ReEx.03.01,4,0.70,0.25,etics_render,GR.Roof.ReEx.03.01,6,0.50,GR.Floor.ReEx.03.01,6,0.50,GR.Window.ReEx.02.07,4.10,0.51,0.44,29,27
+GRC_C,CTE2013,GR.ZoneC.MFH.04.Gen.ReEx,2011,-,GR.Wall.ReEx.04.03,7,0.45,0.25,etics_render,GR.Roof.ReEx.04.04,8,0.40,GR.Floor.ReEx.04.04,3,0.75,GR.Window.ReEx.04.03,2.80,0.55,0.47,29,27
+GRC_C,CTE2019,GR.ZoneC.MFH.04.Gen.ReEx,2011,-,GR.Wall.ReEx.04.03,8,0.40,0.05,etics_render,GR.Roof.ReEx.04.04,9,0.35,GR.Floor.ReEx.04.04,4,0.65,GR.Window.ReEx.04.03,2.40,0.55,0.47,16,9
+#
+# Typology HUN
+HUN,PRE1940,HU.N.MFH.01.Gen.ReEx,-,1944,HU.Wall.ReEx.01.02,0,1.10,0.2,render_old,HU.Ceiling.ReEx.01.02,0,0.64,HU.Floor.ReEx.01.02,0,0.97,HU.Window.ReEx.01.01,3.50,0.75,0.63,29,100
+HUN,1940_1959,HU.N.MFH.02.Gen.ReEx,1945,1979,HU.Wall.ReEx.03.01,0,1.37,0.25,render_old,HU.Ceiling.ReEx.02.02,0,1.13,HU.Floor.ReEx.02.03,3,0.88,HU.Window.ReEx.02.01,2.50,0.75,0.63,29,100
+HUN,1960_1979,HU.N.MFH.02.Gen.ReEx,1945,1979,HU.Wall.ReEx.03.01,0,1.37,0.3,render_old,HU.Ceiling.ReEx.02.02,0,1.13,HU.Floor.ReEx.02.03,3,0.88,HU.Window.ReEx.02.01,2.50,0.75,0.63,29,100
+HUN,NBE79,HU.N.MFH.04.Gen.ReEx,1990,2005,HU.Wall.ReEx.04.01,0,0.49,0.25,render_old,HU.Ceiling.ReEx.04.01,11,0.35,HU.Floor.ReEx.04.01,5,0.42,HU.Window.ReEx.04.01,2.00,0.65,0.55,29,50
+HUN,CTE2006,HU.N.AB.05.Gen.ReEx,2006,-,HU.Wall.ReEx.05.02,13,0.22,0.25,etics_render,HU.Roof.ReEx.04.01,15,0.25,HU.Floor.ReEx.05.02,10,0.24,HU.Window.ReEx.05.01,1.50,0.65,0.55,29,27
+HUN,CTE2013,HU.N.AB.05.Gen.ReEx,2006,-,HU.Wall.ReEx.05.02,13,0.22,0.25,etics_render,HU.Roof.ReEx.04.01,15,0.25,HU.Floor.ReEx.05.02,10,0.24,HU.Window.ReEx.05.01,1.50,0.65,0.55,29,27
+HUN,CTE2019,HU.N.AB.05.Gen.ReEx,2006,-,HU.Wall.ReEx.05.02,13,0.22,0.05,etics_render,HU.Roof.ReEx.04.01,23,0.17,HU.Floor.ReEx.05.02,10,0.24,HU.Window.ReEx.05.01,1.15,0.65,0.55,16,9
+#
+# Typology IRL
+IRL,PRE1940,IE.N.AB.04.Gen.ReEx,1950,1966,IE.Wall.ReEx.01.04,0,1.78,0.2,render_old,IE.Roof.ReEx.01.03,0,2.30,IE.Floor.ReEx.01.01,0,1.08,IE.Window.ReEx.01.01,5.70,0.87,0.73,29,100
+IRL,1940_1959,IE.N.AB.04.Gen.ReEx,1950,1966,IE.Wall.ReEx.01.04,0,1.78,0.25,render_old,IE.Roof.ReEx.01.03,0,2.30,IE.Floor.ReEx.01.01,0,1.08,IE.Window.ReEx.01.01,5.70,0.87,0.73,29,100
+IRL,1960_1979,IE.N.AB.04.Gen.ReEx,1950,1966,IE.Wall.ReEx.01.04,0,1.78,0.3,render_old,IE.Roof.ReEx.01.03,0,2.30,IE.Floor.ReEx.01.01,0,1.08,IE.Window.ReEx.01.01,5.70,0.87,0.73,29,100
+IRL,NBE79,IE.N.AB.07.Gen.ReEx,1983,1993,IE.Wall.ReEx.07.01,5,0.60,0.25,etics_render,IE.Roof.ReEx.06.03,9,0.40,IE.Floor.ReEx.06.02,0,1.22,IE.Window.ReEx.01.02,4.80,0.85,0.71,29,50
+IRL,CTE2006,IE.N.AB.09.Gen.ReEx,2005,2010,IE.Wall.ReEx.09.03,14,0.27,0.25,etics_render,IE.Roof.ReEx.09.03,17,0.22,IE.Floor.ReEx.09.01,6,0.50,IE.Window.ReEx.09.01,2.00,0.72,0.61,29,27
+IRL,CTE2013,IE.N.AB.10.Gen.ReEx,2011,-,IE.Wall.ReEx.10.01,18,0.21,0.25,etics_render,IE.Roof.ReEx.10.02,24,0.16,IE.Floor.ReEx.10.01,17,0.21,IE.Window.ReEx.10.01,1.60,0.63,0.53,29,27
+IRL,CTE2019,IE.N.AB.10.Gen.ReEx,2011,-,IE.Wall.ReEx.10.01,21,0.18,0.05,etics_render,IE.Roof.ReEx.10.02,24,0.16,IE.Floor.ReEx.10.01,20,0.18,IE.Window.ReEx.10.01,1.40,0.63,0.53,16,9
+#
+# Typology ITA
+ITA,PRE1940,IT.MidClim.AB.02.Gen.ReEx,1901,1920,IT.Wall.ReEx.01.06,0,1.48,0.2,render_old,IT.Ceiling.ReEx.01.04,0,2.60,IT.Floor.ReEx.01.03,0,1.87,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA,1940_1959,IT.MidClim.AB.04.Gen.ReEx,1946,1960,IT.Wall.ReEx.03.01,0,1.15,0.25,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA,1960_1979,IT.MidClim.AB.05.Gen.ReEx,1961,1975,IT.Wall.ReEx.03.02,0,1.10,0.3,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA,NBE79,IT.MidClim.AB.07.Gen.ReEx,1991,2005,IT.Wall.ReEx.07.03,4,0.59,0.25,etics_render,IT.Ceiling.ReEx.07.01,4,0.69,IT.Floor.ReEx.07.01,3,0.77,IT.Window.ReEx.07.01,3.40,0.75,0.63,29,50
+ITA,CTE2006,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.25,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.33,IT.Window.ReEx.07.02,2.20,0.67,0.57,29,27
+ITA,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,8,0.30,0.25,etics_render,IT.Ceiling.ReEx.08.01,15,0.25,IT.Floor.ReEx.08.01,11,0.30,IT.Window.ReEx.07.02,1.80,0.67,0.57,29,27
+ITA,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,10,0.26,0.05,etics_render,IT.Ceiling.ReEx.08.01,17,0.22,IT.Floor.ReEx.08.01,13,0.26,IT.Window.ReEx.07.02,1.40,0.67,0.57,16,9
+#
+# Typology NLD
+NLD,PRE1940,NL.N.AB.01.Gen.ReEx,-,1964,NL.Wall.ReEx.01.02,0,1.61,0.2,render_old,NL.Roof.ReEx.01.12,0,1.54,NL.Floor.ReEx.01.02,0,1.72,NL.Window.ReEx.01.02,2.90,0.70,0.59,29,100
+NLD,1940_1959,NL.N.AB.01.Gen.ReEx,-,1964,NL.Wall.ReEx.01.02,0,1.61,0.25,render_old,NL.Roof.ReEx.01.12,0,1.54,NL.Floor.ReEx.01.02,0,1.72,NL.Window.ReEx.01.02,2.90,0.70,0.59,29,100
+NLD,1960_1979,NL.N.AB.02.Gen.ReEx,1965,1974,NL.Wall.ReEx.02.01,0,1.45,0.3,render_old,NL.Roof.ReEx.02.11,4,0.89,NL.Floor.ReEx.02.01,0,2.33,NL.Window.ReEx.01.02,2.90,0.70,0.59,29,100
+NLD,NBE79,NL.N.AB.04.Gen.ReEx,1992,2005,NL.Wall.ReEx.04.01,9,0.36,0.25,etics_render,NL.Roof.ReEx.04.11,10,0.36,NL.Floor.ReEx.04.01,9,0.36,NL.Window.ReEx.01.03,1.80,0.60,0.51,29,50
+NLD,CTE2006,NL.N.AB.05.Gen.ReEx,2006,2014,NL.Wall.ReEx.05.01,13,0.27,0.25,etics_render,NL.Roof.ReEx.05.11,16,0.23,NL.Floor.ReEx.05.01,13,0.27,NL.Window.ReEx.01.03,1.80,0.60,0.51,29,27
+NLD,CTE2013,NL.N.AB.06.Gen.ReEx,2015,-,NL.Wall.ReEx.06.01,17,0.21,0.25,etics_render,NL.Roof.ReEx.06.11,24,0.16,NL.Floor.ReEx.06.01,13,0.26,NL.Window.ReEx.01.03,1.65,0.60,0.51,29,27
+NLD,CTE2019,NL.N.AB.06.Gen.ReEx,2015,-,NL.Wall.ReEx.06.01,17,0.21,0.05,etics_render,NL.Roof.ReEx.06.11,24,0.16,NL.Floor.ReEx.06.01,14,0.25,NL.Window.ReEx.01.03,1.65,0.60,0.51,16,9
+#
+# Typology NOR
+NOR,PRE1940,NO.N.AB.01.Gen.ReEx,-,1955,NO.Wall.ReEx.01.53,0,0.76,0.2,render_old,NO.Roof.ReEx.05.02,13,0.28,NO.Floor.ReEx.02.06,0,0.90,NO.Window.ReEx.04.03,2.20,0.76,0.64,29,100
+NOR,1940_1959,NO.N.AB.01.Gen.ReEx,-,1955,NO.Wall.ReEx.01.53,0,0.76,0.25,render_old,NO.Roof.ReEx.05.02,13,0.28,NO.Floor.ReEx.02.06,0,0.90,NO.Window.ReEx.04.03,2.20,0.76,0.64,29,100
+NOR,1960_1979,NO.N.AB.02.Gen.ReEx,1956,1970,NO.Wall.ReEx.01.26,0,1.11,0.3,render_old,NO.Roof.ReEx.01.09,12,0.31,NO.Floor.ReEx.01.04,0,2.38,NO.Window.ReEx.01.03,2.50,0.76,0.64,29,100
+NOR,NBE79,NO.N.AB.05.Gen.ReEx,1991,2000,NO.Wall.ReAv.05.300,13,0.29,0.25,etics_render,NO.Roof.ReAv.05.300,19,0.20,NO.Floor.ReAv.05.300,13,0.27,NO.Window.ReAv.05.10,2.40,0.76,0.64,29,50
+NOR,CTE2006,NO.N.AB.06.Gen.ReEx,2001,2010,NO.Wall.ReEx.06.03,32,0.12,0.25,etics_render,NO.Roof.ReEx.01.14,49,0.08,NO.Floor.ReEx.06.01,34,0.11,NO.Window.ReAv.07.11,0.80,0.50,0.43,29,27
+NOR,CTE2013,NO.N.AB.07.Gen.ReEx,2011,-,NO.Wall.ReAv.07.300,21,0.18,0.25,etics_render,NO.Roof.ReAv.07.300,30,0.13,NO.Floor.ReAv.07.300,38,0.10,NO.Window.ReAv.07.10,0.80,0.54,0.46,29,27
+NOR,CTE2019,NO.N.AB.07.Gen.ReEx,2011,-,NO.Wall.ReAv.07.300,21,0.18,0.05,etics_render,NO.Roof.ReAv.07.300,30,0.13,NO.Floor.ReAv.07.300,38,0.10,NO.Window.ReAv.07.10,0.80,0.54,0.46,16,9
+#
+# Typology POL
+POL,PRE1940,PL.N.MFH.01.Gen.ReEx,-,1945,PL.Wall.ReEx.01.02,0,1.55,0.2,render_old,PL.Roof.ReEx.01.02,0,0.90,PL.Floor.ReEx.01.02,0,1.80,PL.Window.ReEx.01.01,5.00,0.85,0.71,29,100
+POL,1940_1959,PL.N.MFH.02.Gen.ReEx,1946,1966,PL.Wall.ReEx.02.01,0,1.55,0.25,render_old,PL.Roof.ReEx.02.02,7,0.50,PL.Floor.ReEx.02.02,0,1.50,PL.Window.ReEx.02.02,2.60,0.75,0.63,29,100
+POL,1960_1979,PL.N.AB.03.Gen.ReEx,1967,1985,PL.Wall.ReEx.03.03,0,1.30,0.3,render_old,DE.Roof.SyAv.09.01,11,0.33,PL.Floor.ReEx.03.02,0,1.30,PL.Window.ReEx.03.01,2.60,0.75,0.63,29,100
+POL,NBE79,PL.N.AB.05.Gen.ReEx,1993,2002,PL.Wall.ReEx.05.03,20,0.18,0.25,etics_render,PL.Roof.ReEx.02.02,7,0.50,PL.Floor.ReEx.05.02,3,0.80,PL.Window.ReEx.05.02,1.60,0.77,0.65,29,50
+POL,CTE2006,PL.N.AB.07.Gen.ReEx,2009,-,PL.Wall.ReEx.07.01,19,0.19,0.25,etics_render,PL.Roof.ReEx.04.01,7,0.50,PL.Floor.ReEx.07.02,6,0.50,PL.Window.ReEx.07.02,1.40,0.77,0.65,29,27
+POL,CTE2013,PL.N.AB.07.Gen.ReEx,2009,-,PL.Wall.ReEx.07.01,19,0.19,0.25,etics_render,PL.Roof.ReEx.04.01,22,0.18,PL.Floor.ReEx.07.02,14,0.25,PL.Window.ReEx.07.02,1.10,0.77,0.65,29,27
+POL,CTE2019,PL.N.AB.07.Gen.ReEx,2009,-,PL.Wall.ReEx.07.01,19,0.19,0.05,etics_render,PL.Roof.ReEx.04.01,26,0.15,PL.Floor.ReEx.07.02,14,0.25,PL.Window.ReEx.07.02,0.90,0.77,0.65,16,9
+#
+# Typology SRB
+SRB,PRE1940,RS.N.AB.02.Gen.ReEx,1919,1945,RS.Wall.ReEx.01.03,0,1.33,0.2,render_old,RS.Ceiling.ReEx.02.01,0,1.16,RS.Floor.ReEx.02.03,0,0.59,RS.Window.ReEx.01.02,3.50,0.80,0.67,29,100
+SRB,1940_1959,RS.N.AB.03.Gen.ReEx,1946,1960,RS.Wall.ReEx.02.03,0,1.26,0.25,render_old,RS.Ceiling.ReEx.03.01,0,1.09,RS.Floor.ReEx.03.02,0,1.47,RS.Window.ReEx.03.01,3.50,0.80,0.67,29,100
+SRB,1960_1979,RS.N.AB.04.Gen.ReEx,1961,1970,RS.Wall.ReEx.04.05,0,1.61,0.3,render_old,RS.Roof.ReEx.04.01,3,1.07,RS.Floor.ReEx.04.04,0,1.35,RS.Window.ReEx.03.01,3.50,0.80,0.67,29,100
+SRB,NBE79,RS.N.AB.07.Gen.ReEx,1991,2011,RS.Wall.ReEx.07.05,7,0.42,0.25,etics_render,RS.Ceiling.ReEx.06.02,12,0.30,RS.Floor.ReEx.07.03,7,0.43,RS.Window.ReEx.01.03,3.00,0.80,0.67,29,50
+SRB,CTE2006,RS.N.AB.07.Gen.ReEx,1991,2011,RS.Wall.ReEx.07.05,7,0.42,0.25,etics_render,RS.Ceiling.ReEx.06.02,12,0.30,RS.Floor.ReEx.07.03,7,0.43,RS.Window.ReEx.01.03,3.00,0.80,0.67,29,27
+SRB,CTE2013,RS.N.AB.08.Gen.ReEx,2012,-,RS.Wall.ReEx.08.07,10,0.28,0.25,etics_render,RS.Roof.ReEx.08.02,22,0.15,RS.Floor.ReEx.08.04,13,0.28,RS.Window.ReEx.08.02,1.50,0.65,0.55,29,27
+SRB,CTE2019,RS.N.AB.08.Gen.ReEx,2012,-,RS.Wall.ReEx.08.07,10,0.28,0.05,etics_render,RS.Roof.ReEx.08.02,22,0.15,RS.Floor.ReEx.08.04,13,0.28,RS.Window.ReEx.08.02,1.50,0.65,0.55,16,9
+#
+# Typology SWE
+SWE,PRE1940,SE.N.MFH.01.Gen.ReEx,-,1960,SE.Wall.ReEx.01.02,0,0.58,0.2,render_old,SE.Ceiling.ReEx.01.02,10,0.36,SE.Floor.ReEx.01.02,10,0.36,SE.Window.ReEx.01.02,2.22,0.80,0.67,29,100
+SWE,1940_1959,SE.N.MFH.01.Gen.ReEx,-,1960,SE.Wall.ReEx.01.02,0,0.58,0.25,render_old,SE.Ceiling.ReEx.01.02,10,0.36,SE.Floor.ReEx.01.02,10,0.36,SE.Window.ReEx.01.02,2.22,0.80,0.67,29,100
+SWE,1960_1979,SE.N.MFH.02.Gen.ReEx,1961,1975,SE.Wall.ReEx.02.02,9,0.41,0.25,etics_render,SE.Ceiling.ReEx.02.02,19,0.20,SE.Floor.ReEx.02.02,13,0.28,SE.Window.ReEx.02.02,2.22,0.80,0.67,29,100
+SWE,NBE79,SE.N.MFH.04.Gen.ReEx,1986,1995,SE.Wall.ReEx.04.02,17,0.22,0.25,etics_render,SE.Ceiling.ReEx.04.02,26,0.15,SE.Floor.ReEx.04.02,14,0.26,SE.Window.ReEx.04.02,1.80,0.70,0.59,29,50
+SWE,CTE2006,SE.N.MFH.05.Gen.ReEx,1996,2005,SE.Wall.ReEx.05.02,19,0.20,0.25,etics_render,SE.Ceiling.ReEx.05.02,30,0.13,SE.Floor.ReEx.05.02,17,0.22,SE.Window.ReEx.05.02,1.97,0.70,0.59,29,27
+SWE,CTE2013,SE.N.MFH.05.Gen.ReEx,1996,2005,SE.Wall.ReEx.05.02,21,0.18,0.25,etics_render,SE.Ceiling.ReEx.05.02,30,0.13,SE.Floor.ReEx.05.02,38,0.10,SE.Window.ReEx.05.02,0.80,0.70,0.59,29,27
+SWE,CTE2019,SE.N.MFH.05.Gen.ReEx,1996,2005,SE.Wall.ReEx.05.02,21,0.18,0.05,etics_render,SE.Ceiling.ReEx.05.02,30,0.13,SE.Floor.ReEx.05.02,38,0.10,SE.Window.ReEx.05.02,0.80,0.70,0.59,16,9
+#
+# Typology SVN
+SVN,PRE1940,SI.N.AB.01.Gen.ReEx,-,1945,SI.Wall.ReEx.02.05,0,2.80,0.2,render_old,SI.Ceiling.ReEx.01.03,0,1.80,SI.Ceiling.ReEx.02.01.floor,2,1.00,SI.Window.ReEx.02.01,2.80,0.60,0.51,29,100
+SVN,1940_1959,SI.N.AB.02.Gen.ReEx,1946,1970,SI.Wall.ReEx.02.05,0,2.80,0.25,render_old,SI.Ceiling.ReEx.01.03,0,1.80,SI.Ceiling.ReEx.02.01.floor,2,1.00,SI.Window.ReEx.02.01,2.80,0.60,0.51,29,100
+SVN,1960_1979,SI.N.AB.02.Gen.ReEx,1946,1970,SI.Wall.ReEx.02.05,0,2.80,0.3,render_old,SI.Ceiling.ReEx.01.03,0,1.80,SI.Ceiling.ReEx.02.01.floor,2,1.00,SI.Window.ReEx.02.01,2.80,0.60,0.51,29,100
+SVN,NBE79,SI.N.AB.04.Gen.ReEx,1981,2001,SI.Wall.ReEx.03.05,5,0.62,0.25,etics_render,SI.Ceiling.ReEx.03.01,5,0.67,SI.Ceiling.ReEx.02.01.floor,2,1.00,SI.Window.ReEx.02.01,2.80,0.60,0.51,29,50
+SVN,CTE2006,SI.N.AB.06.Gen.ReEx,2009,-,SI.Wall.ReEx.05.03,15,0.23,0.25,etics_render,SI.Roof.ReEx.05.03,16,0.20,SI.Ceiling.ReEx.05.01.floor,29,0.13,SI.Window.ReEx.05.03,1.30,0.60,0.51,29,27
+SVN,CTE2013,SI.N.AB.06.Gen.ReEx,2009,-,SI.Wall.ReEx.05.03,15,0.23,0.25,etics_render,SI.Roof.ReEx.05.03,16,0.20,SI.Ceiling.ReEx.05.01.floor,29,0.13,SI.Window.ReEx.05.03,1.30,0.60,0.51,29,27
+SVN,CTE2019,SI.N.AB.06.Gen.ReEx,2009,-,SI.Wall.ReEx.05.03,19,0.18,0.05,etics_render,SI.Roof.ReEx.05.03,22,0.15,SI.Ceiling.ReEx.05.01.floor,29,0.13,SI.Window.ReEx.05.03,1.00,0.60,0.51,16,9
+#
+# Typology ITA_D
+ITA_D,PRE1940,IT.MidClim.AB.02.Gen.ReEx,1901,1920,IT.Wall.ReEx.01.06,0,1.48,0.2,render_old,IT.Ceiling.ReEx.01.04,0,2.60,IT.Floor.ReEx.01.03,0,1.87,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_D,1940_1959,IT.MidClim.AB.04.Gen.ReEx,1946,1960,IT.Wall.ReEx.03.01,0,1.15,0.25,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_D,1960_1979,IT.MidClim.AB.05.Gen.ReEx,1961,1975,IT.Wall.ReEx.03.02,0,1.10,0.3,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_D,NBE79,IT.MidClim.AB.07.Gen.ReEx,1991,2005,IT.Wall.ReEx.07.03,4,0.59,0.25,etics_render,IT.Ceiling.ReEx.07.01,4,0.69,IT.Floor.ReEx.07.01,3,0.77,IT.Window.ReEx.07.01,3.40,0.75,0.63,29,50
+ITA_D,CTE2006,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.25,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.33,IT.Window.ReEx.07.02,2.20,0.67,0.57,29,27
+ITA_D,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.25,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.32,IT.Window.ReEx.07.02,2.00,0.67,0.57,29,27
+ITA_D,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,9,0.29,0.05,etics_render,IT.Ceiling.ReEx.08.01,14,0.26,IT.Floor.ReEx.08.01,12,0.29,IT.Window.ReEx.07.02,1.80,0.67,0.57,16,9
+#
+# Typology ITA_C
+ITA_C,PRE1940,IT.MidClim.AB.02.Gen.ReEx,1901,1920,IT.Wall.ReEx.01.06,0,1.48,0.2,render_old,IT.Ceiling.ReEx.01.04,0,2.60,IT.Floor.ReEx.01.03,0,1.87,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_C,1940_1959,IT.MidClim.AB.04.Gen.ReEx,1946,1960,IT.Wall.ReEx.03.01,0,1.15,0.25,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_C,1960_1979,IT.MidClim.AB.05.Gen.ReEx,1961,1975,IT.Wall.ReEx.03.02,0,1.10,0.3,render_old,IT.Ceiling.ReEx.03.01,0,1.65,IT.Floor.ReEx.03.01,0,1.30,IT.Window.ReEx.01.01,4.90,0.85,0.71,29,100
+ITA_C,NBE79,IT.MidClim.AB.07.Gen.ReEx,1991,2005,IT.Wall.ReEx.07.03,4,0.59,0.25,etics_render,IT.Ceiling.ReEx.07.01,4,0.69,IT.Floor.ReEx.07.01,3,0.77,IT.Window.ReEx.07.01,3.40,0.75,0.63,29,50
+ITA_C,CTE2006,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.25,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.33,IT.Window.ReEx.07.02,2.20,0.67,0.57,29,27
+ITA_C,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.25,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.33,IT.Window.ReEx.07.02,2.20,0.67,0.57,29,27
+ITA_C,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,IT.Wall.ReEx.08.01,7,0.34,0.05,etics_render,IT.Ceiling.ReEx.08.01,12,0.30,IT.Floor.ReEx.08.01,10,0.33,IT.Window.ReEx.07.02,2.20,0.67,0.57,16,9

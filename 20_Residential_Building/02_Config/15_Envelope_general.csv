@@ -1,0 +1,77 @@
+# 15_Envelope_general.csv
+# Configuration file: general parameters of the envelope variants
+# -------------------------------------------------------------
+# - r_surfaces_<element>: the sum of the two surface resistances
+#   with which the transmittance of an element is computed (DA
+#   DB-HE/1): facade (0.04 + 0.13), facade behind a very
+#   ventilated cavity (0.13 + 0.13, as the fixed exterior
+#   convection coefficient of the model gives), ceiling under the
+#   very ventilated attic (0.10 + 0.10) and floor over an unheated
+#   space (0.17 + 0.17). They set the insulation thickness of the
+#   levels, and the thermal bridges and the insulation added by the
+#   retrofits are computed with them.
+# - n50_formula_coefficient: the coefficient of the air change at
+#   50 Pa, n50 = coefficient * (Co * Ao + Ch * Ah) / V, with Co and
+#   Ch the permeabilities of the opaque part and of the windows and
+#   Ao and Ah their areas (DB-HE, annex H)
+# - n50_to_infiltration_divisor: the mean infiltration flow is the
+#   flow at 50 Pa divided by this number
+# - <finish>_solar_absorptance, <finish>_roughness: the exterior
+#   surface of each facade finish: render_old (render of an
+#   uninsulated wall), etics_render (render of an external
+#   insulation system) and ventilated (the insulation behind the
+#   ventilated cladding of the model). A ventilated facade keeps
+#   the fixed exterior convection coefficient of the model; the
+#   others use the convection algorithm of EnergyPlus, with the
+#   wind.
+# - layer_thermal_absorptance, layer_solar_absorptance,
+#   layer_roughness: the surface properties of every other layer
+#   written for a variant
+# - bridge_etics: the increase of the transmittance of a facade
+#   with an external insulation system added by a retrofit, for
+#   its thermal bridges
+# - retrofit_facade_finish, retrofit_facade_insulation,
+#   retrofit_facade_render, retrofit_facade_render_thickness: what
+#   a retrofit of the facade adds outside it: a render of that
+#   thickness over insulation. A facade whose outer insulation is
+#   already of that material gets it thicker instead.
+# - retrofit_roof_insulation: the insulation that a retrofit of
+#   the roof adds over the ceiling of the top floor
+# - retrofit_opaque_permeability: the permeability of the opaque
+#   part after a retrofit
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# Surface resistances
+r_surfaces_facade,0.17,m2K/W
+r_surfaces_facade_ventilated,0.26,m2K/W
+r_surfaces_roof,0.2,m2K/W
+r_surfaces_floor,0.34,m2K/W
+#
+# Infiltration
+n50_formula_coefficient,0.629,-
+n50_to_infiltration_divisor,20,-
+#
+# Exterior surface of the facades
+render_old_solar_absorptance,0.6,-
+render_old_roughness,Rough,-(text)
+etics_render_solar_absorptance,0.4,-
+etics_render_roughness,MediumRough,-(text)
+ventilated_solar_absorptance,0.2,-
+ventilated_roughness,MediumRough,-(text)
+#
+# Surfaces of the other layers
+layer_thermal_absorptance,0.9,-
+layer_solar_absorptance,0.7,-
+layer_roughness,MediumRough,-(text)
+#
+# Thermal bridges
+bridge_etics,0.25,W/m2K
+#
+# Retrofits
+retrofit_facade_finish,etics_render,-(text)
+retrofit_facade_insulation,ins_eps,-(text)
+retrofit_facade_render,render_cement,-(text)
+retrofit_facade_render_thickness,1,cm
+retrofit_roof_insulation,Attic_Slab_Insulation,-(text)
+retrofit_opaque_permeability,29,m3/h.m2

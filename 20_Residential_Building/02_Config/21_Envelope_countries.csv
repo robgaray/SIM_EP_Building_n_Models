@@ -1,0 +1,51 @@
+# 21_Envelope_countries.csv
+# Configuration file: source of the envelope of each country
+# -------------------------------------------------------------
+# One row per country of the weather files, Spain apart. The country
+# of a weather file is the first three letters of its name.
+# - country: ISO 3166-1 alpha-3 code
+# - source: the national typology of TABULA/EPISCOPE whose values
+#   the country takes (25_Envelope_country_levels.csv), or ESP for
+#   the Spanish levels with the cte_zone of the weather file. A
+#   weather file can take another typology with the column
+#   envelope_source of the weather selection.
+# - note: why, when the country has no typology of its own
+# -------------------------------------------------------------
+country,source,note
+-(text),-(text),-(text)
+ALB,GRC_C,No TABULA typology. Greece; climate zone C (north): neighbour; similar winter to Tirana
+AND,ESP,No TABULA typology. Spanish catalogue; zone E1
+AUT,AUT,TABULA Austria
+BEL,BEL,TABULA Belgium
+BIH,SRB,No TABULA typology. Serbia: neighbour; same building rules until 1991
+BGR,BGR,TABULA Bulgaria
+HRV,SVN,No TABULA typology. Slovenia: neighbour; same building rules until 1991
+CYP,CYP,TABULA Cyprus
+CZE,CZE,TABULA Czech Republic
+DNK,DNK,TABULA Denmark
+EST,POL,No TABULA typology. Poland: the nearest typology with large-panel housing of the same period
+FIN,SWE,No TABULA typology. Sweden: neighbour; similar climate and rules
+FRA,FRA,TABULA France
+DEU,DEU,TABULA Germany
+GRC,GRC_B,TABULA Greece; climate zone B (Athens)
+HUN,HUN,TABULA Hungary
+ISL,NOR,No TABULA typology. Norway: the nearest Nordic typology
+IRL,IRL,TABULA Ireland
+ITA,ITA,TABULA Italy; middle climatic zone (the only one published)
+LVA,POL,No TABULA typology. Poland: the nearest typology with large-panel housing of the same period
+LTU,POL,No TABULA typology. Poland: neighbour; large-panel housing of the same period
+LUX,DEU,No TABULA typology. Germany: neighbour; similar climate and rules
+MLT,CYP,No TABULA typology. Cyprus: Mediterranean island of similar climate
+MNE,SRB,No TABULA typology. Serbia: neighbour; same building rules until 1991
+NLD,NLD,TABULA Netherlands
+MKD,SRB,No TABULA typology. Serbia: neighbour; same building rules until 1991
+NOR,NOR,TABULA Norway
+POL,POL,TABULA Poland
+PRT,ESP,No TABULA typology. Spanish catalogue; zone by analogy of climate
+ROU,BGR,No TABULA typology. Bulgaria: neighbour; similar climate and housing
+SRB,SRB,TABULA Serbia
+SVK,CZE,No TABULA typology. Czech Republic: neighbour; same building rules until 1992
+SVN,SVN,TABULA Slovenia
+SWE,SWE,TABULA Sweden
+CHE,AUT,No TABULA typology. Austria: neighbour; alpine climate
+GBR,GBR,TABULA United Kingdom (England)

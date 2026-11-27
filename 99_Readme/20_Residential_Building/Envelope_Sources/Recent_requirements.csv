@@ -1,0 +1,125 @@
+# Recent_requirements.csv
+# Documentary table: new-build requirements of other countries
+# -------------------------------------------------------------
+# One row per source typology and regulation in force after the last
+# building of its typology of TABULA/EPISCOPE. The code does not
+# read it: it supports the recent levels of the configuration file
+# 25_Envelope_country_levels.csv of case 20.
+# - source: the typology; ITA is the climate zone E of Italy
+#   (Milan), ITA_D the zone D (Rome) and ITA_C the zone C (Naples);
+#   FIN is given for information
+# - year_from, year_to: the years the regulation applies to new
+#   buildings; - when it is still in force
+# - regulation: its name
+# - kind: element_limit (highest transmittance allowed to each
+#   element), reference_building (values of the reference or
+#   notional building, or of the standard set of measures),
+#   performance_only (no transmittance by element), mean_u_only
+#   (only a mean transmittance of the envelope)
+# - wall_u, roof_u, floor_u, window_u: the thermal transmittance of
+#   the wall, the roof (the ceiling under an unheated attic when the
+#   regulation distinguishes it), the floor over an unheated space
+#   (over a garage when distinguished) and the window; - when the
+#   regulation gives none
+# - airtightness: the airtightness it asks for or assumes
+# - checked: verified_primary (official gazette, the regulation
+#   itself or its official consolidated text), verified_secondary
+#   (official secondary source: ministry, government agency,
+#   statutory body, or a reliable consolidated copy) or not_found
+# - document: the document where the values were read
+# - note: remarks
+# -------------------------------------------------------------
+source,year_from,year_to,regulation,kind,wall_u,roof_u,floor_u,window_u,airtightness,checked,document,note
+-(text),year,year,-(text),-(text),W/m2K,W/m2K,W/m2K,W/m2K,-(text),-(text),-(text),-(text)
+#
+# Typology AUT
+AUT,2012,2015,OIB-Richtlinie 6 (2011),element_limit,0.35,0.20,0.40,1.40,-,not_found,-,Not used by the levels
+AUT,2016,2019,OIB-Richtlinie 6 (2015),element_limit,0.35,0.20,0.30,1.40,-,verified_primary,OIB-Richtlinie 6; edition of March 2015; table of U values,Floor over a garage 0.30 (over other unheated spaces 0.40); ceiling to a ventilated attic 0.20
+AUT,2020,-,OIB-Richtlinie 6 (2019),element_limit,0.35,0.20,0.30,1.40,-,verified_primary,OIB-Richtlinie 6; edition of April 2019; table of U values,Same element limits as in 2015; the edition of 2023 was not checked
+#
+# Typology BEL
+BEL,2014,2015,EPB of Flanders (2014),element_limit,0.24,0.24,0.30,1.80,-,not_found,-,Flanders only; not used by the levels
+BEL,2016,-,EPB of Flanders (from 2016),element_limit,0.24,0.24,0.24,1.50,-,verified_secondary,EPB-pedia of the Flemish government; U values for applications in 2016-2017 and from 2018,Flanders only; glazing Ug 1.1
+#
+# Typology BGR
+BGR,2010,2015,Ordinance No 7 (amendment of 2009),element_limit,0.35,0.28,0.40,1.70,-,verified_secondary,Roadmap of BUILD UP Skills Bulgaria,Not used by the levels
+BGR,2015,2022,Ordinance No 7 (amendments of 2015),element_limit,0.28,0.30,0.50,1.40,-,verified_primary,Ordinance No 7 of 2004; text consolidated by the ministry (MRRB) after DV 27/2015 and 90/2015; tables 1 and 2,Ceiling under an unheated ventilated roof 0.30 (flat roof 0.25); slab over an unheated basement 0.50; PVC window 1.4
+BGR,2022,-,Ordinance RD-02-20-3 (2022),element_limit,0.26,0.30,0.50,1.40,-,verified_primary,Ordinance RD-02-20-3 of 9.11.2022 (DV 92/2022); text consolidated by the ministry (MRRB) to 1.3.2024; tables 2 to 4,Wall 0.26; flat roof 0.25; roof and floor derived from the reference resistances of table 3 (attic slab 3.13 and slab over an unheated basement 1.66 m2K/W) with surface resistances
+#
+# Typology CYP
+CYP,2014,2016,Decree KDP 432/2013,element_limit,0.72,0.63,0.63,3.23,-,verified_secondary,Presentation of ETEK (Scientific and Technical Chamber of Cyprus); 2019,Not used by the levels; floor over a closed unconditioned space 2.0
+CYP,2017,2020,Decree KDP 119/2016,element_limit,0.40,0.40,0.40,2.90,-,verified_secondary,Presentation of ETEK (Scientific and Technical Chamber of Cyprus); 2019,Horizontal elements 0.40; the floor over the garage is taken as an exposed floor
+CYP,2021,-,Decree KDP 121/2020 (nearly zero energy building),element_limit,0.40,0.40,0.40,2.25,-,verified_secondary,Presentation of ETEK (Scientific and Technical Chamber of Cyprus); 2019,Roof and exposed floors 0.40; the decree text (cylaw.org) could not be downloaded
+#
+# Typology CZE
+CZE,2013,2020,Decree 78/2013 with CSN 73 0540-2:2011,reference_building,0.24,0.24,0.48,1.20,-,verified_secondary,Decree 78/2013 (factor 0.8 for a new building); required values UN;20 of CSN 73 0540-2:2011 from tzb-info.cz,UN;20 times 0.8: wall 0.30; ceiling under an unheated attic 0.30; ceiling to an unheated space 0.60; window 1.5
+CZE,2020,-,Decree 264/2020 with CSN 73 0540-2:2011,reference_building,0.21,0.21,0.42,1.05,-,verified_secondary,Decree 264/2020 (factor 0.7 for a nearly zero energy building); UN;20 from tzb-info.cz,UN;20 times 0.7
+#
+# Typology DEU
+DEU,2014,2020,EnEV 2014; reference building,reference_building,0.28,0.20,0.35,1.30,n50 1.5 1/h with ventilation system; 3.0 without,verified_secondary,EnEV annex 1 table 1; consolidated text of umwelt-online.de,From 2016 the primary energy is 75 % of that of the reference building
+DEU,2020,-,GEG 2020; annex 1; reference building,reference_building,0.28,0.20,0.35,1.30,n50 1.5 1/h with ventilation system; 3.0 without,verified_primary,GEG annex 1 (gesetze-im-internet.de),Thermal bridge surcharge of the reference building 0.05
+#
+# Typology DNK
+DNK,2016,-,BR15 and BR18,element_limit,0.30,0.20,0.40,-,1.0 l/s.m2 at 50 Pa,verified_primary,BR18 annex 2 table 1 (bygningsreglementet.dk),Floor to a room 5 K colder or more 0.40; windows: energy balance instead of a U value; BR15 not checked
+#
+# Typology FRA
+FRA,2013,2021,RT 2012,performance_only,-,-,-,-,Q4Pa-surf 1.0 m3/h.m2 in collective housing,verified_secondary,Arrete of 26 October 2010; ministry pages; AIDA (INERIS),Limits Bbio and Cep; no transmittance for the external envelope; thermal bridge ratio 0.28 W/m2K of floor area and psi9 0.6 W/mK
+FRA,2022,-,RE 2020,performance_only,-,-,-,-,Q4Pa-surf 1.0 m3/h.m2 in collective housing,verified_secondary,Arrete of 4 August 2021; ministry pages,Same means requirements as RT 2012; no transmittance by element
+#
+# Typology GBR
+GBR,2014,2022,Approved Document L1A 2013 (England); notional dwelling,reference_building,0.18,0.13,0.13,1.40,5 m3/h.m2 at 50 Pa,verified_primary,SAP 2012 (version 9.92) appendix R table R1; the notional dwelling of the Approved Document,-
+GBR,2022,-,Approved Document L volume 1 2021 (England); notional dwelling,reference_building,0.18,0.11,0.13,1.20,5 m3/h.m2 at 50 Pa,verified_primary,Approved Document L volume 1; 2021 edition with 2023 amendments; table 1.1,Limiting values (table 4.1): 0.26; 0.16; 0.18; 1.6; 8 m3/h.m2
+#
+# Typology GRC_B
+GRC_B,2010,2017,KENAK 2010; zone B,element_limit,0.50,0.45,0.90,3.00,-,verified_primary,TOTEE 20701-1/2017; floor confirmed in the KENAK 2010 table of NTUA lecture notes,Floor on the ground or over a closed unheated space; over an open ground floor 0.45
+GRC_B,2017,-,KENAK 2017 (TOTEE 20701-1/2017); zone B,element_limit,0.45,0.40,0.80,2.60,-,verified_primary,TOTEE 20701-1/2017,Floor over a closed unheated space; over an open ground floor 0.40
+#
+# Typology GRC_C
+GRC_C,2010,2017,KENAK 2010; zone C,element_limit,0.45,0.40,0.75,2.80,-,verified_primary,TOTEE 20701-1/2017; floor confirmed in the KENAK 2010 table of NTUA lecture notes,Floor on the ground or over a closed unheated space; over an open ground floor 0.40
+GRC_C,2017,-,KENAK 2017 (TOTEE 20701-1/2017); zone C,element_limit,0.40,0.35,0.65,2.40,-,verified_primary,TOTEE 20701-1/2017,Floor over a closed unheated space; over an open ground floor 0.35
+#
+# Typology HUN
+HUN,2006,2017,Decree 7/2006 TNM; annex 1,element_limit,0.45,0.30,0.50,1.60,-,verified_primary,Decree 7/2006 TNM; consolidated text of njt.jog.gov.hu (1.1.2018),Window with a wood or PVC frame
+HUN,2018,-,Decree 7/2006 TNM; annex 5 (cost-optimal level; also that of the nearly zero energy building),element_limit,0.24,0.17,0.26,1.15,-,verified_primary,Decree 7/2006 TNM; consolidated text of njt.jog.gov.hu (1.1.2018),Replaced by decree 9/2023 EKM: not checked
+#
+# Typology IRL
+IRL,2011,2019,Technical Guidance Document L 2011,element_limit,0.21,0.16,0.21,1.60,7 m3/h.m2 at 50 Pa,verified_secondary,Presentation of the Department of Housing at the SEAI Energy Show 2019,Roof 0.16 confirmed only in a consultant report
+IRL,2019,-,Technical Guidance Document L 2019,element_limit,0.18,0.16,0.18,1.40,5 m3/h.m2 at 50 Pa,verified_secondary,Presentation of the Department of Housing at the SEAI Energy Show 2019,Roof 0.16 confirmed only in a consultant report
+#
+# Typology ITA
+ITA,2015,2020,DM 26/06/2015; appendix A; reference building; zone E,reference_building,0.30,0.25,0.30,1.80,-,verified_primary,DM 26/06/2015 appendix A tables 1 to 4,Milan
+ITA,2021,-,DM 26/06/2015 and DM 28/10/2025; reference building; zone E,reference_building,0.26,0.22,0.26,1.40,-,verified_primary,DM 26/06/2015 appendix A; DM 28/10/2025 (GU 283 of 5/12/2025) annex 1 appendix A tables 1 to 4,Milan. The DM of 2025 applies from 3 June 2026 with the same values
+#
+# Typology ITA_D
+ITA_D,2015,2020,DM 26/06/2015; appendix A; reference building; zone D,reference_building,0.34,0.30,0.32,2.00,-,verified_primary,DM 26/06/2015 appendix A tables 1 to 4,Rome
+ITA_D,2021,-,DM 26/06/2015 and DM 28/10/2025; reference building; zone D,reference_building,0.29,0.26,0.29,1.80,-,verified_primary,DM 26/06/2015 appendix A; DM 28/10/2025 annex 1 appendix A,Rome. Same values in the DM of 2025
+#
+# Typology ITA_C
+ITA_C,2015,2020,DM 26/06/2015; appendix A; reference building; zone C,reference_building,0.38,0.36,0.40,2.40,-,verified_primary,DM 26/06/2015 appendix A tables 1 to 4,Naples
+ITA_C,2021,-,DM 26/06/2015 and DM 28/10/2025; reference building; zone C,reference_building,0.34,0.33,0.38,2.20,-,verified_primary,DM 26/06/2015 appendix A; DM 28/10/2025 annex 1 appendix A,Naples. Same values in the DM of 2025
+#
+# Typology NLD
+NLD,2015,2020,Bouwbesluit 2012 (Rc 4.5; 6.0; 3.5 m2K/W),element_limit,0.21,0.16,0.26,1.65,-,verified_primary,Staatsblad 2014; 342 (Bouwbesluit 2012 table 5.1 and article 5.3),Transmittances computed from the resistances; mean window U 1.65
+NLD,2021,-,BENG (Rc 4.7; 6.3; 3.7 m2K/W),element_limit,0.21,0.16,0.25,1.65,-,verified_primary,Staatsblad 2019; 501 (table 5.1),Transmittances computed from the resistances; window 1.65 not changed (verified_secondary)
+#
+# Typology NOR
+NOR,2010,2015,TEK10 (2010); energy measures,reference_building,0.18,0.13,0.15,1.20,n50 1.5 1/h,not_found,-,Not used by the levels
+NOR,2016,-,TEK10 revised in 2016 and TEK17; energy measures,reference_building,0.18,0.13,0.10,0.80,n50 0.6 1/h,verified_primary,TEK10 and TEK17 section 14-2 (dibk.no),Minimum values (section 14-3): 0.22; 0.18; 0.18; 1.20; n50 1.5
+#
+# Typology POL
+POL,2014,2016,WT 2014,element_limit,0.25,0.20,0.25,1.30,-,not_found,-,Not used by the levels
+POL,2017,2020,WT 2017,element_limit,0.23,0.18,0.25,1.10,-,verified_primary,Warunki techniczne annex 2; consolidated text Dz.U. 2022 poz. 1225,Ceiling under an unheated attic 0.18; ceiling over unheated rooms 0.25
+POL,2021,-,WT 2021,element_limit,0.20,0.15,0.25,0.90,-,verified_primary,Warunki techniczne annex 2; consolidated text Dz.U. 2022 poz. 1225,-
+#
+# Typology SRB
+SRB,2012,-,Rulebook on energy efficiency of buildings (61/2011),element_limit,0.30,0.30,0.30,1.50,-,verified_primary,Pravilnik o energetskoj efikasnosti zgrada; table 3.4.1.3 (ministry site mgsi.gov.rs),Slab under an unheated space 0.30 (flat roof over a heated space 0.15)
+#
+# Typology SWE
+SWE,2012,-,BBR section 9:2; mean transmittance,mean_u_only,-,-,-,-,-,verified_primary,BBR consolidated to BFS 2020:4 (Boverket); table 9:2a,Multi-dwelling building: mean transmittance Um 0.40; the element values of section 9:4 were repealed in 2017
+#
+# Typology SVN
+SVN,2010,2022,PURES 2010 (TSG-1-004:2010),element_limit,0.28,0.20,0.35,1.30,-,not_found,-,TABULA is lower or equal in every element; so the values do not change the levels
+SVN,2022,-,PURES 2022 (TSG-1-004:2022),element_limit,0.18,0.15,0.35,1.00,-,verified_secondary,PURES 2022 table 6 as given by the user guide of PURES-3 (gov.si),Ceiling to an unheated space 0.15; floor over an unheated space 0.35; a correction factor XUdov applies in the check
+#
+# Typology FIN
+FIN,2012,-,Decree 1010/2017 and part C3 of 2010; reference values,reference_building,0.17,0.09,0.17,1.00,q50 2.0 to 4.0 m3/h.m2,not_found,-,Finland takes the typology of Sweden; given for information

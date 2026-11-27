@@ -39,3 +39,27 @@ hvac_sizing_file,ret_heating_exponent,number,0,2
 hvac_sizing_file,ret_cooling_coefficient,number,0,-
 hvac_sizing_file,ret_cooling_exponent,number,0,2
 hvac_sizing_file,capacity_step,number,1,100000
+#
+# General parameters of the envelope variants
+envelope_general_file,r_surfaces_facade,number,0,1
+envelope_general_file,r_surfaces_facade_ventilated,number,0,1
+envelope_general_file,r_surfaces_roof,number,0,1
+envelope_general_file,r_surfaces_floor,number,0,1
+envelope_general_file,n50_formula_coefficient,number,0,1
+envelope_general_file,n50_to_infiltration_divisor,number,1,50
+envelope_general_file,render_old_solar_absorptance,number,0,1
+envelope_general_file,render_old_roughness,text,-,-
+envelope_general_file,etics_render_solar_absorptance,number,0,1
+envelope_general_file,etics_render_roughness,text,-,-
+envelope_general_file,ventilated_solar_absorptance,number,0,1
+envelope_general_file,ventilated_roughness,text,-,-
+envelope_general_file,layer_thermal_absorptance,number,0,1
+envelope_general_file,layer_solar_absorptance,number,0,1
+envelope_general_file,layer_roughness,text,-,-
+envelope_general_file,bridge_etics,number,0,1
+envelope_general_file,retrofit_facade_finish,text,-,-
+envelope_general_file,retrofit_facade_insulation,text,-,-
+envelope_general_file,retrofit_facade_render,text,-,-
+envelope_general_file,retrofit_facade_render_thickness,integer,0,10
+envelope_general_file,retrofit_roof_insulation,text,-,-
+envelope_general_file,retrofit_opaque_permeability,number,0,200

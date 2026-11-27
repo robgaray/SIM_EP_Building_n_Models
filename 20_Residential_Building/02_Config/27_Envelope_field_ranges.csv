@@ -1,0 +1,160 @@
+# 27_Envelope_field_ranges.csv
+# Configuration file: type and range of the fields of the tables
+# -------------------------------------------------------------
+# One row per column of a configuration table, given by the key of
+# its file in 05_File_paths.csv. Every column of those tables shall
+# have a row, and every row a column.
+# - type: number, integer or text
+# - lim_low, lim_high: the range of a number, in the unit of the
+#   column; - for a text
+# - missing: 1 when a number may be - (not given), 0 when it shall
+#   always be given
+# - values: the values that a text may take, separated by spaces;
+#   - for any text. The names that refer to another table (layer
+#   sets, materials, windows, typologies) are checked against it.
+# -------------------------------------------------------------
+file,field,type,lim_low,lim_high,missing,values
+-(text),-(text),-(text),unit of the field,unit of the field,-(boolean 0/1),-(text)
+#
+# weather_selection_file
+weather_selection_file,folder,text,-,-,0,-
+weather_selection_file,run,integer,0,1,0,-
+weather_selection_file,cte_zone,text,-,-,0,- alpha1 alpha2 alpha3 alpha4 A1 A2 A3 A4 B1 B2 B3 B4 C1 C2 C3 C4 D1 D2 D3 D4 E1 E2 E3 E4
+weather_selection_file,envelope_source,text,-,-,0,-
+#
+# envelope_variants_file
+envelope_variants_file,variant,text,-,-,0,-
+envelope_variants_file,level,text,-,-,0,- PRE1940 1940_1959 1960_1979 NBE79 CTE2006 CTE2013 CTE2019
+envelope_variants_file,package,text,-,-,0,- W W+F W+F+R
+envelope_variants_file,standard,text,-,-,0,- CTE2006 CTE2013 CTE2019 usual advanced
+envelope_variants_file,run,integer,0,1,0,-
+#
+# envelope_materials_file
+envelope_materials_file,material,text,-,-,0,-
+envelope_materials_file,description,text,-,-,0,-
+envelope_materials_file,conductivity,number,0.01,5,1,-
+envelope_materials_file,density,number,1,3000,1,-
+envelope_materials_file,specific_heat,number,100,3000,1,-
+envelope_materials_file,resistance,number,0.01,1,1,-
+envelope_materials_file,source,text,-,-,0,-
+#
+# envelope_country_materials_file
+envelope_country_materials_file,material,text,-,-,0,-
+envelope_country_materials_file,description,text,-,-,0,-
+envelope_country_materials_file,conductivity,number,0.01,5,1,-
+envelope_country_materials_file,density,number,1,3000,1,-
+envelope_country_materials_file,specific_heat,number,100,3000,1,-
+envelope_country_materials_file,resistance,number,0.01,1,1,-
+envelope_country_materials_file,source,text,-,-,0,-
+#
+# envelope_layers_file
+envelope_layers_file,layer_set,text,-,-,0,-
+envelope_layers_file,element,text,-,-,0,facade roof floor
+envelope_layers_file,position,integer,1,10,0,-
+envelope_layers_file,material,text,-,-,0,-
+envelope_layers_file,thickness,number,0,60,1,-
+envelope_layers_file,role,text,-,-,0,finish insulation main cavity lining
+envelope_layers_file,adjustable,integer,0,1,0,-
+#
+# envelope_windows_file
+envelope_windows_file,window,text,-,-,0,-
+envelope_windows_file,frame,text,-,-,0,-
+envelope_windows_file,glazing,text,-,-,0,-
+envelope_windows_file,u_frame,number,0.5,7,0,-
+envelope_windows_file,u_glass,number,0.4,7,0,-
+envelope_windows_file,g_glass,number,0.1,0.9,0,-
+envelope_windows_file,u_window,number,0.5,7,0,-
+envelope_windows_file,shgc,number,0.1,0.9,0,-
+envelope_windows_file,source,text,-,-,0,-
+#
+# envelope_levels_file
+envelope_levels_file,level,text,-,-,0,PRE1940 1940_1959 1960_1979 NBE79 CTE2006 CTE2013 CTE2019
+envelope_levels_file,zone,text,-,-,0,alpha A B C D E
+envelope_levels_file,facade_set,text,-,-,0,-
+envelope_levels_file,facade_insulation,integer,0,40,0,-
+envelope_levels_file,facade_bridge,number,0,1,0,-
+envelope_levels_file,facade_finish,text,-,-,0,render_old etics_render ventilated
+envelope_levels_file,roof_set,text,-,-,0,-
+envelope_levels_file,roof_insulation,integer,0,40,0,-
+envelope_levels_file,floor_garage_set,text,-,-,0,-
+envelope_levels_file,floor_garage_insulation,integer,0,40,0,-
+envelope_levels_file,window,text,-,-,0,-
+envelope_levels_file,opaque_permeability,number,0,100,0,-
+envelope_levels_file,window_permeability,number,0,200,0,-
+envelope_levels_file,ventilation,text,-,-,0,natural mechanical_constant model
+envelope_levels_file,ventilation_flow,number,0,2,1,-
+#
+# envelope_retrofit_requirements_file
+envelope_retrofit_requirements_file,version,text,-,-,0,CTE2006 CTE2013 CTE2019
+envelope_retrofit_requirements_file,zone,text,-,-,0,alpha A B C D E
+envelope_retrofit_requirements_file,facade_u_max,number,0.05,6,0,-
+envelope_retrofit_requirements_file,roof_u_max,number,0.05,6,0,-
+envelope_retrofit_requirements_file,window_u_max,number,0.5,7,0,-
+envelope_retrofit_requirements_file,window,text,-,-,0,-
+envelope_retrofit_requirements_file,window_permeability,number,0,200,0,-
+#
+# envelope_countries_file
+envelope_countries_file,country,text,-,-,0,-
+envelope_countries_file,source,text,-,-,0,-
+envelope_countries_file,note,text,-,-,0,-
+#
+# envelope_country_constructions_file
+envelope_country_constructions_file,layer_set,text,-,-,0,-
+envelope_country_constructions_file,sources,text,-,-,0,-
+envelope_country_constructions_file,element,text,-,-,0,facade roof floor
+envelope_country_constructions_file,tabula_description,text,-,-,0,-
+envelope_country_constructions_file,layers_source,text,-,-,0,tabula_layers tabula_type brochure proposed
+envelope_country_constructions_file,insulation_position,text,-,-,0,external core internal top between below above none
+envelope_country_constructions_file,tabula_u,number,0.05,6,0,-
+envelope_country_constructions_file,tabula_insulation,integer,0,60,0,-
+envelope_country_constructions_file,insulation,integer,0,60,0,-
+envelope_country_constructions_file,calibrated_material,text,-,-,0,-
+envelope_country_constructions_file,calibrated_conductivity,number,0.01,10,1,-
+envelope_country_constructions_file,note,text,-,-,0,-
+#
+# envelope_country_layers_file
+envelope_country_layers_file,layer_set,text,-,-,0,-
+envelope_country_layers_file,element,text,-,-,0,facade roof floor
+envelope_country_layers_file,position,integer,1,10,0,-
+envelope_country_layers_file,material,text,-,-,0,-
+envelope_country_layers_file,thickness,integer,1,80,1,-
+envelope_country_layers_file,role,text,-,-,0,finish insulation main fill cavity lining
+envelope_country_layers_file,adjustable,integer,0,1,0,-
+envelope_country_layers_file,conductivity,number,0.01,10,1,-
+#
+# envelope_country_levels_file
+envelope_country_levels_file,source,text,-,-,0,-
+envelope_country_levels_file,level,text,-,-,0,PRE1940 1940_1959 1960_1979 NBE79 CTE2006 CTE2013 CTE2019
+envelope_country_levels_file,tabula_building,text,-,-,0,-
+envelope_country_levels_file,year_from,integer,1800,2100,1,-
+envelope_country_levels_file,year_to,integer,1800,2100,1,-
+envelope_country_levels_file,facade_set,text,-,-,0,-
+envelope_country_levels_file,facade_insulation,integer,0,60,0,-
+envelope_country_levels_file,facade_u_target,number,0.05,6,0,-
+envelope_country_levels_file,facade_bridge,number,0,1,0,-
+envelope_country_levels_file,facade_finish,text,-,-,0,render_old etics_render
+envelope_country_levels_file,roof_set,text,-,-,0,-
+envelope_country_levels_file,roof_insulation,integer,0,60,0,-
+envelope_country_levels_file,roof_u_target,number,0.05,6,0,-
+envelope_country_levels_file,floor_garage_set,text,-,-,0,-
+envelope_country_levels_file,floor_garage_insulation,integer,0,60,0,-
+envelope_country_levels_file,floor_u_target,number,0.05,6,0,-
+envelope_country_levels_file,tabula_window,text,-,-,0,-
+envelope_country_levels_file,window_u,number,0.5,7,0,-
+envelope_country_levels_file,g_glass,number,0.1,0.9,0,-
+envelope_country_levels_file,shgc,number,0.1,0.9,0,-
+envelope_country_levels_file,opaque_permeability,number,0,100,0,-
+envelope_country_levels_file,window_permeability,number,0,200,0,-
+#
+# envelope_country_retrofits_file
+envelope_country_retrofits_file,source,text,-,-,0,-
+envelope_country_retrofits_file,start_level,text,-,-,0,PRE1940 1940_1959 1960_1979 NBE79
+envelope_country_retrofits_file,refurbishment,text,-,-,0,usual advanced
+envelope_country_retrofits_file,tabula_building,text,-,-,0,-
+envelope_country_retrofits_file,wall_u_max,number,0.05,6,0,-
+envelope_country_retrofits_file,roof_u_max,number,0.05,6,0,-
+envelope_country_retrofits_file,window_u,number,0.5,7,0,-
+envelope_country_retrofits_file,g_glass,number,0.1,0.9,0,-
+envelope_country_retrofits_file,shgc,number,0.1,0.9,0,-
+envelope_country_retrofits_file,window_permeability,number,0,200,0,-
+envelope_country_retrofits_file,limited,text,-,-,0,-
