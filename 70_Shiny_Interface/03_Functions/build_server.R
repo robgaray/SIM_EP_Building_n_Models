@@ -19,6 +19,9 @@
 #   text files as text
 # - for 13_HVAC_Variants, Add the variant appends a line to its
 #   table of variants (build_variant_line)
+# - for 20_Residential_Building, the envelope variants are shown as
+#   boxes ticked when their run is 1, and Save the choice writes
+#   their run (set_envelope_variant_runs)
 # -------------------------------------------------------------
 # Inputs
 #   parts       : data frame. The parts, with the columns folder and
@@ -171,7 +174,37 @@ build_server <- function(parts,
                          collapse = "\n"))
       })
 
-      # 1.4. New HVAC variant
+      # 1.4. Envelope variants of the residential building
+      if (parts$folder[index] == "20_Residential_Building") {
+        variants_file <- file.path(config_folder,
+                                   "14_Envelope_variants.csv")
+
+        shiny::observe({
+          input[[id("save_config")]]
+          # read_config_table reads the variants and their run.
+          variants <- read_config_table(file = variants_file)
+          shiny::updateCheckboxGroupInput(
+            session, id("envelope_variants"),
+            choices  = variants$variant,
+            selected = variants$variant[variants$run == 1])
+        })
+
+        shiny::observeEvent(input[[id("save_envelope")]], {
+          message_text <- tryCatch({
+            # set_envelope_variant_runs writes the column run of the
+            # table of variants.
+            run_count <- set_envelope_variant_runs(
+              variants_file = variants_file,
+              selected      = input[[id("envelope_variants")]]
+            )
+            paste("Saved", variants_file, ":", run_count,
+                  "variant(s) with run = 1")
+          }, error = function(e) paste("Not saved:", conditionMessage(e)))
+          output[[id("envelope_message")]] <- shiny::renderText(message_text)
+        })
+      }
+
+      # 1.5. New HVAC variant
       if (parts$folder[index] == "13_HVAC_Variants") {
         shiny::observeEvent(input[[id("add_variant")]], {
           systems <- lapply(

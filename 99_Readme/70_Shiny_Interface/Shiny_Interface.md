@@ -29,6 +29,7 @@ In each tab:
 - **Configuration** lists the files of the `02_Config/` folder of the part. The selected one is shown as text, can be edited, and **Save** writes it back. The part checks its configuration when it runs, and stops with a message if a value is not valid.
 - **Outputs** lists the files of the `90_Output/` folder of the part, with their size and date, and a search box. The selected file is previewed: images as images, CSV files as a table, and other text files as text.
 - **New variant** (tab 13 only) asks, for the apartments and for the retail unit, whether there is heating and cooling, and whether each capacity is unlimited, manual (with its capacity per zone in W) or automatic. **Add the variant** adds it to `13_HVAC_Variants/02_Config/11_Variants.csv`; **Run** then writes its model.
+- **Envelope variants** (tab 20 only) lists the envelope variants of the residential building, with a box ticked for each one that is simulated. **Save the choice** writes the choice into the column `run` of `20_Residential_Building/02_Config/14_Envelope_variants.csv`; **Run** then simulates each selected weather file with each selected variant. The same file can also be edited as text in **Configuration**. The variants are explained in `99_Readme/20_Residential_Building/Envelope_Variants.md`.
 
 ![Run and log](run_and_log.png)
 

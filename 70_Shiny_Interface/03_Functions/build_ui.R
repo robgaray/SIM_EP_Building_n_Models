@@ -8,7 +8,7 @@
 # Builds the page of the Shiny interface: one tab per part of the
 # repository. Each tab has, on the left, the description of the
 # part, the button that runs its main script, its status and the
-# last lines of its log; and on the right three sub-tabs:
+# last lines of its log; and on the right its sub-tabs:
 # - Configuration: the files of its 02_Config/ folder, which can
 #   be edited as text and saved
 # - Outputs: the files of its 90_Output/ folder, with a preview of
@@ -16,6 +16,9 @@
 # - New variant (13_HVAC_Variants only): a form that asks whether
 #   the apartments and the retail unit have heating and cooling,
 #   and how each capacity is sized (unlimited, manual or automatic)
+# - Envelope variants (20_Residential_Building only): one box per
+#   envelope variant, ticked when the model is simulated with it,
+#   and a button that saves the choice
 # The identifiers of the elements of a tab start with its index.
 # -------------------------------------------------------------
 # Inputs
@@ -27,8 +30,9 @@
 # -------------------------------------------------------------
 # Code outline
 # 1. Form of a new HVAC variant
-# 2. Tab of each part
-# 3. Page
+# 2. Choice of the envelope variants
+# 3. Tab of each part
+# 4. Page
 # -------------------------------------------------------------
 # Usage instructions
 # ui <- build_ui(
@@ -95,7 +99,32 @@ build_ui <- function(parts
   }
 
   # -------------------------------------------------------------
-  # 2. Tab of each part
+  # 2. Choice of the envelope variants
+  # One box per variant of the table of envelope variants of
+  # 20_Residential_Building; the server fills them in.
+  # -------------------------------------------------------------
+  {
+    envelope_form <- function(prefix) {
+      shiny::tagList(
+        shiny::p("Choose the envelope variants that the model is",
+                 "simulated with. Each one is simulated with every",
+                 "weather file with run = 1. Save writes the column",
+                 "run of",
+                 "20_Residential_Building/02_Config/14_Envelope_variants.csv."),
+        shiny::actionButton(paste0(prefix, "save_envelope"),
+                            "Save the choice",
+                            class = "btn-primary"),
+        shiny::verbatimTextOutput(paste0(prefix, "envelope_message")),
+        shiny::checkboxGroupInput(paste0(prefix, "envelope_variants"),
+                                  "Envelope variants",
+                                  choices = character(0),
+                                  width   = "100%")
+      )
+    }
+  }
+
+  # -------------------------------------------------------------
+  # 3. Tab of each part
   # -------------------------------------------------------------
   {
     part_tabs <- lapply(seq_len(nrow(parts)), function(index) {
@@ -130,6 +159,12 @@ build_ui <- function(parts
                                            variant_form(prefix))))
       }
 
+      if (parts$folder[index] == "20_Residential_Building") {
+        sub_tabs <- c(sub_tabs,
+                      list(shiny::tabPanel("Envelope variants",
+                                           envelope_form(prefix))))
+      }
+
       shiny::tabPanel(
         parts$title[index],
         shiny::sidebarLayout(
@@ -154,7 +189,7 @@ build_ui <- function(parts
   }
 
   # -------------------------------------------------------------
-  # 3. Page
+  # 4. Page
   # -------------------------------------------------------------
   {
     ui <- do.call(shiny::navbarPage,
@@ -162,7 +197,8 @@ build_ui <- function(parts
                          id    = "parts"),
                     part_tabs))
 
-    rm(list = c("system_block", "variant_form", "part_tabs"))
+    rm(list = c("system_block", "variant_form", "envelope_form",
+                "part_tabs"))
   }
 
   return(ui)
