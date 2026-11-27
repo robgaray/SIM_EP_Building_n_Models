@@ -39,6 +39,19 @@
 #   the roof adds over the ceiling of the top floor
 # - retrofit_opaque_permeability: the permeability of the opaque
 #   part after a retrofit
+# - facade_construction, roof_construction, floor_construction:
+#   the constructions of the model whose layers each variant
+#   replaces: the facades of the apartments and of the retail unit,
+#   the ceiling of the top floor (seen from the attic) and the
+#   floor over the garage (seen from the garage). The
+#   constructions <name>_reversed hold the same layers in the
+#   opposite order, for the surfaces seen from the other side.
+# - window_glazing: the glazing of every window of the model, whose
+#   transmittance and solar heat gain coefficient each variant sets
+# - apartment_outdoor_air: the outdoor air of the ideal loads
+#   systems of the apartments, which a variant with natural or
+#   mechanical constant ventilation replaces by a constant flow per
+#   floor area
 # -------------------------------------------------------------
 parameter,value,unit
 #
@@ -75,3 +88,12 @@ retrofit_facade_render,render_cement,-(text)
 retrofit_facade_render_thickness,1,cm
 retrofit_roof_insulation,Attic_Slab_Insulation,-(text)
 retrofit_opaque_permeability,29,m3/h.m2
+#
+# Objects of the model
+facade_construction,Standard_Facade_C,-(text)
+roof_construction,Attic_Insulated_Floor,-(text)
+roof_construction_reversed,Attic_Insulated_Floor_Inv,-(text)
+floor_construction,Floor_Over_Garage,-(text)
+floor_construction_reversed,Floor_Over_Garage_Inv,-(text)
+window_glazing,Standard_Double_Glazing_C,-(text)
+apartment_outdoor_air,OA_Residential,-(text)

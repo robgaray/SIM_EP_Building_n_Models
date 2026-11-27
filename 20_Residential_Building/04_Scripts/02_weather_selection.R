@@ -7,8 +7,9 @@
 # Overall description
 # Builds the list of weather files that the model is simulated
 # with: those of the weather selection with run = 1, with the
-# path of their .epw file and their city and time zone, read from
-# the file itself.
+# path of their .epw file, their city and time zone, read from
+# the file itself, and their zone of the CTE and envelope source,
+# which set the values of the envelope variants.
 # The weather files are typical years that the user copies into
 # the folder of typical-year weather files of the repository,
 # paths$typical_weather_folder, each one in a folder of its own
@@ -29,6 +30,8 @@
 #                  - time_zone: the time zone of the weather file
 #                    [h]
 #                  - weather_file: the path of its .epw file
+#                  - cte_zone, envelope_source: as in the weather
+#                    selection, for the envelope variants
 # -------------------------------------------------------------
 # Code outline
 # 1. Select the weather files
@@ -54,6 +57,15 @@
     extensions     = strsplit(parameters$simulation$weather_extensions,
                               " ", fixed = TRUE)[[1]]
   )
+
+  selection_rows               <- match(weather_runs$name,
+                                        parameters$weather_selection$folder)
+  weather_runs$cte_zone        <- as.character(
+    parameters$weather_selection$cte_zone[selection_rows])
+  weather_runs$envelope_source <- as.character(
+    parameters$weather_selection$envelope_source[selection_rows])
+
+  rm(list = c("selection_rows"))
 
   message(nrow(weather_runs), " weather file(s) selected: ",
           paste(weather_runs$name, collapse = ", "))

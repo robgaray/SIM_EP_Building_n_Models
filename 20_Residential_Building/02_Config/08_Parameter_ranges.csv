@@ -38,6 +38,10 @@ hvac_sizing_file,ret_heating_coefficient,number,0,-
 hvac_sizing_file,ret_heating_exponent,number,0,2
 hvac_sizing_file,ret_cooling_coefficient,number,0,-
 hvac_sizing_file,ret_cooling_exponent,number,0,2
+hvac_sizing_file,apt_heating_h_exponent,number,-2,2
+hvac_sizing_file,ret_heating_h_exponent,number,-2,2
+hvac_sizing_file,ret_cooling_h_exponent,number,-2,2
+hvac_sizing_file,air_heat_capacity,number,1000,1400
 hvac_sizing_file,capacity_step,number,1,100000
 #
 # General parameters of the envelope variants
@@ -63,3 +67,10 @@ envelope_general_file,retrofit_facade_render,text,-,-
 envelope_general_file,retrofit_facade_render_thickness,integer,0,10
 envelope_general_file,retrofit_roof_insulation,text,-,-
 envelope_general_file,retrofit_opaque_permeability,number,0,200
+envelope_general_file,facade_construction,text,-,-
+envelope_general_file,roof_construction,text,-,-
+envelope_general_file,roof_construction_reversed,text,-,-
+envelope_general_file,floor_construction,text,-,-
+envelope_general_file,floor_construction_reversed,text,-,-
+envelope_general_file,window_glazing,text,-,-
+envelope_general_file,apartment_outdoor_air,text,-,-

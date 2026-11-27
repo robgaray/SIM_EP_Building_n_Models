@@ -1,5 +1,5 @@
 # -------------------------------------------------------------
-# Script: 04_results.R
+# Script: 05_results.R
 # Part of the SIM_EP_Building_n_Models repository
 # https://github.com/robgaray/SIM_EP_Building_n_Models
 # Developed by Roberto Garay Martinez
@@ -10,8 +10,10 @@
 # step that EnergyPlus reports them, checks their ranges, and
 # saves them as a CSV file and as an RDS file. It also saves the
 # tables of EnergyPlus (eplustbl.htm) and adds a row to the annual
-# summary of all the runs, with the degree-days of the weather
-# file and the heating and cooling capacities of the model. The
+# summary of all the runs, with the weather file, the envelope
+# variant and its heat loss coefficients, the degree-days of the
+# weather file and the heating and cooling capacities of the
+# model. The
 # summary also gives the number of warnings, severe errors and
 # fatal errors of the error file of the run (eplusout.err), which
 # is read before the folder of the run may be removed, and each
@@ -20,15 +22,25 @@
 # the end, the execution stops if any run failed, naming its log.
 # -------------------------------------------------------------
 # Inputs
-#   weather_runs : data frame, from 03_simulation.R
-#   paths        : list, from 01_initiation.R
-#   parameters   : list, from 01_initiation.R
+#   simulation_runs : data frame, from 04_simulation.R
+#   paths           : list, from 01_initiation.R
+#   parameters      : list, from 01_initiation.R
 #   The results of EnergyPlus, in the folder of each run.
 # -------------------------------------------------------------
 # Outputs
 #   annual_summary : data frame. One row per run that ended well,
 #                    with the columns:
-#                    - name and city
+#                    - name: the name of the run
+#                    - weather and city: its weather file and city
+#                    - envelope_variant: its envelope variant
+#                    - cte_zone: the zone of the CTE of the weather
+#                      file, as in the weather selection
+#                    - envelope_source: ESP or the typology whose
+#                      envelope values the variant takes; - for
+#                      MODEL
+#                    - H_apt_W_K and H_ret_W_K: the heat loss
+#                      coefficient of an apartment zone and of the
+#                      retail unit [W/K]
 #                    - hdd and cdd: the annual heating and cooling
 #                      degree-days of the weather file [K.d]
 #                    - apt_heating_capacity_W,
@@ -51,10 +63,10 @@
 # 3. Report the failed runs and the runs with severe errors
 # -------------------------------------------------------------
 # Usage instructions
-# Run by 20_Residential_Building/Main.R, after 03_simulation.R:
+# Run by 20_Residential_Building/Main.R, after 04_simulation.R:
 #   source(file.path("20_Residential_Building",
 #                    "04_Scripts",
-#                    "04_results.R"))
+#                    "05_results.R"))
 # -------------------------------------------------------------
 
 # -------------------------------------------------------------
@@ -70,13 +82,13 @@
              recursive    = TRUE,
              showWarnings = FALSE)
 
-  run_ok          <- !is.na(weather_runs$status) & weather_runs$status == 0
+  run_ok          <- !is.na(simulation_runs$status) & simulation_runs$status == 0
   summary_rows    <- list()
 
   for (CONT_001 in which(run_ok)) {
     {
-      run_name   <- weather_runs$name[CONT_001]
-      run_folder <- weather_runs$run_folder[CONT_001]
+      run_name   <- simulation_runs$name[CONT_001]
+      run_folder <- simulation_runs$run_folder[CONT_001]
 
       message("Treating the results of ", run_name)
 
@@ -91,7 +103,7 @@
       results <- read_energyplus_csv(
         file           = file.path(run_folder, "eplusout.csv"),
         reference_year = parameters$simulation$reference_year,
-        time_zone      = weather_runs$time_zone[CONT_001]
+        time_zone      = simulation_runs$time_zone[CONT_001]
       )
 
       # select_output_variables keeps the columns of the variables
@@ -131,12 +143,18 @@
       # of the run.
       summary_rows[[run_name]] <- cbind(
         data.frame(name                   = run_name,
-                   city                   = weather_runs$city[CONT_001],
-                   hdd                    = weather_runs$hdd[CONT_001],
-                   cdd                    = weather_runs$cdd[CONT_001],
-                   apt_heating_capacity_W = weather_runs$apt_heating_capacity[CONT_001],
-                   ret_heating_capacity_W = weather_runs$ret_heating_capacity[CONT_001],
-                   ret_cooling_capacity_W = weather_runs$ret_cooling_capacity[CONT_001],
+                   weather                = simulation_runs$weather[CONT_001],
+                   city                   = simulation_runs$city[CONT_001],
+                   envelope_variant       = simulation_runs$envelope_variant[CONT_001],
+                   cte_zone               = simulation_runs$cte_zone[CONT_001],
+                   envelope_source        = simulation_runs$envelope_source[CONT_001],
+                   H_apt_W_K              = simulation_runs$H_apt[CONT_001],
+                   H_ret_W_K              = simulation_runs$H_ret[CONT_001],
+                   hdd                    = simulation_runs$hdd[CONT_001],
+                   cdd                    = simulation_runs$cdd[CONT_001],
+                   apt_heating_capacity_W = simulation_runs$apt_heating_capacity[CONT_001],
+                   ret_heating_capacity_W = simulation_runs$ret_heating_capacity[CONT_001],
+                   ret_cooling_capacity_W = simulation_runs$ret_cooling_capacity[CONT_001],
                    stringsAsFactors       = FALSE),
         summarise_series(
           series    = series,
@@ -165,9 +183,10 @@
 
 # -------------------------------------------------------------
 # 2. Save the annual summary
-# The rows of earlier executions for other weather files are
-# kept, and those of the weather files of this execution are
-# replaced, so that the file gathers every weather file simulated.
+# The rows of earlier executions for other runs are kept, and
+# those of the runs of this execution are replaced, so that the
+# file gathers every run simulated, as long as its columns have
+# not changed.
 # -------------------------------------------------------------
 {
   annual_summary <- do.call(rbind, summary_rows)
@@ -208,7 +227,7 @@
 {
   if (!is.null(annual_summary)) {
     severe_runs <- unique(annual_summary[
-      annual_summary$name %in% weather_runs$name[run_ok] &
+      annual_summary$name %in% simulation_runs$name[run_ok] &
         annual_summary$severe_errors > 0,
       c("name", "severe_errors")
     ])
@@ -227,9 +246,9 @@
   }
 
   if (any(!run_ok)) {
-    stop(paste0("EnergyPlus failed for ", sum(!run_ok), " weather ",
-                "file(s). See energyplus.log and eplusout.err in:\n  ",
-                paste(weather_runs$run_folder[!run_ok],
+    stop(paste0("EnergyPlus failed for ", sum(!run_ok), " run(s). ",
+                " See energyplus.log and eplusout.err in:\n  ",
+                paste(simulation_runs$run_folder[!run_ok],
                       collapse = "\n  ")))
   }
 

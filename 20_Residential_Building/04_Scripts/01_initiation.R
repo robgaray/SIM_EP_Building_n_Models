@@ -36,6 +36,10 @@
 #   - 12_Output_variables.csv: the output variables kept
 #   - 13_HVAC_Sizing.csv: the sizing of the heating and cooling
 #     capacities
+#   - 14_Envelope_variants.csv to 26_Envelope_country_retrofits.csv:
+#     the envelope variants and the tables they are built from
+#   - 27_Envelope_field_ranges.csv: the type and range of the
+#     fields of those tables and of the weather selection
 # -------------------------------------------------------------
 # Outputs
 #   paths      : list. The paths of the files and folders.
@@ -50,6 +54,13 @@
 #                  variables kept, with their ranges
 #                - hvac_sizing: list, the sizing of the heating and
 #                  cooling capacities
+#                - envelope: list, the envelope tables, with the
+#                  elements variants, general (a list), materials,
+#                  layers, windows, levels, retrofit_requirements,
+#                  countries, country_materials,
+#                  country_constructions, country_layers,
+#                  country_levels, country_retrofits and
+#                  field_ranges
 #   The functions and the libraries, loaded in the session.
 # -------------------------------------------------------------
 # Code outline
@@ -121,7 +132,37 @@
     simulation        = read_config_parameters(file = paths$simulation_file),
     weather_selection = read_config_table(file = paths$weather_selection_file),
     output_variables  = read_config_table(file = paths$output_variables_file),
-    hvac_sizing       = read_config_parameters(file = paths$hvac_sizing_file)
+    hvac_sizing       = read_config_parameters(file = paths$hvac_sizing_file),
+    envelope          = list(
+      variants              = read_config_table(
+        file = paths$envelope_variants_file),
+      general               = read_config_parameters(
+        file = paths$envelope_general_file),
+      materials             = read_config_table(
+        file = paths$envelope_materials_file),
+      layers                = read_config_table(
+        file = paths$envelope_layers_file),
+      windows               = read_config_table(
+        file = paths$envelope_windows_file),
+      levels                = read_config_table(
+        file = paths$envelope_levels_file),
+      retrofit_requirements = read_config_table(
+        file = paths$envelope_retrofit_requirements_file),
+      countries             = read_config_table(
+        file = paths$envelope_countries_file),
+      country_materials     = read_config_table(
+        file = paths$envelope_country_materials_file),
+      country_constructions = read_config_table(
+        file = paths$envelope_country_constructions_file),
+      country_layers        = read_config_table(
+        file = paths$envelope_country_layers_file),
+      country_levels        = read_config_table(
+        file = paths$envelope_country_levels_file),
+      country_retrofits     = read_config_table(
+        file = paths$envelope_country_retrofits_file),
+      field_ranges          = read_config_table(
+        file = paths$envelope_field_ranges_file)
+    )
   )
 }
 
@@ -129,9 +170,10 @@
 # 4. Validation of the configuration
 # validate_parameters checks the type and the range of every value
 # of each parameter file against the table of parameter ranges,
-# and stops the execution with a message that lists every failure.
-# The weather selection is checked, and its files looked for,
-# when it is read, in 02_weather_selection.R.
+# and validate_config_table those of every table against the
+# table of field ranges. Both stop the execution with a message
+# that lists every failure. The weather files are looked for when
+# they are selected, in 02_weather_selection.R.
 # -------------------------------------------------------------
 {
   validate_parameters(
@@ -151,6 +193,54 @@
     ranges   = parameters$parameter_ranges,
     file_key = "hvac_sizing_file"
   )
+
+  validate_parameters(
+    values   = parameters$envelope$general,
+    ranges   = parameters$parameter_ranges,
+    file_key = "envelope_general_file"
+  )
+
+  # Each table is checked against the field ranges of its file,
+  # given by its key in the table of paths.
+  table_keys <- c(
+    variants              = "envelope_variants_file",
+    materials             = "envelope_materials_file",
+    layers                = "envelope_layers_file",
+    windows               = "envelope_windows_file",
+    levels                = "envelope_levels_file",
+    retrofit_requirements = "envelope_retrofit_requirements_file",
+    countries             = "envelope_countries_file",
+    country_materials     = "envelope_country_materials_file",
+    country_constructions = "envelope_country_constructions_file",
+    country_layers        = "envelope_country_layers_file",
+    country_levels        = "envelope_country_levels_file",
+    country_retrofits     = "envelope_country_retrofits_file"
+  )
+
+  for (CONT_003 in names(table_keys)) {
+    {
+      validate_config_table(
+        table    = parameters$envelope[[CONT_003]],
+        ranges   = parameters$envelope$field_ranges,
+        file_key = table_keys[[CONT_003]]
+      )
+    }
+  }
+
+  validate_config_table(
+    table    = parameters$weather_selection,
+    ranges   = parameters$envelope$field_ranges,
+    file_key = "weather_selection_file"
+  )
+
+  # validate_envelope_tables checks that the names that refer to
+  # another table are in it, and that the keys are not repeated.
+  validate_envelope_tables(
+    envelope          = parameters$envelope,
+    weather_selection = parameters$weather_selection
+  )
+
+  rm(list = c("table_keys", "CONT_003"))
 
   # The capacity of each system is sized from the degree-days or
   # kept as the model gives it; no other sizing exists.
