@@ -18,3 +18,4 @@ La decisión de las potencias se escribe junto con el código del modo `pre_simu
 Preguntas de `20261203b_Estado_Prediseno_Potencias.md`.
 
 - **69A:** se mantiene la mediana de las 56 zonas para la calefacción de todas las viviendas. El déficit de la última planta en los edificios con cubierta antigua (hasta un 19 % de sus horas, hasta un 3 % del total de viviendas) se documenta como problema conocido («Known issues» del `README.md` y `Simulation.md` del caso 20).
+- **70B:** la decisión consolidada de las potencias sigue diciendo «about twice the time of a single simulation». Los readmes dan lo medido, unas 1,4–1,6 veces («about one and a half times»).
