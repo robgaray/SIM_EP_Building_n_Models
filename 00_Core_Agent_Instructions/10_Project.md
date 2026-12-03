@@ -13,6 +13,7 @@ The rules of this file belong to this repository only. The files `01` to `08` of
 - Name: SIM_EP_Building_n_Models
 - Address: <https://github.com/robgaray/SIM_EP_Building_n_Models>
 - RStudio project: `SIM_EP_Building_n_Models.Rproj`
+- Working copy: this repository is the private working copy, `SIM_EP_Building_n_Models_work`. The public repository, `SIM_EP_Building_n_Models`, at the address above, receives the versions written by `999_Public_Export/public_export.py`, without the agent folders (`00_` to `05_`), `CLAUDE.md`, `.claude/`, the interim code (`60_` to `69_`) and the `999_` tools. Code headers keep the name and address of the public repository. The version history is kept in `README.md`.
 
 The code headers use this name and address (see "Code headers" in `03_Code_Style.md`).
 
@@ -27,6 +28,7 @@ The repository follows the common folder scheme for a heavy project (see "Folder
 - `90_Structure/`: the models, their code and the relations between the folders.
 - `99_Readme/`: one readme folder per process, with the same number and name as its folder (for example `99_Readme/20_Residential_Building/`, one per model and one per tool). Together with `README.md`, it is the only documentation shared by the whole project.
 - `999_Repository_Checks/`: the checks of the rules that can be checked mechanically (see "Before closing a change" in `01_General_Rules.md`). Its configuration lists the configuration and function folders and the table of paths of every part.
+- `999_Public_Export/`: writes the public copy of the repository into a clone of the public repository. Its configuration lists what is left out.
 
 Each case reads its weather files from `11_Weather_Files/` only, by the names listed in its `02_Config/11_Weather_selection.csv`, and stops with a clear message when a selected file is missing. The code never downloads weather files and never reads other repositories. The separate repository SIM_Reference_Climate (<https://github.com/robgaray/SIM_Reference_Climate>) is an independent tool that the user may run to download or build them, with the same names and layout.
 
