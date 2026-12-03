@@ -1,0 +1,28 @@
+# 19_Retail_targets.csv
+# Configuration file: occupancy targets of the retail unit
+# -------------------------------------------------------------
+# The mean occupancy of the retail unit, as a fraction of its full
+# design occupancy, by type of day and period of the day. The
+# Markov chain draws its occupancy level around these targets.
+# - day_type: weekday (Monday to Friday), saturday, or closed
+#   (Sunday, and holidays when retail_closed_on_holidays is 1)
+# - from_hour, to_hour: the period, in local hours from 0 to 24
+# - target: the mean occupied fraction. 0 means closed.
+# The periods of each type of day shall cover the whole day.
+# The same hours and fractions as the deterministic schedule of
+# case 20.
+# -------------------------------------------------------------
+day_type,from_hour,to_hour,target
+-(text),h,h,-(fraction)
+weekday,0,10,0
+weekday,10,17,0.6
+weekday,17,19,0.8
+weekday,19,21,0.6
+weekday,21,24,0
+saturday,0,10,0
+saturday,10,11,0.6
+saturday,11,13,0.9
+saturday,13,14,0.6
+saturday,14,21,0.3
+saturday,21,24,0
+closed,0,24,0

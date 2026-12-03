@@ -1,0 +1,84 @@
+# 17_Presence_targets.csv
+# Configuration file: presence targets of the occupants
+# -------------------------------------------------------------
+# For each profile and type of day, the probability that an
+# occupant is away, in the public zone of the apartment (kitchen
+# and living room) or in its private zone (bedrooms), by period of
+# the day. The Markov chain draws each new state from these
+# probabilities, so the shares of time follow them on average.
+# - profile: student, worker, unemployed or retired
+# - day_type:
+#   - workday: a working day (for a student, a school day)
+#   - telework: a working day at home (teleworking workers only)
+#   - free: weekend, holiday, and for students a school break
+# - from_hour, to_hour: the period, in local hours from 0 to 24
+# - p_away, p_public, p_private: the probabilities, which shall add
+#   up to 1 in each row
+# The periods of each profile and type of day shall cover the
+# whole day, without gaps or overlaps.
+# -------------------------------------------------------------
+profile,day_type,from_hour,to_hour,p_away,p_public,p_private
+-(text),-(text),h,h,-(fraction),-(fraction),-(fraction)
+student,workday,0,7,0.02,0.03,0.95
+student,workday,7,8,0.1,0.6,0.3
+student,workday,8,15,0.9,0.07,0.03
+student,workday,15,17,0.4,0.4,0.2
+student,workday,17,21,0.35,0.35,0.3
+student,workday,21,23,0.1,0.45,0.45
+student,workday,23,24,0.05,0.1,0.85
+student,free,0,9,0.03,0.02,0.95
+student,free,9,11,0.1,0.4,0.5
+student,free,11,14,0.45,0.35,0.2
+student,free,14,17,0.4,0.35,0.25
+student,free,17,21,0.55,0.25,0.2
+student,free,21,24,0.3,0.3,0.4
+worker,workday,0,6,0.02,0.02,0.96
+worker,workday,6,8,0.1,0.6,0.3
+worker,workday,8,9,0.7,0.2,0.1
+worker,workday,9,14,0.95,0.03,0.02
+worker,workday,14,16,0.75,0.2,0.05
+worker,workday,16,18,0.8,0.15,0.05
+worker,workday,18,21,0.3,0.6,0.1
+worker,workday,21,23,0.1,0.65,0.25
+worker,workday,23,24,0.05,0.15,0.8
+worker,telework,0,6,0.02,0.02,0.96
+worker,telework,6,8,0.05,0.65,0.3
+worker,telework,8,14,0.05,0.8,0.15
+worker,telework,14,16,0.15,0.75,0.1
+worker,telework,16,18,0.1,0.75,0.15
+worker,telework,18,21,0.35,0.55,0.1
+worker,telework,21,23,0.1,0.65,0.25
+worker,telework,23,24,0.05,0.15,0.8
+worker,free,0,9,0.02,0.03,0.95
+worker,free,9,11,0.15,0.65,0.2
+worker,free,11,14,0.5,0.4,0.1
+worker,free,14,17,0.45,0.45,0.1
+worker,free,17,21,0.55,0.35,0.1
+worker,free,21,24,0.25,0.45,0.3
+unemployed,workday,0,8,0.02,0.03,0.95
+unemployed,workday,8,10,0.1,0.7,0.2
+unemployed,workday,10,13,0.45,0.45,0.1
+unemployed,workday,13,16,0.2,0.7,0.1
+unemployed,workday,16,20,0.4,0.5,0.1
+unemployed,workday,20,23,0.1,0.7,0.2
+unemployed,workday,23,24,0.05,0.2,0.75
+unemployed,free,0,9,0.02,0.03,0.95
+unemployed,free,9,11,0.1,0.65,0.25
+unemployed,free,11,14,0.45,0.45,0.1
+unemployed,free,14,17,0.35,0.55,0.1
+unemployed,free,17,21,0.5,0.4,0.1
+unemployed,free,21,24,0.2,0.45,0.35
+retired,workday,0,8,0.01,0.02,0.97
+retired,workday,8,10,0.05,0.8,0.15
+retired,workday,10,13,0.5,0.45,0.05
+retired,workday,13,17,0.1,0.8,0.1
+retired,workday,17,20,0.35,0.6,0.05
+retired,workday,20,23,0.03,0.85,0.12
+retired,workday,23,24,0.02,0.18,0.8
+retired,free,0,8,0.01,0.02,0.97
+retired,free,8,10,0.05,0.8,0.15
+retired,free,10,14,0.45,0.5,0.05
+retired,free,14,17,0.1,0.8,0.1
+retired,free,17,20,0.4,0.55,0.05
+retired,free,20,23,0.05,0.8,0.15
+retired,free,23,24,0.02,0.18,0.8

@@ -1,0 +1,85 @@
+# 17_Envelope_layers.csv
+# Configuration file: layer sets of the Spanish envelope levels
+# -------------------------------------------------------------
+# One row per layer of each layer set.
+# - layer_set: the name of the set
+# - element: facade, roof (the ceiling of the top floor, under the
+#   ventilated attic) or floor (over the garage)
+# - position: the order of the layer. In a facade, from the outside
+#   to the inside; in a roof, from the attic to the room; in a
+#   floor, from below (the garage) to above.
+# - material: the material of the layer (16_Envelope_materials.csv)
+# - thickness: the thickness of the layer; - for a layer without
+#   mass, whose resistance is that of its material. In the
+#   adjustable layer it is replaced by the thickness of each level
+#   (19_Envelope_levels.csv); a layer of 0 cm is left out.
+# - role: finish, insulation, main (the leaf or slab), cavity or
+#   lining
+# - adjustable: 1 for the insulation layer whose thickness is set
+#   by level and zone, 0 for the others
+# The floor between the retail unit and the apartments is not here:
+# it keeps the layers of the model in every level.
+# -------------------------------------------------------------
+layer_set,element,position,material,thickness,role,adjustable
+-(text),-(text),-(count),-(text),cm,-(text),-(boolean 0/1)
+#
+# Facades
+facade_solid,facade,1,render_cement,2,finish,0
+facade_solid,facade,2,brick_solid,24,main,0
+facade_solid,facade,3,gypsum_plaster,2,lining,0
+facade_half_foot,facade,1,render_cement,2,finish,0
+facade_half_foot,facade,2,brick_perforated,12,main,0
+facade_half_foot,facade,3,gypsum_plaster,2,lining,0
+facade_cavity,facade,1,render_cement,2,finish,0
+facade_cavity,facade,2,brick_hollow_12,12,main,0
+facade_cavity,facade,3,air_cavity_wall,3,cavity,0
+facade_cavity,facade,4,brick_hollow_4,4,lining,0
+facade_cavity,facade,5,gypsum_plaster,2,lining,0
+facade_etics_double,facade,1,render_cement,1,finish,0
+facade_etics_double,facade,2,ins_eps,4,insulation,1
+facade_etics_double,facade,3,brick_perforated,12,main,0
+facade_etics_double,facade,4,air_cavity_wall,2,cavity,0
+facade_etics_double,facade,5,brick_hollow_7,7,lining,0
+facade_etics_double,facade,6,gypsum_plaster,2,lining,0
+facade_etics_model,facade,1,render_cement,1,finish,0
+facade_etics_model,facade,2,ins_eps,0,insulation,1
+facade_etics_model,facade,3,Ext_Brick_Wall,24,main,0
+facade_etics_model,facade,4,Air_Gap_5cm,5,cavity,0
+facade_etics_model,facade,5,Gypsum_Board,1.5,lining,0
+facade_ventilated_model,facade,1,Facade_Insulation,0,insulation,1
+facade_ventilated_model,facade,2,Ext_Brick_Wall,24,main,0
+facade_ventilated_model,facade,3,Air_Gap_5cm,5,cavity,0
+facade_ventilated_model,facade,4,Gypsum_Board,1.5,lining,0
+#
+# Ceiling of the top floor
+roof_vault,roof,1,slab_brick_vault,12,main,0
+roof_vault,roof,2,gypsum_plaster,2,lining,0
+roof_slab,roof,1,slab_ceramic,25,main,0
+roof_slab,roof,2,gypsum_plaster,2,lining,0
+roof_slab_insulated,roof,1,Attic_Concrete_Topping,5,finish,0
+roof_slab_insulated,roof,2,Attic_Slab_Insulation,4,insulation,1
+roof_slab_insulated,roof,3,slab_ceramic,25,main,0
+roof_slab_insulated,roof,4,gypsum_plaster,2,lining,0
+roof_model,roof,1,Attic_Concrete_Topping,5,finish,0
+roof_model,roof,2,Attic_Slab_Insulation,0,insulation,1
+roof_model,roof,3,Interior_Slab_Concrete,20,main,0
+roof_model,roof,4,Ceiling_Gypsum_Finish,1.5,lining,0
+#
+# Floors over the garage
+floor_vault,floor,1,gypsum_plaster,2,lining,0
+floor_vault,floor,2,slab_brick_vault,12,main,0
+floor_vault,floor,3,render_cement,2,finish,0
+floor_vault,floor,4,tile_ceramic,2,finish,0
+floor_slab,floor,1,gypsum_plaster,2,lining,0
+floor_slab,floor,2,slab_ceramic,25,main,0
+floor_slab,floor,3,render_cement,2,finish,0
+floor_slab,floor,4,tile_ceramic,2,finish,0
+floor_slab_insulated,floor,1,Garage_Floor_Insulation,2,insulation,1
+floor_slab_insulated,floor,2,slab_ceramic,25,main,0
+floor_slab_insulated,floor,3,render_cement,2,finish,0
+floor_slab_insulated,floor,4,tile_ceramic,2,finish,0
+floor_model,floor,1,Suspended_Ceiling_Tile,1.5,lining,0
+floor_model,floor,2,Suspended_Ceiling_Cavity,-,cavity,0
+floor_model,floor,3,Garage_Floor_Insulation,0,insulation,1
+floor_model,floor,4,Concrete_Slab_25,25,main,0
+floor_model,floor,5,Flooring_5cm,5,finish,0

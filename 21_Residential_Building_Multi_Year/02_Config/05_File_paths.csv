@@ -1,0 +1,45 @@
+# 05_File_paths.csv
+# Configuration file: paths of the files and folders of the project
+# -------------------------------------------------------------
+# The single list of the paths that the code reads and writes.
+# The code reads each one as paths$<key>, and never writes a path
+# of its own. The paths are relative to the root of the repository.
+# - key: the name of the path in the list paths
+# - path: the path, with / between folders
+# - check: 1 when the file or folder must exist before the run
+#   starts; 0 for what the run itself creates
+# The weather files of several years are copied by the user into
+# the folder of multi-year weather files, shared by every model.
+# This file itself, and read_config_table.R and build_paths.R,
+# which read it, are the only paths written in the code.
+# -------------------------------------------------------------
+key,path,check
+-,-(text),-(boolean 0/1)
+#
+# Configuration
+libraries_file,21_Residential_Building_Multi_Year/02_Config/00_Libraries.txt,1
+computing_file,21_Residential_Building_Multi_Year/02_Config/06_Computing.csv,1
+parameter_ranges_file,21_Residential_Building_Multi_Year/02_Config/08_Parameter_ranges.csv,1
+simulation_file,21_Residential_Building_Multi_Year/02_Config/10_Simulation.csv,1
+weather_selection_file,21_Residential_Building_Multi_Year/02_Config/11_Weather_selection.csv,1
+output_variables_file,21_Residential_Building_Multi_Year/02_Config/12_Output_variables.csv,1
+hvac_sizing_file,21_Residential_Building_Multi_Year/02_Config/13_HVAC_Sizing.csv,1
+#
+# Code
+functions_folder,21_Residential_Building_Multi_Year/03_Functions,1
+models_folder,21_Residential_Building_Multi_Year/05_Models,1
+#
+# Data
+model_file,21_Residential_Building_Multi_Year/05_Models/Residential_Building_Multi_Year.idf,1
+#
+# Weather files
+multi_year_weather_folder,11_Weather_Files/02_Multi_Year,1
+#
+# Outputs
+run_model_file,21_Residential_Building_Multi_Year/90_Output/00_Model/Residential_Building_Multi_Year_run.idf,0
+cut_weather_folder,21_Residential_Building_Multi_Year/90_Output/00_Model/Weather,0
+sized_model_folder,21_Residential_Building_Multi_Year/90_Output/00_Model,0
+raw_output_folder,21_Residential_Building_Multi_Year/90_Output/01_Raw,0
+series_folder,21_Residential_Building_Multi_Year/90_Output/02_Series,0
+summary_folder,21_Residential_Building_Multi_Year/90_Output/03_Summary,0
+annual_summary_file,21_Residential_Building_Multi_Year/90_Output/03_Summary/annual_summary.csv,0

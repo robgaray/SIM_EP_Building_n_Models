@@ -1,0 +1,40 @@
+# 18_Apartment_zones.csv
+# Configuration file: zones of each apartment
+# -------------------------------------------------------------
+# Each apartment of the model is split into two thermal zones.
+# - apartment: the name of the apartment (floor and apartment)
+# - public_zone: the zone of the kitchen and living room
+# - private_zone: the zone of the bedrooms
+# The public zone is the one with the sunnier façade (south, then
+# east or west).
+# -------------------------------------------------------------
+apartment,public_zone,private_zone
+-(text),-(text),-(text)
+F1_APT1,F1_APT1_S,F1_APT1_W
+F1_APT2,F1_APT2_S,F1_APT2_E
+F1_APT3,F1_APT3_E,F1_APT3_N
+F1_APT4,F1_APT4_W,F1_APT4_N
+F2_APT1,F2_APT1_S,F2_APT1_W
+F2_APT2,F2_APT2_S,F2_APT2_E
+F2_APT3,F2_APT3_E,F2_APT3_N
+F2_APT4,F2_APT4_W,F2_APT4_N
+F3_APT1,F3_APT1_S,F3_APT1_W
+F3_APT2,F3_APT2_S,F3_APT2_E
+F3_APT3,F3_APT3_E,F3_APT3_N
+F3_APT4,F3_APT4_W,F3_APT4_N
+F4_APT1,F4_APT1_S,F4_APT1_W
+F4_APT2,F4_APT2_S,F4_APT2_E
+F4_APT3,F4_APT3_E,F4_APT3_N
+F4_APT4,F4_APT4_W,F4_APT4_N
+F5_APT1,F5_APT1_S,F5_APT1_W
+F5_APT2,F5_APT2_S,F5_APT2_E
+F5_APT3,F5_APT3_E,F5_APT3_N
+F5_APT4,F5_APT4_W,F5_APT4_N
+F6_APT1,F6_APT1_S,F6_APT1_W
+F6_APT2,F6_APT2_S,F6_APT2_E
+F6_APT3,F6_APT3_E,F6_APT3_N
+F6_APT4,F6_APT4_W,F6_APT4_N
+F7_APT1,F7_APT1_S,F7_APT1_W
+F7_APT2,F7_APT2_S,F7_APT2_E
+F7_APT3,F7_APT3_E,F7_APT3_N
+F7_APT4,F7_APT4_W,F7_APT4_N

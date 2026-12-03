@@ -1,0 +1,25 @@
+# 20_Plots.csv
+# Configuration file: graphs of the occupancy profiles
+# -------------------------------------------------------------
+# - width, height: size of each image
+# - cex_title, cex_label, cex_axis, cex_legend: text sizes
+# - line_width: width of the lines
+# - example_apartment: the apartment shown in the graph of one
+#   apartment
+# - example_start_day, example_days: first day of the year and
+#   number of days shown in the graphs of one apartment and of the
+#   retail unit
+# - file_extension: extension of the image files
+# -------------------------------------------------------------
+parameter,value,unit
+width,1600,px
+height,1000,px
+cex_title,2.0,-
+cex_label,1.8,-
+cex_axis,1.6,-
+cex_legend,1.5,-
+line_width,2,-
+example_apartment,F3_APT2,-(text)
+example_start_day,58,day
+example_days,14,day
+file_extension,jpg,-(text)

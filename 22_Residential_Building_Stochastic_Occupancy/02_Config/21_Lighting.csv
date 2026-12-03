@@ -1,0 +1,33 @@
+# 21_Lighting.csv
+# Configuration file: lighting tied to the occupancy
+# -------------------------------------------------------------
+# The lighting of a zone is the fraction of this table for its
+# type of zone and hour, when the zone is occupied, and 0 when it
+# is not:
+# - public: the zone of the kitchen and living room of an
+#   apartment, lit when at least one occupant is in it
+# - private: the zone of the bedrooms, lit when at least one
+#   occupant is in it; 0 from 0 to 7 h, while they sleep
+# - retail: the retail unit, lit while it is open
+# The fractions are those of the deterministic lighting schedules
+# of the base model (Residential_Lighting,
+# Residential_Lighting_Private and Retail_Lighting). The equipment
+# keeps its schedules, whatever the occupancy.
+# - zone_type: public, private or retail
+# - from_hour, to_hour: the period, in local hours from 0 to 24
+# - fraction: the fraction of the design lighting power
+# The periods of each type of zone shall cover the whole day.
+# -------------------------------------------------------------
+zone_type,from_hour,to_hour,fraction
+-(text),h,h,-(fraction)
+public,0,7,0.05
+public,7,9,0.4
+public,9,18,0.1
+public,18,23,0.7
+public,23,24,0.1
+private,0,7,0
+private,7,9,0.4
+private,9,18,0.1
+private,18,23,0.7
+private,23,24,0.1
+retail,0,24,1

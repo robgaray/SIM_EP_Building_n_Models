@@ -1,0 +1,107 @@
+# 14_Envelope_variants.csv
+# Configuration file: envelope variants the model is simulated with
+# -------------------------------------------------------------
+# One row per envelope variant. The model is simulated with every
+# weather file of 11_Weather_selection.csv with run = 1 and every
+# variant with run = 1, one run per pair. MODEL is the model as it
+# is written. A new-build level takes the values of its level for
+# the CTE zone of a Spanish weather file (19_Envelope_levels.csv),
+# or those of the typology of the country of the weather file
+# (25_Envelope_country_levels.csv). A retrofit starts from one of
+# the four levels before the CTE and renews some of its elements.
+# - variant: the name of the variant, which the models and the
+#   series of its runs carry
+# - level: the new-build level, or the starting level of a
+#   retrofit; - for MODEL
+# - package: the elements that a retrofit renews: W the windows,
+#   W+F the windows and the facade, W+F+R the windows, the facade
+#   and the ceiling of the top floor; - for a new-build level
+# - standard: what the retrofit complies with: CTE2006, CTE2013 or
+#   CTE2019, the requirements for retrofits of that version of the
+#   CTE (20_Envelope_retrofit_requirements.csv), which apply to the
+#   weather files that take the Spanish levels; usual or advanced,
+#   the refurbishment levels of TABULA/EPISCOPE
+#   (26_Envelope_country_retrofits.csv), which apply to the weather
+#   files of the other countries. A pair of weather file and
+#   variant that does not apply is not simulated, and the console
+#   says so. - for a new-build level.
+# - run: 1 to simulate the model with this variant, 0 not to
+# -------------------------------------------------------------
+variant,level,package,standard,run
+-(text),-(text),-(text),-(text),-(boolean 0/1)
+#
+# The model as it is written
+MODEL,-,-,-,1
+#
+# New-build levels
+PRE1940,PRE1940,-,-,0
+1940_1959,1940_1959,-,-,0
+1960_1979,1960_1979,-,-,0
+NBE79,NBE79,-,-,0
+CTE2006,CTE2006,-,-,0
+CTE2013,CTE2013,-,-,0
+CTE2019,CTE2019,-,-,0
+#
+# Spanish retrofits
+PRE1940_W_CTE2006,PRE1940,W,CTE2006,0
+PRE1940_W+F_CTE2006,PRE1940,W+F,CTE2006,0
+PRE1940_W+F+R_CTE2006,PRE1940,W+F+R,CTE2006,0
+PRE1940_W_CTE2013,PRE1940,W,CTE2013,0
+PRE1940_W+F_CTE2013,PRE1940,W+F,CTE2013,0
+PRE1940_W+F+R_CTE2013,PRE1940,W+F+R,CTE2013,0
+PRE1940_W_CTE2019,PRE1940,W,CTE2019,0
+PRE1940_W+F_CTE2019,PRE1940,W+F,CTE2019,0
+PRE1940_W+F+R_CTE2019,PRE1940,W+F+R,CTE2019,0
+1940_1959_W_CTE2006,1940_1959,W,CTE2006,0
+1940_1959_W+F_CTE2006,1940_1959,W+F,CTE2006,0
+1940_1959_W+F+R_CTE2006,1940_1959,W+F+R,CTE2006,0
+1940_1959_W_CTE2013,1940_1959,W,CTE2013,0
+1940_1959_W+F_CTE2013,1940_1959,W+F,CTE2013,0
+1940_1959_W+F+R_CTE2013,1940_1959,W+F+R,CTE2013,0
+1940_1959_W_CTE2019,1940_1959,W,CTE2019,0
+1940_1959_W+F_CTE2019,1940_1959,W+F,CTE2019,0
+1940_1959_W+F+R_CTE2019,1940_1959,W+F+R,CTE2019,0
+1960_1979_W_CTE2006,1960_1979,W,CTE2006,0
+1960_1979_W+F_CTE2006,1960_1979,W+F,CTE2006,0
+1960_1979_W+F+R_CTE2006,1960_1979,W+F+R,CTE2006,0
+1960_1979_W_CTE2013,1960_1979,W,CTE2013,0
+1960_1979_W+F_CTE2013,1960_1979,W+F,CTE2013,0
+1960_1979_W+F+R_CTE2013,1960_1979,W+F+R,CTE2013,0
+1960_1979_W_CTE2019,1960_1979,W,CTE2019,0
+1960_1979_W+F_CTE2019,1960_1979,W+F,CTE2019,0
+1960_1979_W+F+R_CTE2019,1960_1979,W+F+R,CTE2019,0
+NBE79_W_CTE2006,NBE79,W,CTE2006,0
+NBE79_W+F_CTE2006,NBE79,W+F,CTE2006,0
+NBE79_W+F+R_CTE2006,NBE79,W+F+R,CTE2006,0
+NBE79_W_CTE2013,NBE79,W,CTE2013,0
+NBE79_W+F_CTE2013,NBE79,W+F,CTE2013,0
+NBE79_W+F+R_CTE2013,NBE79,W+F+R,CTE2013,0
+NBE79_W_CTE2019,NBE79,W,CTE2019,0
+NBE79_W+F_CTE2019,NBE79,W+F,CTE2019,0
+NBE79_W+F+R_CTE2019,NBE79,W+F+R,CTE2019,0
+#
+# Retrofits of TABULA/EPISCOPE (other countries)
+PRE1940_W_usual,PRE1940,W,usual,0
+PRE1940_W+F_usual,PRE1940,W+F,usual,0
+PRE1940_W+F+R_usual,PRE1940,W+F+R,usual,0
+PRE1940_W_advanced,PRE1940,W,advanced,0
+PRE1940_W+F_advanced,PRE1940,W+F,advanced,0
+PRE1940_W+F+R_advanced,PRE1940,W+F+R,advanced,0
+1940_1959_W_usual,1940_1959,W,usual,0
+1940_1959_W+F_usual,1940_1959,W+F,usual,0
+1940_1959_W+F+R_usual,1940_1959,W+F+R,usual,0
+1940_1959_W_advanced,1940_1959,W,advanced,0
+1940_1959_W+F_advanced,1940_1959,W+F,advanced,0
+1940_1959_W+F+R_advanced,1940_1959,W+F+R,advanced,0
+1960_1979_W_usual,1960_1979,W,usual,0
+1960_1979_W+F_usual,1960_1979,W+F,usual,0
+1960_1979_W+F+R_usual,1960_1979,W+F+R,usual,0
+1960_1979_W_advanced,1960_1979,W,advanced,0
+1960_1979_W+F_advanced,1960_1979,W+F,advanced,0
+1960_1979_W+F+R_advanced,1960_1979,W+F+R,advanced,0
+NBE79_W_usual,NBE79,W,usual,0
+NBE79_W+F_usual,NBE79,W+F,usual,0
+NBE79_W+F+R_usual,NBE79,W+F+R,usual,0
+NBE79_W_advanced,NBE79,W,advanced,0
+NBE79_W+F_advanced,NBE79,W+F,advanced,0
+NBE79_W+F+R_advanced,NBE79,W+F+R,advanced,0

@@ -1,0 +1,10 @@
+# Weather files of several years, copied here by the user. They
+# stay out of git, apart from the files that keep the folder and
+# the ten-year ERA5 file of Bilbao, kept as an example.
+/*
+!/.gitkeep
+!/.gitignore
+!/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025/
+/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025/*
+!/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025/.gitkeep
+!/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025/ESP_PV_Bilbao.AP.080250_ERA5.2016-2025.epw.gz

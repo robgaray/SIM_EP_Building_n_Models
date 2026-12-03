@@ -1,0 +1,47 @@
+# 16_Envelope_materials.csv
+# Configuration file: materials of the Spanish envelope levels
+# -------------------------------------------------------------
+# One row per material of the layer sets of 17_Envelope_layers.csv.
+# - material: the name of the material. The materials of the model
+#   keep the name of their object in the model.
+# - description: what the material is
+# - conductivity, density, specific_heat: the properties of the
+#   material; - for a layer without mass
+# - resistance: the thermal resistance of a layer without mass (an
+#   air cavity); - for the other materials
+# - source: where the values come from. CEC is the Catalogo de
+#   Elementos Constructivos del CTE (IETcc, version 6.3, 2010),
+#   whose masonry and slabs are given as a resistance for a
+#   thickness: their conductivity is thickness / resistance.
+# -------------------------------------------------------------
+material,description,conductivity,density,specific_heat,resistance,source
+-(text),-(text),W/mK,kg/m3,J/kgK,m2K/W,-(text)
+#
+# Materials of the catalogue
+render_cement,Cement or lime render and bedding mortar,1.3,1900,1000,-,CEC 3.5 mortar 1800-2000 kg/m3
+brick_solid,Solid brick masonry of one foot (LM),1.41,2140,1000,-,CEC 3.17.1 R 0.17 for 24 cm
+brick_perforated,Perforated brick masonry of half a foot (LP),0.55,1020,1000,-,CEC 3.17.1 R 0.21 for 11.5 cm
+brick_hollow_12,Hollow brick masonry of half a foot (LH triple),0.5,920,1000,-,CEC 3.17.1 R 0.23 for 11.5 cm
+brick_hollow_7,Hollow brick partition of 7 cm (LH double),0.44,930,1000,-,CEC 3.17.1 R 0.16 for 7 cm
+brick_hollow_4,Hollow brick partition of 4 cm (LH single),0.44,1000,1000,-,CEC 3.17.1 R 0.09 for 4 cm
+air_cavity_wall,Unventilated vertical air cavity of 2 to 5 cm,-,-,-,0.17,DA DB-HE/1 table 2
+gypsum_plaster,Gypsum plaster,0.57,1150,1000,-,CEC 3.7 plaster 1000-1300 kg/m3
+ins_eps,Expanded polystyrene (EPS) of the external insulation system,0.039,20,1450,-,CEC 3.8.1 recommended value; density assumed
+slab_brick_vault,Slab of steel joists and solid brick vaults,0.96,2170,1000,-,CEC 3.17.1 LM half foot R 0.12 (approximation)
+slab_ceramic,One-way slab with ceramic infill blocks of 25 cm,0.89,1220,1000,-,CEC 3.18.1 R 0.28 for 25 cm
+tile_ceramic,Ceramic floor tile,1.0,2000,800,-,CEC 3.14
+#
+# Materials of the model
+Ext_Brick_Wall,Brick masonry leaf of the model,1.33,1600,840,-,model
+Air_Gap_5cm,Air gap of the facade of the model,0.29,1.2,1000,-,model
+Gypsum_Board,Gypsum board lining of the model,0.25,900,1000,-,model
+Facade_Insulation,Insulation of the ventilated facade of the model,0.036,30,1000,-,model; within CEC 3.8.1 mineral wool
+Attic_Concrete_Topping,Concrete topping over the attic insulation of the model,1.65,2300,1000,-,model
+Attic_Slab_Insulation,Insulation over the top-floor slab of the model,0.036,30,1000,-,model; within CEC 3.8.1 mineral wool
+Interior_Slab_Concrete,Concrete slab of the model,1.65,2300,1000,-,model
+Ceiling_Gypsum_Finish,Gypsum ceiling finish of the model,0.25,900,1000,-,model
+Suspended_Ceiling_Tile,Suspended ceiling tile of the model,0.058,300,1000,-,model
+Suspended_Ceiling_Cavity,Service cavity over the suspended ceiling of the model,-,-,-,0.18,model
+Garage_Floor_Insulation,Insulation under the floor slabs of the model,0.035,30,1000,-,model; within CEC 3.8.1 mineral wool
+Concrete_Slab_25,Concrete slab of 25 cm of the model,1.65,2300,1000,-,model
+Flooring_5cm,Flooring finish of the model,1.4,2000,1000,-,model

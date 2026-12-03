@@ -1,0 +1,14 @@
+# 16_Occupant_profiles.csv
+# Configuration file: profiles of the occupants
+# -------------------------------------------------------------
+# - profile: student, worker, unemployed or retired
+# - probability: probability that an occupant has the profile.
+#   The probabilities shall add up to 1.
+# Only workers can telework (13_Occupancy.csv).
+# -------------------------------------------------------------
+profile,probability
+-(text),-(fraction)
+student,0.20
+worker,0.45
+unemployed,0.10
+retired,0.25
