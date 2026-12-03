@@ -12,3 +12,9 @@ Respuestas del usuario a las preguntas 65 a 68 de `20261127c_Estado_Fase2_Calida
   - los dos cambios de `10_Project.md` (inicial `H_` y frase de las variantes del caso 20).
 
 La decisión de las potencias se escribe junto con el código del modo `pre_simulation`.
+
+## Preguntas de la validación del dimensionado por presimulación
+
+Preguntas de `20261203b_Estado_Prediseno_Potencias.md`.
+
+- **69A:** se mantiene la mediana de las 56 zonas para la calefacción de todas las viviendas. El déficit de la última planta en los edificios con cubierta antigua (hasta un 19 % de sus horas, hasta un 3 % del total de viviendas) se documenta como problema conocido («Known issues» del `README.md` y `Simulation.md` del caso 20).

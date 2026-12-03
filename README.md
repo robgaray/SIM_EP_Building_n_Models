@@ -106,6 +106,10 @@ This repository will grow in several ways:
 - More results: other output variables, other time steps, and new ways to summarise and compare the simulations.
 - Tools that use the data of reference to test the calibration and validation of building energy models.
 
+## Known issues
+
+- In case 20, every apartment zone gets the same heating capacity: the middle value (the median) of the capacities that the pre-simulation finds for the 56 zones. This stands for the same equipment in every flat. In buildings with an old roof (the variant `PRE1940`, and the retrofits of windows and facade that keep the old roof), the flats of the top floor lose much more heat than the others. There, the top-floor zones stay below their heating setpoint in up to about 19 % of their hours, and all the apartment zones together in up to about 3 % of their hours, instead of about 1 %. The shortfall is real in the results: it stays in the top floor, where it can be seen and measured in the series.
+
 ## Versions
 
 The repository is developed in a private working copy. Versions are published here from time to time. Each version is the state of the repository on its date. The number of a version grows by 0.1 with each published version while the repository is in its alpha stage.
