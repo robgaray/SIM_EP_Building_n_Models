@@ -2,6 +2,10 @@
 
 Automatically generated (LLM) EnergyPlus simulation files for reference, and testing of automated model validation processes.
 
+**Version 0.4 (alpha).** See "Versions" below.
+
+> **Alpha stage.** This repository is in an early stage of development. Its models, code, configuration and results may change from one version to the next without keeping compatibility, and they have not been fully validated. It is made public before it is finished because collaborators already use its content. Use it with care, check the results you rely on, and state the version you used when you cite or share them.
+
 ## About this repository
 
 This repository holds a set of building energy models for EnergyPlus, together with the code that runs the simulations and saves their results. The weather files they are simulated with are copied by the user into the folder `11_Weather_Files/` (see "Weather data" below).
@@ -101,6 +105,48 @@ This repository will grow in several ways:
 - More weather data: other locations, other periods, and weather files of several years.
 - More results: other output variables, other time steps, and new ways to summarise and compare the simulations.
 - Tools that use the data of reference to test the calibration and validation of building energy models.
+
+## Versions
+
+The repository is developed in a private working copy. Versions are published here from time to time. Each version is the state of the repository on its date. The number of a version grows by 0.1 with each published version while the repository is in its alpha stage.
+
+| Version | Date | Content |
+| --- | --- | --- |
+| 0.4 | December 2026 | First public version. Envelope variants of case 20, and heating and cooling capacities sized for each run. |
+| 0.3 | November 2026 | HVAC variants, Shiny interface, lighting tied to occupancy, shared weather folder and heating and cooling capacities from the degree-days. |
+| 0.2 | November 2026 | Repository structure, simulation code of the residential building, weather files, and cases 21 and 22. |
+| 0.1 | September 2026 | First EnergyPlus model of the residential building. |
+
+### Version 0.4
+
+- Case 20 can be simulated with envelope variants: the construction of other periods (from before 1940 to the Spanish CTE 2019) and their retrofits. Spanish weather files take the Spanish values of their climate zone. Weather files of other countries take the values of their national typology of TABULA. By default, only the model as it is written is simulated.
+- The documentation of the envelope variants gives the source of every value.
+- The Shiny interface lets the user choose the envelope variants of case 20.
+- In case 20, the heating and cooling capacities of each run are sized by a first simulation of the same run without capacity limits. The capacity of each system is the 99th percentile of its hourly load, rounded up to 500 W. A run then takes about one and a half times as long.
+- The annual summary of case 20 gives the envelope variant, the climate zone and the heat loss coefficients of each run.
+
+### Version 0.3
+
+- HVAC variants of the model of case 20 (`13_HVAC_Variants/`): heating and cooling of the apartments and of the retail unit, each unlimited, manual or autosized.
+- Shiny interface (`70_Shiny_Interface/`): it edits the configuration of every part, runs it, and shows its log and its outputs.
+- Heating and cooling are given separately for the residential zones and for the retail unit.
+- Lighting is only on when its zone is occupied.
+- Every case reads its weather files from the shared folder `11_Weather_Files/`. The example ERA5 file of Bilbao (2016 to 2025) is included.
+- Case 21 simulates the real years 2023 to 2025 by default, leap days included, and several of its errors were corrected.
+- The heating and cooling capacities of every case are sized from the heating and cooling degree-days of the weather file.
+- The full lists of weather files are back in the configuration of each case, all of them inactive except Bilbao.
+
+### Version 0.2
+
+- The repository gets its folder structure: one folder per case, shared weather files and documentation.
+- Case 20: simulation of the residential building with EnergyPlus 26.1, and series of its output variables.
+- Weather files of the Spanish provincial capitals and of the main European cities.
+- Case 21: the residential building simulated with several real years of weather data (ERA5).
+- Case 22: the residential building with stochastic occupancy.
+
+### Version 0.1
+
+- First EnergyPlus model of the residential building, generated with the help of large language models.
 
 ## Authorship
 
