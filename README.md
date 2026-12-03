@@ -69,7 +69,7 @@ How to run a case and how to read its results is explained in `99_Readme/<case>/
 
 The heating and cooling systems of the building have limited capacities, like real equipment. Each case sizes them before it simulates the model, so that a cold climate or an old building gets more heating and a hot climate more cooling.
 
-In case 20, by default, each run (one weather file with one envelope variant) is first simulated without capacity limits. The capacity of each system is then the load that is exceeded in only 1 % of the hours of that simulation, rounded up to the next 500 W, and the run is simulated again with it. So the capacities follow both the climate and the envelope, and a run takes about twice as long as one simulation.
+In case 20, by default, each run (one weather file with one envelope variant) is first simulated without capacity limits. The capacity of each system is then the load that is exceeded in only 1 % of the hours of that simulation, rounded up to the next 500 W, and the run is simulated again with it. So the capacities follow both the climate and the envelope, and a run takes about one and a half times as long.
 
 Cases 21 and 22 size the capacities from the annual heating and cooling degree-days of the weather file (HDD and CDD, from the daily mean temperatures, with a base of 15 °C); case 20 can also do so. Case 21 uses their mean over all the complete years of its multi-year weather file. The capacities are, before rounding up to the next 500 W:
 
@@ -90,7 +90,7 @@ For Bilbao (SWEC typical year) this gives 1 000 W per apartment zone, 5 000 W of
    Rscript 20_Residential_Building/Main.R
    ```
 
-The results (the model simulated in each run, with its capacities, the series of the output variables as CSV and RDS files, an annual summary with the degree-days, the sizing and the capacities of each run, and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. A run is one weather file, and in case 20 one weather file with one envelope variant. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes (about twice as long in case 20 with its pre-simulation), and its series take several hundred MB.
+The results (the model simulated in each run, with its capacities, the series of the output variables as CSV and RDS files, an annual summary with the degree-days, the sizing and the capacities of each run, and the tables of EnergyPlus) are written to the `90_Output/` folder of the case. A run is one weather file, and in case 20 one weather file with one envelope variant. They are not kept in git: they are made again by running the case. A one-year run takes a few minutes (about one and a half times as long in case 20, with its pre-simulation), and its series take several hundred MB.
 
 ## Future development
 

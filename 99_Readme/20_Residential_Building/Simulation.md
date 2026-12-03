@@ -35,7 +35,7 @@ By default, each run is simulated twice, one simulation after the other:
 3. Each capacity is rounded up to the next 500 W, and it is never below 500 W. The maximum cooling air flow of the retail unit changes in proportion to its cooling capacity, so that the air is supplied at the same temperature at full capacity (0.4142 m³/s per 5 000 W).
 4. The simulation. The model of the run is simulated again with these capacities. Its results are the ones that are saved.
 
-So, in the 1 % hours of highest load, mostly the first hour after the night setback of the apartments, the zones stay below their heating setpoint for a while. In a normal run, this happens in about 1 % of the zone-hours. This is intended: real systems are not oversized, and the series show it.
+So, in the 1 % hours of highest load, mostly the first hour after the night setback of the apartments, the zones stay below their heating setpoint for a while. The typical apartment zone stays below its setpoint in about 1 % of the hours. The zones that need more heating than the typical one, such as those under an old roof, stay below it more often, so that in old buildings up to about 3 % of all the zone-hours of the apartments are below the setpoint. The retail unit stays below its heating setpoint, or above its cooling setpoint, for about 50 to 200 hours a year. This is intended: real systems are not oversized, and the series show it.
 
 The pre-simulation writes only the loads that it needs, so it is faster than the simulation. A run with a pre-simulation takes about one and a half times as long as a run without it. The capacities that the pre-simulation gives, and the load that set each one, are kept in `20_Residential_Building/90_Output/04_Presimulation/<run>_capacities.csv`.
 

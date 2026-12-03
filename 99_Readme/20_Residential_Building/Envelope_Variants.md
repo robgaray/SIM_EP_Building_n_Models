@@ -261,7 +261,13 @@ These are the values of an apartment zone, in W/K. The model as it is written (`
 
 An old building loses about twice as much heat as the model as it is written, so it needs about twice as much heating; a well insulated one needs less. So, by default, the capacities of each run are sized by a pre-simulation of that same run: the model with the envelope of the variant, simulated with the same weather file, without capacity limits. The capacity of each system is the load that is exceeded in only 1 % of the hours of that pre-simulation, rounded up to the next 500 W, and the run is then simulated with it. `Simulation.md` explains this in detail.
 
-So every variant gets capacities that suit its own envelope and climate, and the share of hours below the heating setpoint stays about the same in every variant, about 1 % of the hours.
+So every variant gets capacities that suit its own envelope and climate. A check with 25 runs (Bilbao, Burgos, Sevilla, Helsinki and Milan, each with `MODEL`, `PRE1940`, `NBE79`, `CTE2019` and the retrofit `1960_1979_W+F` to `CTE2019` or to `advanced`) gave:
+
+- Heating per apartment zone from 1 000 W (Sevilla, and the well insulated variants of Bilbao and Milan) to 2 500 W (`PRE1940` in Burgos). Retail heating from 1 500 W (Sevilla) to 22 500 W (`PRE1940` in Helsinki), and retail cooling from 4 000 W (`PRE1940` in Bilbao and Burgos) to 22 500 W (`CTE2019` in Milan).
+- Apartments: between 0.3 and 3.0 % of the zone-hours below the heating setpoint, 1.0 % in the middle run. The typical apartment zone stays below the setpoint in about 1 % of the hours, as intended. The share goes up in the variants with an old roof (`PRE1940`, and the retrofits that do not renew the roof): there the zones of the top floor need much more heating than the others, and the capacity of the typical zone leaves them below the setpoint more often, up to about 19 % of their hours.
+- Retail unit: between 68 and 199 hours below the heating setpoint, and between 50 and 124 hours above the cooling setpoint, in every variant and climate.
+
+The cooling of the retail unit is smaller in an old building, which loses more heat at night: 4 000 W in `PRE1940` in Bilbao against 12 000 W in the model.
 
 The capacities can also be sized from the degree-days of the weather file (`degree_days`). Those formulas were fitted with the envelope of the model, and do not follow the variants: an old variant then gets the capacities of the model, and its zones stay below the heating setpoint much more often.
 
