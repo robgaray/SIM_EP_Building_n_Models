@@ -371,7 +371,7 @@ The envelope variants of case 20 before 2006 replace the outdoor air of the apar
 
 ### 5.1 Apartments — Heating Only
 
-Each of the 56 apartment thermal zones is served by an idealized heating-only system with a capacity limit per zone. The model as written holds **1,000 W** per zone, the value for the Bilbao climate; the simulation of each case sizes it for the climate of each weather file ([§5.3](#53-design-rationale-for-capacity-limits)). There is no mechanical cooling in apartments; summer comfort relies on the passive ventilation strategy of [§4.2](#42-passive-free-cooling-ventilation--apartments-only).
+Each of the 56 apartment thermal zones is served by an idealized heating-only system with a capacity limit per zone. The model as written holds **1,000 W** per zone, the value for the Bilbao climate; the simulation of each case sizes it for each run ([§5.3](#53-design-rationale-for-capacity-limits)). There is no mechanical cooling in apartments; summer comfort relies on the passive ventilation strategy of [§4.2](#42-passive-free-cooling-ventilation--apartments-only).
 
 **Heating setpoint schedule (all days):**
 
@@ -384,7 +384,7 @@ The thermostat operates with a **±1 °C deadband** around whichever setpoint is
 
 ### 5.2 Retail Unit — Heating and Cooling
 
-The retail zone is served by an idealized system providing both heating and cooling, capacity-limited. The model as written holds **5,000 W heating** and **13,000 W cooling**, the values for the Bilbao climate; the simulation of each case sizes them for the climate of each weather file ([§5.3](#53-design-rationale-for-capacity-limits)).
+The retail zone is served by an idealized system providing both heating and cooling, capacity-limited. The model as written holds **5,000 W heating** and **13,000 W cooling**, the values for the Bilbao climate; the simulation of each case sizes them for each run ([§5.3](#53-design-rationale-for-capacity-limits)).
 
 **Setpoint schedule:**
 
@@ -403,7 +403,11 @@ Both systems are deliberately capacity-limited, rather than left unconstrained, 
 
 This is expected, measurable behavior — see the "Setpoint Not Met" output variables in [§10](#10-output-information) — rather than a modeling error. It is a useful diagnostic for evaluating whether the chosen capacities are adequate for the building's envelope and climate.
 
-A capacity that suits Bilbao is far too small in a cold climate and too large in a hot one. So the simulation of each case sizes the three capacities for the climate of each weather file, before the model is simulated with it. The sizing uses the annual heating degree-days (HDD) and cooling degree-days (CDD) of the weather file, both with a base temperature of 15 °C, the same as the heating gate of [§5.4](#54-heating-availability--heating-degree-day-gate). They are added up from the mean dry-bulb temperature of each day of the weather file: HDD = Σ max(0, 15 − daily mean), CDD = Σ max(0, daily mean − 15). The capacity of each system is then:
+A capacity that suits Bilbao is far too small in a cold climate or in an old building, and too large in a hot climate or in a well insulated one. So the simulation of each case sizes the three capacities for each run, before the model is simulated.
+
+In case 20, by default, each run is first simulated without capacity limits (a pre-simulation), with the same weather file and the same envelope. The capacity of each system is the 99th percentile of its hourly supply-air load in that pre-simulation: for the heating of the apartments, the median over the 56 apartment zones of the percentile of each zone, given to every zone; for the retail unit, that of its heating and of its cooling. Each capacity is rounded up to the next 500 W, with a minimum of 500 W, and the run is then simulated with these capacities. So the capacities follow both the climate and the envelope variant of the run.
+
+Cases 21 and 22, and case 20 when it is set so, size the capacities from the climate of the weather file alone. The sizing uses the annual heating degree-days (HDD) and cooling degree-days (CDD) of the weather file, both with a base temperature of 15 °C, the same as the heating gate of [§5.4](#54-heating-availability--heating-degree-day-gate). They are added up from the mean dry-bulb temperature of each day of the weather file: HDD = Σ max(0, 15 − daily mean), CDD = Σ max(0, daily mean − 15). The capacity of each system is then:
 
 | System | Capacity before rounding [W] |
 |---|---|
@@ -411,7 +415,7 @@ A capacity that suits Bilbao is far too small in a cold climate and too large in
 | Heating of the retail unit | 5.5 · HDD |
 | Cooling of the retail unit | 550 · √CDD |
 
-Each capacity is rounded up to the next 500 W, and is at least 500 W. The maximum cooling air flow rate of the retail unit changes in proportion to its cooling capacity (1.0769 m³/s at 13,000 W, the flow that cools the supply air by 10 K at full capacity), so that the supply air leaves at the same temperature at full capacity.
+Each capacity is rounded up to the next 500 W, and is at least 500 W, as with the pre-simulation. In both ways, the maximum cooling air flow rate of the retail unit changes in proportion to its cooling capacity (1.0769 m³/s at 13,000 W, the flow that cools the supply air by 10 K at full capacity), so that the supply air leaves at the same temperature at full capacity.
 
 The formulas were fitted on annual simulations of the model with 102 typical years of Spain and Europe, without capacity limits. They give the 99th percentile of the hourly load of each system: the capacity is exceeded in about 1 % of the hours of the year (about 88 h), mostly in the first hour after the night setback of the apartments. The square root follows the peak load, which depends on how cold or hot the climate gets more than on how long the season lasts. With these capacities, about 1 to 3 % of the zone-hours of the apartments stay below the heating setpoint in a normal year. Some examples:
 
@@ -421,7 +425,7 @@ The formulas were fitted on annual simulations of the model with 102 typical yea
 | Helsinki, TMYx | 3,138 | 222 | 2,000 W | 17,500 W | 8,500 W |
 | Sevilla, TMYx | 389 | 1,959 | 1,000 W | 2,500 W | 24,500 W |
 
-The base temperatures, the coefficients, the exponents and the rounding step are settings of each case, and each system can instead keep the capacity that the model gives (see the `Simulation.md` readme of each case). In case 20, the capacities also follow the envelope variant simulated, through its heat loss coefficient (see `Envelope_Variants.md`); with the envelope of the model they are those of the formulas above.
+These formulas do not follow the envelope variants of case 20. The base temperatures, the coefficients, the exponents, the percentile of the pre-simulation and the rounding step are settings of each case, and each system can instead keep the capacity that the model gives (see the `Simulation.md` readme of each case).
 
 ### 5.4 Heating Availability — Heating Degree Day Gate
 
@@ -744,7 +748,7 @@ This is implemented as a small Erl program: three sequential `SET` statements co
 | The three shading levels rarely all occur within one season | Validated over two diagnostic weeks: in May the zone never exceeds 22 °C so only levels 1 and 2 occur, while in July it almost always does when sunny, so the model jumps between levels 1 and 3. All three levels are reachable across a full year, but the intermediate level is inactive in summer |
 | No mechanical cooling in apartments | Summer comfort depends entirely on passive ventilation ([§4.2](#42-passive-free-cooling-ventilation--apartments-only)) and envelope performance; uncontrolled overheating will be reported where passive ventilation alone is insufficient, by design |
 | Idealized (Ideal Loads) HVAC delivery | Heating/cooling are capacity-limited idealized air systems, not named equipment; no part-load efficiency curves, distribution losses, or cycling beyond the explicit hysteresis of [§7.1](#71-thermostat-hysteresis-deadband-control) are represented |
-| No sizing-run-based autosizing | HVAC capacities are fixed values for each weather file, sized from its degree-days rather than by an EnergyPlus design-day sizing run, and ventilation rates are user-specified fixed values ([§5.3](#53-design-rationale-for-capacity-limits)); design-day results should be read with this in mind |
+| No sizing-run-based autosizing | HVAC capacities are fixed values for each run, sized from an annual pre-simulation without capacity limits (case 20) or from the degree-days of the weather file, rather than by an EnergyPlus design-day sizing run, and ventilation rates are user-specified fixed values ([§5.3](#53-design-rationale-for-capacity-limits)); design-day results should be read with this in mind |
 | Simplified glazing and construction properties | Windows use the `WindowMaterial:SimpleGlazingSystem` model (U/SHGC/VT only); opaque material properties are typical/generic values, not certified manufacturer data |
 | Weather file elevation discrepancy | `Site:Location` states 42 m (the verified real elevation of Bilbao Airport); the specific EPW file used embeds a different value. EnergyPlus automatically uses the weather file's own data, and the discrepancy is understood to originate there rather than in the model |
 

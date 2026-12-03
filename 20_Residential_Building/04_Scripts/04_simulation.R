@@ -6,18 +6,28 @@
 # -------------------------------------------------------------
 # Overall description
 # Sizes the heating and cooling capacities of the model of each
-# run for the climate of its weather file, from its degree-days,
-# and for its envelope, from its heat loss coefficient, writes
-# them into the model of the run, and simulates it with EnergyPlus
-# and the weather file. The runs are independent, so several of
-# them run at the same time, as many as parallel_runs. On Windows,
-# where R cannot share them out this way, they run one by one. A run that fails
-# does not stop the others: its exit status is kept, and the
-# treatment of the results reports it at the end.
+# run, writes them into the model of the run, and simulates it
+# with EnergyPlus and its weather file. Each system is sized as
+# the configuration says:
+# - pre_simulation: by a pre-simulation of the model of the run
+#   without capacity limit in that system, with the same weather
+#   file, just before the simulation of the run
+#   (simulate_run()). The capacity is the percentile of the hourly
+#   load of its supply air.
+# - degree_days: from the degree-days of the weather file, before
+#   any simulation starts
+# - model: the capacity of the model is kept
+# The degree-days of each weather file are computed for every run,
+# whatever the sizing, and given in the annual summary. The runs
+# are independent, so several of them run at the same time, as
+# many as parallel_runs; the pre-simulation and the simulation of
+# one run follow each other. On Windows, where R cannot share them
+# out this way, the runs go one by one. A run that fails does not
+# stop the others: its exit status is kept, and the treatment of
+# the results reports it at the end.
 # -------------------------------------------------------------
 # Inputs
 #   simulation_runs : data frame, from 03_envelope_variants.R
-#   heat_loss_base  : named numeric, from 03_envelope_variants.R
 #   paths           : list, from 01_initiation.R
 #   parameters      : list, from 01_initiation.R
 # -------------------------------------------------------------
@@ -25,23 +35,32 @@
 #   simulation_runs : data frame, with more columns:
 #                     - hdd, cdd: the annual heating and cooling
 #                       degree-days of the weather file [K.d]
+#                     - apt_heating_sizing, ret_heating_sizing,
+#                       ret_cooling_sizing: the sizing of each
+#                       system (pre_simulation, degree_days or
+#                       model)
 #                     - apt_heating_capacity, ret_heating_capacity,
 #                       ret_cooling_capacity: the capacities of the
 #                       model simulated [W]: heating of each
 #                       apartment zone, heating and cooling of the
 #                       retail unit
 #                     - run_folder: the folder of the run
+#                     - log_folder: the folder of the log of the
+#                       last simulation of the run, which is that
+#                       of its pre-simulation when it failed
 #                     - status: the exit status of EnergyPlus, 0
 #                       when the run ended well
 #   The model of each run, with its capacities, in
 #   paths$sized_model_folder.
 #   The results of EnergyPlus, one folder per run in
-#   20_Residential_Building/90_Output/01_Raw/.
+#   paths$raw_output_folder.
+#   The capacities sized by the pre-simulation of each run, in
+#   paths$presimulation_folder/<run name>_capacities.csv.
 # -------------------------------------------------------------
 # Code outline
 # 1. Check EnergyPlus and the model
-# 2. Size the heating and cooling for each run
-# 3. Run the simulations
+# 2. Size the heating and cooling from the degree-days
+# 3. Run the pre-simulations and the simulations
 # -------------------------------------------------------------
 # Usage instructions
 # Run by 20_Residential_Building/Main.R, after
@@ -69,16 +88,21 @@
 }
 
 # -------------------------------------------------------------
-# 2. Size the heating and cooling for each run
-# The capacities follow the climate of each weather file, so that
-# the systems are neither far too small in a cold or hot climate
-# nor far too large in a mild one, and the envelope of each run,
-# so that an old building gets more heating than a new one. The
-# degree-days are computed once per weather file.
+# 2. Size the heating and cooling from the degree-days
+# The degree-days follow the climate of each weather file, and are
+# computed once per weather file. The systems sized from them get
+# their capacities here, before any simulation; those sized by
+# pre-simulation get theirs in the next block, and those of the
+# model keep their own.
 # -------------------------------------------------------------
 {
+  sizing_systems <- c("apt_heating", "ret_heating", "ret_cooling")
+
   simulation_runs$hdd                  <- NA_real_
   simulation_runs$cdd                  <- NA_real_
+  simulation_runs$apt_heating_sizing   <- parameters$hvac_sizing$apt_heating_sizing
+  simulation_runs$ret_heating_sizing   <- parameters$hvac_sizing$ret_heating_sizing
+  simulation_runs$ret_cooling_sizing   <- parameters$hvac_sizing$ret_cooling_sizing
   simulation_runs$apt_heating_capacity <- NA_real_
   simulation_runs$ret_heating_capacity <- NA_real_
   simulation_runs$ret_cooling_capacity <- NA_real_
@@ -104,17 +128,12 @@
         )
       }
 
-      # compute_hvac_capacities turns the degree-days and the ratio
-      # of the heat loss coefficients of the run to those of the
-      # model into the capacity of each system, rounded up.
+      # compute_hvac_capacities turns the degree-days into the
+      # capacity of each system sized from them, rounded up.
       capacities <- compute_hvac_capacities(
-        hdd     = degree_days$hdd,
-        cdd     = degree_days$cdd,
-        sizing  = parameters$hvac_sizing,
-        h_ratio = c(apt = simulation_runs$H_apt[CONT_001] /
-                          heat_loss_base[["H_apt"]],
-                    ret = simulation_runs$H_ret[CONT_001] /
-                          heat_loss_base[["H_ret"]])
+        hdd    = degree_days$hdd,
+        cdd    = degree_days$cdd,
+        sizing = parameters$hvac_sizing
       )
 
       # set_hvac_capacities writes these capacities into the model
@@ -127,38 +146,39 @@
         retail_pattern = parameters$simulation$retail_pattern
       )
 
-      simulation_runs$hdd[CONT_001]                  <- degree_days$hdd
-      simulation_runs$cdd[CONT_001]                  <- degree_days$cdd
-      simulation_runs$apt_heating_capacity[CONT_001] <-
-        model_capacities[["apt_heating"]]
-      simulation_runs$ret_heating_capacity[CONT_001] <-
-        model_capacities[["ret_heating"]]
-      simulation_runs$ret_cooling_capacity[CONT_001] <-
-        model_capacities[["ret_cooling"]]
+      simulation_runs$hdd[CONT_001] <- degree_days$hdd
+      simulation_runs$cdd[CONT_001] <- degree_days$cdd
 
-      message(sprintf(paste0("%s: HDD = %.0f K.d, CDD = %.0f K.d; ",
-                             "heating %s W per apartment zone, ",
-                             "retail heating %s W, ",
-                             "retail cooling %s W"),
+      for (CONT_002 in sizing_systems) {
+        {
+          simulation_runs[CONT_001, paste0(CONT_002, "_capacity")] <-
+            model_capacities[[CONT_002]]
+        }
+      }
+
+      message(sprintf("%s: HDD = %.0f K.d, CDD = %.0f K.d",
                       simulation_runs$name[CONT_001],
                       degree_days$hdd,
-                      degree_days$cdd,
-                      format(model_capacities[["apt_heating"]]),
-                      format(model_capacities[["ret_heating"]]),
-                      format(model_capacities[["ret_cooling"]])))
+                      degree_days$cdd))
     }
   }
 
+  presimulation_systems <- sizing_systems[
+    unlist(parameters$hvac_sizing[paste0(sizing_systems, "_sizing")]) ==
+      "pre_simulation"
+  ]
+
   rm(list = intersect(c("degree_days", "capacities", "model_capacities",
-                        "first_run", "CONT_001", "heat_loss_base"),
+                        "first_run", "CONT_001", "CONT_002"),
                       ls()))
 }
 
 # -------------------------------------------------------------
-# 3. Run the simulations
-# run_energyplus simulates the model of one run with its weather
-# file, in its own folder, and returns the exit status of
-# EnergyPlus.
+# 3. Run the pre-simulations and the simulations
+# simulate_run runs the pre-simulation of one run, when some of its
+# systems are sized by it, writes their capacities into its model,
+# and then simulates it. It returns the exit status of EnergyPlus
+# and the capacities of the model simulated.
 # -------------------------------------------------------------
 {
   if (.Platform$OS.type == "windows") {
@@ -167,17 +187,34 @@
     run_cores <- parameters$simulation$parallel_runs
   }
 
-  message("Running ", nrow(simulation_runs), " simulation(s), ",
-          run_cores, " at a time")
+  if (length(presimulation_systems) > 0) {
+    dir.create(paths$presimulation_folder,
+               recursive    = TRUE,
+               showWarnings = FALSE)
+    message("Running ", nrow(simulation_runs), " pre-simulation(s) and ",
+            "simulation(s), ", run_cores, " run(s) at a time; sized by ",
+            "pre-simulation: ", paste(presimulation_systems, collapse = ", "))
+  } else {
+    message("Running ", nrow(simulation_runs), " simulation(s), ",
+            run_cores, " at a time")
+  }
 
-  run_status <- parallel::mclapply(
+  run_results <- parallel::mclapply(
     seq_len(nrow(simulation_runs)),
-    function(CONT_001) {
-      run_energyplus(
-        energyplus_path = energyplus_path,
-        model_file      = simulation_runs$model_file[CONT_001],
-        weather_file    = simulation_runs$weather_file[CONT_001],
-        output_folder   = simulation_runs$run_folder[CONT_001]
+    function(CONT_003) {
+      simulate_run(
+        energyplus_path       = energyplus_path,
+        run_name              = simulation_runs$name[CONT_003],
+        model_file            = simulation_runs$model_file[CONT_003],
+        weather_file          = simulation_runs$weather_file[CONT_003],
+        output_folder         = simulation_runs$run_folder[CONT_003],
+        presimulation_folder  = paths$presimulation_folder,
+        presimulation_systems = presimulation_systems,
+        sizing                = parameters$hvac_sizing,
+        retail_pattern        = parameters$simulation$retail_pattern,
+        reference_year        = parameters$simulation$reference_year,
+        time_zone             = simulation_runs$time_zone[CONT_003],
+        keep_raw_output       = parameters$simulation$keep_raw_output
       )
     },
     mc.cores       = run_cores,
@@ -185,16 +222,48 @@
   )
 
   # A run that the parallel worker could not finish returns an
-  # error instead of a status, and is counted as failed.
-  simulation_runs$status <- vapply(run_status,
-                                function(status) {
-                                  if (is.numeric(status)) {
-                                    as.integer(status)
-                                  } else {
-                                    NA_integer_
-                                  }
-                                },
-                                integer(1))
+  # error instead of a list, and is counted as failed, with the
+  # folder of the run as the place of its log.
+  simulation_runs$status     <- NA_integer_
+  simulation_runs$log_folder <- simulation_runs$run_folder
 
-  rm(list = c("energyplus_path", "run_cores", "run_status"))
+  for (CONT_004 in seq_len(nrow(simulation_runs))) {
+    {
+      run_result <- run_results[[CONT_004]]
+
+      if (!is.list(run_result) || !is.numeric(run_result$status)) {
+        message("The run ", simulation_runs$name[CONT_004],
+                " stopped with an error: ", as.character(run_result))
+        next
+      }
+
+      simulation_runs$status[CONT_004]     <- as.integer(run_result$status)
+      simulation_runs$log_folder[CONT_004] <- run_result$log_folder
+
+      if (!is.null(run_result$capacities)) {
+        for (CONT_005 in sizing_systems) {
+          {
+            simulation_runs[CONT_004, paste0(CONT_005, "_capacity")] <-
+              run_result$capacities[[CONT_005]]
+          }
+        }
+      }
+
+      message(sprintf(paste0("%s: heating %s W per apartment zone, ",
+                             "retail heating %s W, ",
+                             "retail cooling %s W (%s, %s, %s)"),
+                      simulation_runs$name[CONT_004],
+                      format(simulation_runs$apt_heating_capacity[CONT_004]),
+                      format(simulation_runs$ret_heating_capacity[CONT_004]),
+                      format(simulation_runs$ret_cooling_capacity[CONT_004]),
+                      simulation_runs$apt_heating_sizing[CONT_004],
+                      simulation_runs$ret_heating_sizing[CONT_004],
+                      simulation_runs$ret_cooling_sizing[CONT_004]))
+    }
+  }
+
+  rm(list = intersect(c("energyplus_path", "run_cores", "run_results",
+                        "run_result", "presimulation_systems",
+                        "sizing_systems", "CONT_004", "CONT_005"),
+                      ls()))
 }

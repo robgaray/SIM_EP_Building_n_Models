@@ -22,9 +22,8 @@
 #   run keeps the name of the weather file. Any other run is named
 #   <weather file>__<variant>.
 # - The heat loss coefficient H of an apartment zone and of the
-#   retail unit is computed for the model of each run and for the
-#   model as it is written, so that the capacities can follow the
-#   envelope.
+#   retail unit is computed for the model of each run, and given in
+#   the annual summary, so that the user can compare the envelopes.
 # -------------------------------------------------------------
 # Inputs
 #   weather_runs : data frame, from 02_weather_selection.R
@@ -44,8 +43,6 @@
 #                       an apartment zone and of the retail unit of
 #                       its model [W/K]
 #                     - model_file: the path of its model
-#   heat_loss_base : named numeric. H_apt and H_ret of the model as
-#                    it is written [W/K].
 #   The model of each run, with its envelope, in
 #   paths$sized_model_folder.
 # -------------------------------------------------------------
@@ -179,15 +176,6 @@
 # -------------------------------------------------------------
 {
   template_lines <- readLines(paths$model_file, warn = FALSE)
-
-  # compute_heat_loss_coefficients gives the heat loss coefficient
-  # of the model as it is written, the reference of the capacities.
-  heat_loss_base <- compute_heat_loss_coefficients(
-    model_lines       = template_lines,
-    general           = parameters$envelope$general,
-    retail_pattern    = parameters$simulation$retail_pattern,
-    air_heat_capacity = parameters$hvac_sizing$air_heat_capacity
-  )[c("H_apt", "H_ret")]
 
   simulation_runs$H_apt <- NA_real_
   simulation_runs$H_ret <- NA_real_
