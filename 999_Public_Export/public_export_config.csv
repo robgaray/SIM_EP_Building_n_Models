@@ -1,0 +1,51 @@
+# public_export_config.csv
+# Configuration file: settings of the public export
+# -------------------------------------------------------------
+# One row per setting, as setting,value. A setting may take
+# several rows. Paths are relative to the root of the repository.
+# - excluded_path: a file or folder left out of the public copy.
+# - excluded_prefix: every top-level file or folder whose name
+#   starts with this text is left out of the public copy.
+# - kept_in_target: a top-level name of the target folder that the
+#   export never deletes (for example the .git folder of the clone).
+# -------------------------------------------------------------
+setting,value
+-,-(text)
+#
+# -------------------------------------------------------------
+# Conversation with the agents and their settings
+# The folders 00_ to 05_ and the files of Claude Code.
+# -------------------------------------------------------------
+excluded_prefix,00_
+excluded_prefix,01_
+excluded_prefix,02_
+excluded_prefix,03_
+excluded_prefix,04_
+excluded_prefix,05_
+excluded_path,CLAUDE.md
+excluded_path,.claude
+#
+# -------------------------------------------------------------
+# Interim code of the agents
+# -------------------------------------------------------------
+excluded_prefix,60_
+excluded_prefix,61_
+excluded_prefix,62_
+excluded_prefix,63_
+excluded_prefix,64_
+excluded_prefix,65_
+excluded_prefix,66_
+excluded_prefix,67_
+excluded_prefix,68_
+excluded_prefix,69_
+#
+# -------------------------------------------------------------
+# Developer tools that depend on the agent rules
+# -------------------------------------------------------------
+excluded_path,999_Repository_Checks
+excluded_path,999_Public_Export
+#
+# -------------------------------------------------------------
+# Target folder
+# -------------------------------------------------------------
+kept_in_target,.git
