@@ -242,18 +242,29 @@
 
   rm(list = c("table_keys", "CONT_003"))
 
-  # The capacity of each system is sized from the degree-days or
-  # kept as the model gives it; no other sizing exists.
+  # The capacity of each system is sized by a pre-simulation, from
+  # the degree-days, or kept as the model gives it; no other sizing
+  # exists.
   sizing_modes <- unlist(parameters$hvac_sizing[c("apt_heating_sizing",
                                                   "ret_heating_sizing",
                                                   "ret_cooling_sizing")])
-  wrong_modes  <- sizing_modes[!sizing_modes %in% c("degree_days",
+  wrong_modes  <- sizing_modes[!sizing_modes %in% c("pre_simulation",
+                                                    "degree_days",
                                                     "model")]
 
   if (length(wrong_modes) > 0) {
-    stop(paste0("The sizing of a system shall be degree_days or ",
-                "model: ", paste(names(wrong_modes), "=", wrong_modes,
-                                 collapse = ", ")))
+    stop(paste0("The sizing of a system shall be pre_simulation, ",
+                "degree_days or model: ",
+                paste(names(wrong_modes), "=", wrong_modes,
+                      collapse = ", ")))
+  }
+
+  # The pre-simulation reports its loads at one of the frequencies
+  # of EnergyPlus whose rates are means over the period.
+  if (!tolower(parameters$hvac_sizing$presimulation_frequency) %in%
+      c("timestep", "hourly")) {
+    stop(paste("presimulation_frequency shall be Timestep or Hourly:",
+               parameters$hvac_sizing$presimulation_frequency))
   }
 
   rm(list = c("sizing_modes", "wrong_modes"))

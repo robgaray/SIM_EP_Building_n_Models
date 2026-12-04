@@ -12,14 +12,14 @@
 # tables of EnergyPlus (eplustbl.htm) and adds a row to the annual
 # summary of all the runs, with the weather file, the envelope
 # variant and its heat loss coefficients, the degree-days of the
-# weather file and the heating and cooling capacities of the
-# model. The
-# summary also gives the number of warnings, severe errors and
-# fatal errors of the error file of the run (eplusout.err), which
-# is read before the folder of the run may be removed, and each
-# run with severe errors is named in the console. When
-# keep_raw_output is 0, the folder of the run is then removed. At
-# the end, the execution stops if any run failed, naming its log.
+# weather file, and the sizing and the heating and cooling
+# capacities of the model simulated. The summary also gives the
+# number of warnings, severe errors and fatal errors of the error
+# file of the run (eplusout.err), which is read before the folder
+# of the run may be removed, and each run with severe errors is
+# named in the console. When keep_raw_output is 0, the folder of
+# the run is then removed. At the end, the execution stops if any
+# run failed, naming the folder of its log.
 # -------------------------------------------------------------
 # Inputs
 #   simulation_runs : data frame, from 04_simulation.R
@@ -43,6 +43,10 @@
 #                      retail unit [W/K]
 #                    - hdd and cdd: the annual heating and cooling
 #                      degree-days of the weather file [K.d]
+#                    - apt_heating_sizing, ret_heating_sizing and
+#                      ret_cooling_sizing: how the capacity of each
+#                      system was sized (pre_simulation,
+#                      degree_days or model)
 #                    - apt_heating_capacity_W,
 #                      ret_heating_capacity_W and
 #                      ret_cooling_capacity_W: the capacities of
@@ -139,8 +143,8 @@
                                paste0(run_name, ".rds")))
 
       # summarise_series adds up the energies and times of the
-      # annual summary, after the degree-days and the capacities
-      # of the run.
+      # annual summary, after the degree-days, the sizing and the
+      # capacities of the run.
       summary_rows[[run_name]] <- cbind(
         data.frame(name                   = run_name,
                    weather                = simulation_runs$weather[CONT_001],
@@ -152,6 +156,9 @@
                    H_ret_W_K              = simulation_runs$H_ret[CONT_001],
                    hdd                    = simulation_runs$hdd[CONT_001],
                    cdd                    = simulation_runs$cdd[CONT_001],
+                   apt_heating_sizing     = simulation_runs$apt_heating_sizing[CONT_001],
+                   ret_heating_sizing     = simulation_runs$ret_heating_sizing[CONT_001],
+                   ret_cooling_sizing     = simulation_runs$ret_cooling_sizing[CONT_001],
                    apt_heating_capacity_W = simulation_runs$apt_heating_capacity[CONT_001],
                    ret_heating_capacity_W = simulation_runs$ret_heating_capacity[CONT_001],
                    ret_cooling_capacity_W = simulation_runs$ret_cooling_capacity[CONT_001],
@@ -222,7 +229,9 @@
 # A run that ended well may still hold severe errors, which may
 # make its results doubtful, so each one is named in the console.
 # The folder of a failed run is kept, with energyplus.log and the
-# error file of EnergyPlus (eplusout.err), to find the cause.
+# error file of EnergyPlus (eplusout.err), to find the cause. When
+# the pre-simulation of a run failed, that folder is the one of
+# its pre-simulation.
 # -------------------------------------------------------------
 {
   if (!is.null(annual_summary)) {
@@ -248,7 +257,7 @@
   if (any(!run_ok)) {
     stop(paste0("EnergyPlus failed for ", sum(!run_ok), " run(s). ",
                 " See energyplus.log and eplusout.err in:\n  ",
-                paste(simulation_runs$run_folder[!run_ok],
+                paste(simulation_runs$log_folder[!run_ok],
                       collapse = "\n  ")))
   }
 

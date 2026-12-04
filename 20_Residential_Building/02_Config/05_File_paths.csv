@@ -54,4 +54,5 @@ sized_model_folder,20_Residential_Building/90_Output/00_Model,0
 raw_output_folder,20_Residential_Building/90_Output/01_Raw,0
 series_folder,20_Residential_Building/90_Output/02_Series,0
 summary_folder,20_Residential_Building/90_Output/03_Summary,0
+presimulation_folder,20_Residential_Building/90_Output/04_Presimulation,0
 annual_summary_file,20_Residential_Building/90_Output/03_Summary/annual_summary.csv,0

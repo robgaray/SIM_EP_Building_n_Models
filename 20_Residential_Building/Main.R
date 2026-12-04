@@ -10,8 +10,8 @@
 # order: the simulation of the EnergyPlus model of the part with
 # each selected typical-year weather file and each selected
 # envelope variant, with heating and cooling capacities sized for
-# the climate of the weather file and the envelope of the variant,
-# and the treatment of its results. The weather files are those
+# each run, by default by a pre-simulation of the run without
+# capacity limits, and the treatment of its results. The weather files are those
 # that the user has copied into 11_Weather_Files/01_Typical_Years/.
 # -------------------------------------------------------------
 # Inputs
@@ -30,6 +30,9 @@
 #     of EnergyPlus
 #   - 01_Raw/: the files of EnergyPlus, when keep_raw_output is 1
 #     or when a run failed
+#   - 04_Presimulation/: the capacities sized by the pre-simulation
+#     of each run, and its files when keep_raw_output is 1 or when
+#     it failed
 # -------------------------------------------------------------
 # Code outline
 # 1. Initiation
@@ -84,9 +87,10 @@
 # -------------------------------------------------------------
 # 4. Simulation
 # 04_simulation.R checks EnergyPlus and the model, sizes the
-# heating and cooling capacities of each run for the degree-days
-# of its weather file and for the heat loss of its envelope, and
-# simulates each run, several at a time.
+# heating and cooling capacities of each run (by a pre-simulation
+# of the run without capacity limits, from the degree-days of its
+# weather file, or as the model gives them), and simulates each
+# run, several at a time.
 # -------------------------------------------------------------
 {
   source(file.path("20_Residential_Building",

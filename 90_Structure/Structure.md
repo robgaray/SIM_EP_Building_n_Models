@@ -49,8 +49,8 @@ Each model has a numbered folder of its own, from `20_` on (`20_Residential_Buil
 1. `01_initiation.R`: paths, functions, configuration and its validation, libraries. The parameter files are checked against `02_Config/08_Parameter_ranges.csv` with `validate_parameters()`, and the tables of the envelope and the weather selection against `02_Config/27_Envelope_field_ranges.csv` with `validate_config_table()`. `validate_envelope_tables()` then checks that the envelope tables agree with each other.
 2. `02_weather_selection.R`: the weather files with `run = 1` in `02_Config/11_Weather_selection.csv`, found in `11_Weather_Files/01_Typical_Years/` with `select_weather_runs()`, with their `cte_zone` and `envelope_source`.
 3. `03_envelope_variants.R`: pairs each selected weather file with each envelope variant with `run = 1` in `02_Config/14_Envelope_variants.csv`, and writes the model of each pair, `90_Output/00_Model/<run>.idf`, with the envelope of its variant (see "Envelope variants" below). A run is named `<weather file>__<variant>`, or `<weather file>` for `MODEL`.
-4. `04_simulation.R`: checks the EnergyPlus program and the version of the model; sizes the heating and cooling capacities of each run for the degree-days of its weather file and the heat loss coefficient of its envelope, and writes them into its model (see "Sizing of the heating and cooling" below); and runs EnergyPlus once per run, several at a time, into `90_Output/01_Raw/<run>/`.
-5. `05_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<run>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the weather file, the envelope variant, its heat loss coefficients, the degree-days and the capacities of the run, the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
+4. `04_simulation.R`: checks the EnergyPlus program and the version of the model; computes the degree-days of the weather file of each run, writes into its model the capacities of the systems sized from them (see "Sizing of the heating and cooling" below); and runs each run, several at a time, with `simulate_run()`: first, when a system is sized by pre-simulation, the pre-simulation of the run without limits in those systems, into `90_Output/04_Presimulation/<run>/`, whose capacities are written into the model of the run; then EnergyPlus for the run, into `90_Output/01_Raw/<run>/`.
+5. `05_results.R`: for each run that ended well, keeps the output variables of `02_Config/12_Output_variables.csv`, checks their ranges, and writes `90_Output/02_Series/<run>.csv` and `.rds`, the tables of EnergyPlus and a row of `90_Output/03_Summary/annual_summary.csv`, with the weather file, the envelope variant, its heat loss coefficients, the degree-days, the sizing and the capacities of the run, the warnings, severe errors and fatal errors that `count_energyplus_errors()` counts in the `eplusout.err` of the run before its folder may be removed. It names in the console each run with severe errors, and stops at the end if any run failed.
 
 ## Envelope variants
 
@@ -66,8 +66,15 @@ Only case 20 has envelope variants. Its configuration holds the tables of the va
 Each case has one copy of three functions in its `03_Functions/`, and its settings in `02_Config/13_HVAC_Sizing.csv` (`22_HVAC_Sizing.csv` in case 22):
 
 - `compute_degree_days()`: the annual heating and cooling degree-days of a weather file, from the daily mean of its dry-bulb temperature (base 15 °C). In case 21, the mean over every complete year of the multi-year file.
-- `compute_hvac_capacities()`: the capacity of each system sized from the degree-days (`degree_days`), as coefficient · DD^exponent rounded up to the next 500 W, or NA when the system keeps the capacity of the model (`model`). In case 20 the formula is also multiplied by (H / H_base)^h_exponent, the ratio of the heat loss coefficient of the run to that of the model as it is written.
+- `compute_hvac_capacities()`: the capacity of each system sized from the degree-days (`degree_days`), as coefficient · DD^exponent rounded up to the next 500 W, or NA when the system is sized otherwise. In case 20 it rounds with `round_capacity()`.
 - `set_hvac_capacities()`: writes the copy of the model with those capacities (in case 20, into the model of the run that `03_envelope_variants.R` wrote), in the `ZoneHVAC:IdealLoadsAirSystem` objects (with `find_idf_objects()`), keeps the ratio of the cooling air flow to the cooling capacity of the retail unit, and returns the capacities of the copy.
+
+Case 20 also sizes by pre-simulation (`pre_simulation`, its default), with four more functions:
+
+- `simulate_run()`: the pre-simulation and the simulation of one run, one after the other, in a parallel worker.
+- `write_presimulation_model()`: the model of the pre-simulation: the model of the run with `NoLimit` in the systems to size, and only the hourly supply-air loads as outputs.
+- `compute_presimulation_capacities()`: the 99th percentile of the hourly load of each system in the pre-simulation (for the heating of the apartments, the median over the apartment zones), rounded with `round_capacity()`, written to `90_Output/04_Presimulation/<run>_capacities.csv`.
+- `round_capacity()`: rounds a capacity up to the next 500 W, with 500 W as the least.
 
 ## 13_HVAC_Variants
 
@@ -104,8 +111,8 @@ SIM_Reference_Climate (independent tool, run by the user)
 11_Weather_Files/02_Multi_Year/ (case 21, cut to its years)
         │ .epw (case 21: .epw.gz or .epw)
         ├─> degree-days ─> capacities ──┐
-        │       (case 20: envelope      │
-        │        variant, H) ──────────>│
+        │   (case 20: pre-simulation    │
+        │    of each run, unlimited) ──>│
         │                               v
         │   <case>/05_Models/*.idf ─> <case>/90_Output/00_Model/<run>.idf
         │                               │

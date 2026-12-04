@@ -13,6 +13,7 @@ The rules of this file belong to this repository only. The files `01` to `08` of
 - Name: SIM_EP_Building_n_Models
 - Address: <https://github.com/robgaray/SIM_EP_Building_n_Models>
 - RStudio project: `SIM_EP_Building_n_Models.Rproj`
+- Working copy: this repository is the private working copy, `SIM_EP_Building_n_Models_work`. The public repository, `SIM_EP_Building_n_Models`, at the address above, receives the versions written by `999_Public_Export/public_export.py`, without the agent folders (`00_` to `05_`), `CLAUDE.md`, `.claude/`, the interim code (`60_` to `69_`) and the `999_` tools. Code headers keep the name and address of the public repository. The version history is kept in `README.md`.
 
 The code headers use this name and address (see "Code headers" in `03_Code_Style.md`).
 
@@ -22,11 +23,12 @@ The repository follows the common folder scheme for a heavy project (see "Folder
 
 - `11_Weather_Files/`: the weather files, shared by every model, which the user copies there by hand. `01_Typical_Years/` holds the typical years (`<name>/<name>.epw`), used by cases 20 and 22; `02_Multi_Year/` the files of several real years (`<name>/<name>.epw.gz` or `.epw`), used by case 21. Git ignores their content, apart from the files that keep the folders and the example ERA5 file of Bilbao.
 - `13_HVAC_Variants/`: a part of its own that writes HVAC variants of the model of case 20, one per row of its `02_Config/11_Variants.csv` (heating and cooling of the apartments and of the retail unit, each unlimited, manual or autosized). Its models, in `13_HVAC_Variants/90_Output/`, are committed as examples.
-- One folder per building model (case), numbered from `20_` on: `20_Residential_Building/` (one typical year), `21_Residential_Building_Multi_Year/` (the real years `first_year` to `last_year` of its configuration, 2023 to 2025 by default, leap days included, with weather files cut from the ten-year ERA5 files) and `22_Residential_Building_Stochastic_Occupancy/` (stochastic occupancy). Each has `Main.R`, `01_Input/` (inputs of this model only, when needed), `02_Config/`, `03_Functions/`, `04_Scripts/` (the simulation and the treatment of its results), `05_Models/` (the EnergyPlus model, `.idf`) and `90_Output/` (the results).
+- One folder per building model (case), numbered from `20_` on: `20_Residential_Building/` (one typical year), `21_Residential_Building_Multi_Year/` (the real years `first_year` to `last_year` of its configuration, 2023 to 2025 by default, leap days included, with weather files cut from the ten-year ERA5 files) and `22_Residential_Building_Stochastic_Occupancy/` (stochastic occupancy). Each has `Main.R`, `01_Input/` (inputs of this model only, when needed), `02_Config/`, `03_Functions/`, `04_Scripts/` (the simulation and the treatment of its results), `05_Models/` (the EnergyPlus model, `.idf`) and `90_Output/` (the results). Case 20 can also be simulated with envelope variants (levels of other periods and retrofits, with Spanish or TABULA values), configured in its `02_Config/14_Envelope_variants.csv` to `27_Envelope_field_ranges.csv`; the tables that document their sources are in `99_Readme/20_Residential_Building/Envelope_Sources/`.
 - `70_Shiny_Interface/`: an auxiliary tool (see "Self-contained folders" in `02_Repository_Structure.md`), run by `70_Shiny_Interface/Shiny_Interface.R`, a Shiny interface that edits the configuration of every part, runs its main script, shows its log and its outputs, and adds HVAC variants. It holds no calculation of its own: every process stays in its part.
 - `90_Structure/`: the models, their code and the relations between the folders.
 - `99_Readme/`: one readme folder per process, with the same number and name as its folder (for example `99_Readme/20_Residential_Building/`, one per model and one per tool). Together with `README.md`, it is the only documentation shared by the whole project.
 - `999_Repository_Checks/`: the checks of the rules that can be checked mechanically (see "Before closing a change" in `01_General_Rules.md`). Its configuration lists the configuration and function folders and the table of paths of every part.
+- `999_Public_Export/`: writes the public copy of the repository into a clone of the public repository. Its configuration lists what is left out.
 
 Each case reads its weather files from `11_Weather_Files/` only, by the names listed in its `02_Config/11_Weather_selection.csv`, and stops with a clear message when a selected file is missing. The code never downloads weather files and never reads other repositories. The separate repository SIM_Reference_Climate (<https://github.com/robgaray/SIM_Reference_Climate>) is an independent tool that the user may run to download or build them, with the same names and layout.
 
@@ -40,7 +42,7 @@ The project has no private data: the buildings are synthetic and the weather fil
 
 - The output variables of each model are listed in its `02_Config/12_Output_variables.csv`: the name in EnergyPlus, the short name, the unit and the range of each one.
 - The series keep the units that EnergyPlus gives the variables (SI units; a variable without unit is written `-`), at the time step that EnergyPlus reports them. Their columns are named `<short_name>__<key of EnergyPlus>`, and their time is the column `time`, the end of each time step, in UTC.
-- Short names start with a letter for the magnitude: `T_` temperatures, `Q_` heat flows, `P_` electric power, `G_` solar irradiance, `t_` times, `ach_` air change rates, `f_` fractions.
+- Short names start with a letter for the magnitude: `T_` temperatures, `Q_` heat flows, `P_` electric power, `G_` solar irradiance, `H_` heat loss coefficients, `t_` times, `ach_` air change rates, `f_` fractions.
 - Lighting is only on when its zone is occupied: the bedrooms (private zones) are not lit from 0 to 7 h, and the retail unit only while it is open. Case 22 ties the lighting of each zone to its stochastic occupancy. The equipment keeps its schedules, whatever the occupancy.
 
 ## Other rules

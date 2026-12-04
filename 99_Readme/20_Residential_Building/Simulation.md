@@ -4,7 +4,7 @@ This readme explains how to simulate the residential building of `20_Residential
 
 ## What it does
 
-The model is simulated for a full year once per selected weather file and selected envelope variant. An envelope variant gives the building the envelope of another period, or of an old building that was retrofitted (see "Envelope variants" below). Each run has heating and cooling capacities sized for the climate of its weather file and for its envelope. For each run, the simulation gives the series of the output variables of the model, at the time step of the model (10 minutes), and a row of an annual summary.
+The model is simulated for a full year once per selected weather file and selected envelope variant. An envelope variant gives the building the envelope of another period, or of an old building that was retrofitted (see "Envelope variants" below). Each run has heating and cooling capacities sized for its climate and its envelope, by default by a short simulation of the same run without capacity limits (see "Heating and cooling capacities" below). For each run, the simulation gives the series of the output variables of the model, at the time step of the model (10 minutes), and a row of an annual summary.
 
 ## Weather files
 
@@ -24,14 +24,33 @@ There are seven new-build levels, from `PRE1940` to `CTE2019`, 36 Spanish retrof
 
 ## Heating and cooling capacities
 
-The heating and cooling systems of the model have a limited capacity, like real equipment. A capacity that suits Bilbao would be far too small in a cold climate and too large in a hot one. So, before the model is simulated with a weather file, the run sizes the capacities for the climate of that file. There are three capacities: the heating of each apartment zone, the heating of the retail unit and the cooling of the retail unit. The apartments have no cooling.
+The heating and cooling systems of the model have a limited capacity, like real equipment. A capacity that suits Bilbao would be far too small in a cold climate or in an old building, and too large in a hot climate or in a well insulated one. So each run gets capacities sized for its own climate and its own envelope. There are three capacities: the heating of each apartment zone, the heating of the retail unit and the cooling of the retail unit. The apartments have no cooling.
 
-First, the run works out the annual heating degree-days (HDD) and cooling degree-days (CDD) of the weather file. It takes the mean dry-bulb temperature of each day of the file, and adds up over the year how far each day is below or above the base temperature of 15 °C:
+### Sizing by pre-simulation
+
+By default, each run is simulated twice, one simulation after the other:
+
+1. The pre-simulation. The model of the run is simulated with its weather file, with heating and cooling systems that have no capacity limit. So the systems always meet the setpoints, and their load is the load that the building really asks for, hour by hour.
+2. From that load, the run takes the capacity of each system: the load that is exceeded in only 1 % of the hours of the year (the 99th percentile, about 88 hours). For the heating of the apartments, it takes this value for each of the 56 apartment zones, and gives every zone the middle value (the median) of the 56. For the retail unit, it takes the value of its heating and of its cooling. Because every apartment zone gets the same capacity, the zones that lose most heat get less than they need: in buildings with an old roof, the top-floor zones stay below their heating setpoint in up to about 19 % of their hours (see "Known issues" in `README.md`).
+3. Each capacity is rounded up to the next 500 W, and it is never below 500 W. The maximum cooling air flow of the retail unit changes in proportion to its cooling capacity, so that the air is supplied at the same temperature at full capacity (0.4142 m³/s per 5 000 W).
+4. The simulation. The model of the run is simulated again with these capacities. Its results are the ones that are saved.
+
+So, in the 1 % hours of highest load, mostly the first hour after the night setback of the apartments, the zones stay below their heating setpoint for a while. The typical apartment zone stays below its setpoint in about 1 % of the hours. The zones that need more heating than the typical one, such as those under an old roof, stay below it more often, so that in old buildings up to about 3 % of all the zone-hours of the apartments are below the setpoint. The retail unit stays below its heating setpoint, or above its cooling setpoint, for about 50 to 200 hours a year. This is intended: real systems are not oversized, and the series show it.
+
+The pre-simulation writes only the loads that it needs, so it is faster than the simulation. A run with a pre-simulation takes about one and a half times as long as a run without it. The capacities that the pre-simulation gives, and the load that set each one, are kept in `20_Residential_Building/90_Output/04_Presimulation/<run>_capacities.csv`.
+
+For example, the model as it is written, with the SWEC weather file of Bilbao, gets 1 000 W of heating per apartment zone, 5 500 W of heating in the retail unit and 12 000 W of cooling in the retail unit.
+
+### Sizing from the degree-days
+
+Each system can instead be sized from the heating and cooling degree-days of the weather file, without a pre-simulation (`degree_days`). This is faster, but the capacity follows only the climate, not the envelope variant: an old building gets the same capacities as the model, and so its zones stay below the setpoint much more often.
+
+The run works out the annual heating degree-days (HDD) and cooling degree-days (CDD) of the weather file. It takes the mean dry-bulb temperature of each day of the file, and adds up over the year how far each day is below or above the base temperature of 15 °C:
 
 - HDD = Σ max(0, 15 − daily mean temperature)
 - CDD = Σ max(0, daily mean temperature − 15)
 
-Then it computes each capacity, in W:
+Then it computes each capacity, in W, and rounds it as above:
 
 | System | Capacity before rounding [W] |
 | --- | --- |
@@ -39,11 +58,7 @@ Then it computes each capacity, in W:
 | Heating of the retail unit | 5.5 · HDD |
 | Cooling of the retail unit | 550 · √CDD |
 
-Each capacity is rounded up to the next 500 W, and it is never below 500 W. The maximum cooling air flow of the retail unit changes in proportion to its cooling capacity, so that the air is supplied at the same temperature at full capacity (1.0769 m³/s at 13 000 W).
-
-The formulas give a capacity that covers the load of all but the 1 % highest hours of the year (about 88 hours). In those hours, mostly the first hour after the night setback of the apartments, the zones stay below their heating setpoint for a while. In a normal year, this happens in about 1 to 3 % of the zone-hours of the apartments. This is intended: real systems are not oversized, and the series show it.
-
-Some examples:
+These formulas were fitted on the 99th percentile of the load of the model as it is written, simulated with 102 typical years. Some examples:
 
 | Weather file | HDD | CDD | Heating per apartment zone | Retail heating | Retail cooling |
 | --- | --- | --- | --- | --- | --- |
@@ -51,19 +66,25 @@ Some examples:
 | Helsinki, TMYx | 3 138 | 222 | 2 000 W | 17 500 W | 8 500 W |
 | Sevilla, TMYx | 389 | 1 959 | 1 000 W | 2 500 W | 24 500 W |
 
-These formulas hold for the envelope of the model as it is written. With another envelope variant, each capacity is also multiplied by the ratio of the heat loss coefficient of the variant to that of the model, raised to an exponent of each system (1.01 for the heating of the apartments, 1.09 for the heating of the retail unit, 0 for its cooling). For example, in Bilbao the variant `PRE1940` gets 2 000 W per apartment zone and 17 000 W of heating in the retail unit. `Envelope_Variants.md` explains how the exponents were fitted.
+The degree-days of the weather file are given in the annual summary of every run, whatever the sizing.
 
-The model of `20_Residential_Building/05_Models/` holds the capacities of Bilbao SWEC. For each run, the simulation writes a copy of it with the envelope of its variant and the capacities of its climate and envelope, `20_Residential_Building/90_Output/00_Model/<run>.idf`, and simulates that copy. The capacities of each run are given in the console and in the annual summary.
+### Capacities of the model
+
+Each system can also keep the capacity that the model gives (`model`). This is the choice when the model has capacities of its own that must not change, for example a variant of `13_HVAC_Variants/`.
+
+### Settings
+
+The model of `20_Residential_Building/05_Models/` holds the capacities of Bilbao SWEC from the degree-days (1 000 / 5 000 / 13 000 W). For each run, the simulation writes a copy of it with the envelope of its variant and the capacities of the run, `20_Residential_Building/90_Output/00_Model/<run>.idf`, and simulates that copy. The capacities of each run, and how each one was sized, are given in the console and in the annual summary.
 
 The sizing is set in `20_Residential_Building/02_Config/13_HVAC_Sizing.csv`:
 
+- `apt_heating_sizing`, `ret_heating_sizing`, `ret_cooling_sizing`: how the capacity of each system is sized: `pre_simulation` (the default), `degree_days` or `model`, as above. When no system is sized by pre-simulation, there is no pre-simulation.
+- `presimulation_percentile`: the percentile of the load that sizes a system in the pre-simulation, 99 %.
+- `presimulation_frequency`: the time step of the loads of the pre-simulation, `Hourly`.
+- `presimulation_heating_variable`, `presimulation_cooling_variable`: the output variables of EnergyPlus that give the heating and cooling load of the supply air of each system.
 - `hdd_base_temperature`, `cdd_base_temperature`: the base temperatures of the degree-days, 15 °C.
-- `apt_heating_sizing`, `ret_heating_sizing`, `ret_cooling_sizing`: `degree_days` to size the capacity of the system from the degree-days, as above, or `model` to keep the capacity that the model gives. `model` is the choice when the model has capacities of its own that must not change, for example a variant of `13_HVAC_Variants/`.
-- `apt_heating_coefficient`, `apt_heating_exponent`, and the same for `ret_heating` and `ret_cooling`: the coefficient and the exponent of the formula of each system (capacity = coefficient · DD^exponent).
-- `apt_heating_h_exponent`, `ret_heating_h_exponent`, `ret_cooling_h_exponent`: the exponent of the correction for the envelope of each system (capacity · (H / H_base)^h_exponent).
-- `air_heat_capacity`: the heat capacity of a cubic metre of air (1 206 J/m³K), with which the infiltration and the ventilation enter the heat loss coefficient.
-- `apt_heating_h_exponent`, `ret_heating_h_exponent`, `ret_cooling_h_exponent`: the exponent of the correction for the envelope of each system (capacity · (H / H_base)^h_exponent).
-- `air_heat_capacity`: the heat capacity of a cubic metre of air (1 206 J/m³K), with which the infiltration and the ventilation enter the heat loss coefficient.
+- `apt_heating_coefficient`, `apt_heating_exponent`, and the same for `ret_heating` and `ret_cooling`: the coefficient and the exponent of the formula of the degree-days of each system (capacity = coefficient · DD^exponent).
+- `air_heat_capacity`: the heat capacity of a cubic metre of air (1 206 J/m³K), with which the infiltration and the ventilation enter the heat loss coefficient that the annual summary gives.
 - `capacity_step`: the rounding step, 500 W.
 - `min_dry_bulb_temperature`, `max_dry_bulb_temperature`: the range of the temperatures of a weather file. A temperature outside it, or missing, stops the run.
 
@@ -96,10 +117,11 @@ The results are written to `20_Residential_Building/90_Output/`. They are not ke
 
 Each run is named after its weather file and its envelope variant, `<weather file>__<variant>`, for example `ESP_Bilbao.08250_SWEC__CTE2006`. A run of `MODEL` keeps the name of its weather file alone.
 
-- `00_Model/<run>.idf`: the model simulated in each run, with the envelope of its variant and the heating and cooling capacities of its climate and its envelope.
+- `00_Model/<run>.idf`: the model simulated in each run, with the envelope of its variant and its heating and cooling capacities.
 - `02_Series/<run>.csv` and `.rds`: the series of one run. The column `time` is the end of each 10 minute step, in UTC. The other columns are named `<short name>__<key>`, where the key is the zone, the window or `ENVIRONMENT` that EnergyPlus reports, and keep the units of EnergyPlus. The variables, their short names, units and ranges are listed in `20_Residential_Building/02_Config/12_Output_variables.csv`.
-- `03_Summary/annual_summary.csv`: one row per run. After the name of the run, the name and the city of its weather file, come its envelope variant (`envelope_variant`), the CTE zone of the weather file as written in the weather selection (`cte_zone`), the source of the envelope values (`envelope_source`: `ESP` for the Spanish levels, the name of a typology for another country, `-` for `MODEL`), and the heat loss coefficient of an apartment zone and of the retail unit (`H_apt_W_K`, `H_ret_W_K`, in W/K; see `Envelope_Variants.md`). Then the columns `hdd` and `cdd` give the heating and cooling degree-days of the weather file (base 15 °C), and `apt_heating_capacity_W`, `ret_heating_capacity_W` and `ret_cooling_capacity_W` the capacities of the model simulated: heating of each apartment zone, heating and cooling of the retail unit, in W. Then come, separately for the residential zones (`_residential_`) and for the retail unit (`_retail_`), the annual heating and cooling energy supplied by the ideal loads systems (`Q_heat_..._kWh`, `Q_cool_..._kWh`) and the hours that the zones spend below the heating setpoint or above the cooling setpoint (`t_heat_unmet_..._h`, `t_cool_unmet_..._h`, in zone-hours). The energy is that of the supply air of the systems; the zone totals of EnergyPlus (`Q_heat_zone`, `Q_cool_zone` in the series) also count the effect of the outdoor air on the zones, which shows as cooling of the apartments though they have no cooling. The last columns, `warnings`, `severe_errors` and `fatal_errors`, give the number of messages of each kind that EnergyPlus wrote for the run. A run can end well and still have severe errors, for example when the first days of the simulation do not settle; each such run is also named in the console. Running again with other weather files or variants adds their rows and keeps the others, as long as the columns of the summary have not changed.
+- `03_Summary/annual_summary.csv`: one row per run. After the name of the run, the name and the city of its weather file, come its envelope variant (`envelope_variant`), the CTE zone of the weather file as written in the weather selection (`cte_zone`), the source of the envelope values (`envelope_source`: `ESP` for the Spanish levels, the name of a typology for another country, `-` for `MODEL`), and the heat loss coefficient of an apartment zone and of the retail unit (`H_apt_W_K`, `H_ret_W_K`, in W/K; see `Envelope_Variants.md`). Then the columns `hdd` and `cdd` give the heating and cooling degree-days of the weather file (base 15 °C), `apt_heating_sizing`, `ret_heating_sizing` and `ret_cooling_sizing` how each capacity was sized (`pre_simulation`, `degree_days` or `model`), and `apt_heating_capacity_W`, `ret_heating_capacity_W` and `ret_cooling_capacity_W` the capacities of the model simulated: heating of each apartment zone, heating and cooling of the retail unit, in W. Then come, separately for the residential zones (`_residential_`) and for the retail unit (`_retail_`), the annual heating and cooling energy supplied by the ideal loads systems (`Q_heat_..._kWh`, `Q_cool_..._kWh`) and the hours that the zones spend below the heating setpoint or above the cooling setpoint (`t_heat_unmet_..._h`, `t_cool_unmet_..._h`, in zone-hours). The energy is that of the supply air of the systems; the zone totals of EnergyPlus (`Q_heat_zone`, `Q_cool_zone` in the series) also count the effect of the outdoor air on the zones, which shows as cooling of the apartments though they have no cooling. The last columns, `warnings`, `severe_errors` and `fatal_errors`, give the number of messages of each kind that EnergyPlus wrote for the run. A run can end well and still have severe errors, for example when the first days of the simulation do not settle; each such run is also named in the console. Running again with other weather files or variants adds their rows and keeps the others, as long as the columns of the summary have not changed.
 - `03_Summary/<run>_eplustbl.htm`: the tables that EnergyPlus writes for each run. Its envelope summary gives the U-value of every construction of the run.
 - `01_Raw/<run>/`: all the files of EnergyPlus, kept when `keep_raw_output` is 1, or when the run failed. A failed run stops the execution at the end, after the other runs are saved, and names this folder: its `eplusout.err` file gives the cause.
+- `04_Presimulation/<run>_capacities.csv`: the capacities sized by the pre-simulation of each run (`capacity_W`, in W), with the load that set each one (`load_W`, the 99th percentile of the hourly load, in W; for the heating of the apartments, the median over the apartment zones). `04_Presimulation/<run>/` holds all the files of the pre-simulation, kept when `keep_raw_output` is 1, or when the pre-simulation failed; then the run is not simulated, and the execution names this folder at the end.
 
 The results are checked before they are saved: every value shall lie inside the range of its variable in `12_Output_variables.csv`. A value outside it stops the execution, as it means a wrong model or a wrong run.
