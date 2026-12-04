@@ -1,0 +1,144 @@
+# CTE_zones.csv
+# Documentary table: CTE zone of each weather file
+# -------------------------------------------------------------
+# One row per Spanish weather file of cases 20 and 21, and per file
+# of a country that takes the Spanish levels (Portugal and Andorra).
+# The zone, written in the column cte_zone of the weather selection
+# of each case, comes from table a of annex B of the DB-HE (version
+# of 2019), with the province and an elevation: that of the capital
+# of the province (DB-HE, annex G) for the SWEC files, which stand
+# for that city, and the real elevation of the station for the
+# others. The elevation of the header of the file is not used.
+# Portugal and Andorra take a zone of similar climate.
+# - case: 20 (typical years, also used by case 22) or 21
+# - folder: the name of the weather file
+# - country: ISO 3166-1 alpha-3 code
+# - province: the province of annex B
+# - station: the station of that number in the station list of NOAA
+#   (Integrated Surface Database)
+# - elevation_header: the elevation in the header of the typical
+#   year file
+# - elevation_station: the elevation of that station
+# - elevation_used: the elevation used for the zone
+# - elevation_source: where elevation_used comes from
+# - cte_zone: the zone
+# - near_limit: 1 when elevation_used is within 25 m of a limit
+#   between two zones of the province
+# - note: a remark
+# -------------------------------------------------------------
+case,folder,country,province,station,elevation_header,elevation_station,elevation_used,elevation_source,cte_zone,near_limit,note
+-(text),-(text),-(text),-(text),-(text),m,m,m,-(text),-(text),-(boolean 0/1),-(text)
+20,ESP_Albacete.082800_SWEC,ESP,Albacete,Albacete,704.0,702,686,Capital of the province (DB-HE annex G),D3,0,-
+20,ESP_Alicante.083600_SWEC,ESP,Alicante/Alacant,Alicante,31.0,43,8,Capital of the province (DB-HE annex G),B4,0,-
+20,ESP_Almeria.084870_SWEC,ESP,Almeria,Almeria,21.0,21,16,Capital of the province (DB-HE annex G),A4,0,-
+20,ESP_Avila.082100_SWEC,ESP,Avila,Avila,664.0,1132,1131,Capital of the province (DB-HE annex G),E1,0,-
+20,ESP_Badajoz.083300_SWEC,ESP,Badajoz,Talavera La Real / Badajoz,350.0,186,186,Capital of the province (DB-HE annex G),C4,0,-
+20,ESP_Barcelona.081810_SWEC,ESP,Barcelona,Barcelona,6.0,4,12,Capital of the province (DB-HE annex G),C2,0,-
+20,ESP_Bilbao.08250_SWEC,ESP,Bizkaia,Bilbao,298.0,42,6,Capital of the province (DB-HE annex G),C1,0,-
+20,ESP_Burgos.080750_SWEC,ESP,Burgos,Burgos,312.0,898,929,Capital of the province (DB-HE annex G),E1,0,-
+20,ESP_Caceres.082610_SWEC,ESP,Caceres,Caceres,405.0,405,459,Capital of the province (DB-HE annex G),C4,0,-
+20,ESP_Castellon.082860_SWEC,ESP,Castellon/Castello,Castellon-Almazora,82.0,44,27,Capital of the province (DB-HE annex G),B3,0,-
+20,ESP_Ceuta.603200_SWEC,ESP,Ceuta,Ceuta,38.0,88,40,Capital of the province (DB-HE annex G),B3,0,-
+20,ESP_Cordoba.084100_SWEC,ESP,Cordoba,Cordoba,51.0,90,106,Capital of the province (DB-HE annex G),B4,0,-
+20,ESP_Cuenca.082310_SWEC,ESP,Cuenca,Cuenca,200.0,946,999,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Gerona.081840_SWEC,ESP,Girona,Girona,129.0,143,70,Capital of the province (DB-HE annex G),C2,0,The station (143 m) would give D2
+20,ESP_Granada.084190_SWEC,ESP,Granada,Granada,559.0,567,683,Capital of the province (DB-HE annex G),C3,0,The station (567 m) would give C4
+20,ESP_Guadalajara.082260_SWEC,ESP,Guadalajara,Guadalajara,608.0,640,685,Capital of the province (DB-HE annex G),D3,0,-
+20,ESP_Huelva.083830_SWEC,ESP,Huelva,Huelva,35.0,20,30,Capital of the province (DB-HE annex G),A4,1,20 m from the limit of 50 m; on the other side the zone is B4
+20,ESP_Huesca.080940_SWEC,ESP,Huesca,Huesca-Pirineos,180.0,554,488,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Jaen.084170_SWEC,ESP,Jaen,Jaen,48.0,580,568,Capital of the province (DB-HE annex G),C4,0,-
+20,ESP_La.Coruna.080010_SWEC,ESP,Coruna A,La Coruna,67.0,67,26,Capital of the province (DB-HE annex G),C1,0,-
+20,ESP_Las.Palmas.600300_SWEC,ESP,Palmas Las,Gran Canaria,25.0,24,13,Capital of the province (DB-HE annex G),alpha3,0,-
+20,ESP_Leon.080550_SWEC,ESP,Leon,Leon,363.0,916,838,Capital of the province (DB-HE annex G),E1,0,-
+20,ESP_Lerida.081710_SWEC,ESP,Lleida,Lerida,263.0,199,182,Capital of the province (DB-HE annex G),D3,0,-
+20,ESP_Logrono.080840_SWEC,ESP,Rioja La,Logrono/Agoncillo,363.0,363,385,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Lugo.080080_SWEC,ESP,Lugo,Lugo/Rozas,259.0,446,454,Capital of the province (DB-HE annex G),D1,0,-
+20,ESP_Madrid.082210_SWEC,ESP,Madrid,Adolfo Suarez Madrid Barajas,582.0,610,655,Capital of the province (DB-HE annex G),D3,0,-
+20,ESP_Malaga.084820_SWEC,ESP,Malaga,Malaga,7.0,16,11,Capital of the province (DB-HE annex G),A3,0,-
+20,ESP_Melilla.603380_SWEC,ESP,Melilla,Melilla,7.0,48,15,Capital of the province (DB-HE annex G),A3,0,-
+20,ESP_Murcia.084300_SWEC,ESP,Murcia,Murcia,62.0,62,39,Capital of the province (DB-HE annex G),B3,0,The header gives the coordinates of San Javier (4 m); same zone
+20,ESP_Orense.080480_SWEC,ESP,Ourense,Orense,256.0,147,139,Capital of the province (DB-HE annex G),C3,1,Table B.1 of the DB-HE of 2013 named the capital D2 (at 327 m); 11 m from the limit of 150 m; on the other side the zone is C2
+20,ESP_Oviedo.080150_SWEC,ESP,Asturias,Oviedo,339.0,339,232,Capital of the province (DB-HE annex G),D1,0,-
+20,ESP_Palencia.080720_SWEC,ESP,Palencia,Palencia-Autilla Pino,263.0,860,734,Capital of the province (DB-HE annex G),D1,0,Station number reused since 2017 by a station at 860 m; which would give E1
+20,ESP_Palma.083060_SWEC,ESP,Balears Illes,Palma De Mallorca,8.0,8,15,Capital of the province (DB-HE annex G),B3,0,-
+20,ESP_Pamplona.080850_SWEC,ESP,Navarra,Pamplona,363.0,458,490,Capital of the province (DB-HE annex G),D1,0,-
+20,ESP_Pontevedra.080440_SWEC,ESP,Pontevedra,Pontevedra,256.0,108,27,Capital of the province (DB-HE annex G),C1,0,-
+20,ESP_Salamanca.082020_SWEC,ESP,Salamanca,Salamanca,795.0,791,800,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_San.Sebastian.080270_SWEC,ESP,Gipuzkoa,San Sebastian/Igueldo,259.0,259,12,Capital of the province (DB-HE annex G),D1,0,-
+20,ESP_Santander.080230_SWEC,ESP,Cantabria,Santander,65.0,59,11,Capital of the province (DB-HE annex G),C1,0,-
+20,ESP_Segovia.082130_SWEC,ESP,Segovia,Segovia,795.0,1005,1002,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Sevilla.083910_SWEC,ESP,Sevilla,Sevilla,31.0,34,11,Capital of the province (DB-HE annex G),B4,0,-
+20,ESP_Soria.081480_SWEC,ESP,Soria,Soria,82.0,1082,1063,Capital of the province (DB-HE annex G),E1,0,-
+20,ESP_Tarragona.081760_SWEC,ESP,Tarragona,Tarragona,82.0,64,69,Capital of the province (DB-HE annex G),B3,0,The header gives the coordinates of Tortosa (about 50 m); same zone
+20,ESP_Tenerife.600200_SWEC,ESP,Santa Cruz de Tenerife,Sta. Cruz De Tenerife,46.0,36,5,Capital of the province (DB-HE annex G),alpha3,0,-
+20,ESP_Teruel.082350_SWEC,ESP,Teruel,Teruel,82.0,902,912,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Toledo.082720_SWEC,ESP,Toledo,Toledo,529.0,516,629,Capital of the province (DB-HE annex G),D3,0,Table B.1 of the DB-HE of 2013 named the capital C4 (at 445 m)
+20,ESP_Valencia.082840_SWEC,ESP,Valencia/Valencia,Valencia,62.0,69,13,Capital of the province (DB-HE annex G),B3,0,The station (69 m) would give C3
+20,ESP_Valladolid.081410_SWEC,ESP,Valladolid,Valladolid,735.0,735,698,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Vitoria.080800_SWEC,ESP,Araba/Alava,Vitoria,82.0,513,540,Capital of the province (DB-HE annex G),D1,0,-
+20,ESP_Zamora.081300_SWEC,ESP,Zamora,Zamora,82.0,667,649,Capital of the province (DB-HE annex G),D2,0,-
+20,ESP_Zaragoza.081600_SWEC,ESP,Zaragoza,Zaragoza Ab,158.0,263,199,Capital of the province (DB-HE annex G),C3,1,The station (263 m) would give D3; 1 m from the limit of 200 m; on the other side the zone is D3
+20,ESP_AN_Almeria.AP.084870_TMYx.2009-2023,ESP,Almeria,Almeria,21.0,21,21,NOAA ISD station list,A4,0,-
+20,ESP_AN_Cadiz.Obs.084520_TMYx.2009-2023,ESP,Cadiz,Cadiz Obs,9.0,9,9,NOAA ISD station list,A3,0,-
+20,ESP_AN_Cordoba.AP.084100_TMYx.2009-2023,ESP,Cordoba,Cordoba,92.0,90,90,NOAA ISD station list,B4,0,-
+20,ESP_AN_Granada-Armilla.AFB.080144_TMYx.2009-2023,ESP,Granada,Armilla,700.1,700,700,NOAA ISD station list,C3,0,-
+20,ESP_AN_Huelva.083830_TMYx.2009-2023,ESP,Huelva,Huelva,20.0,20,20,NOAA ISD station list,A4,0,-
+20,ESP_AN_Jaen.084170_TMYx.2009-2023,ESP,Jaen,Jaen,580.0,580,580,NOAA ISD station list,C4,0,-
+20,ESP_AN_Malaga.AP.084820_TMYx.2009-2023,ESP,Malaga,Malaga,15.8,16,16,NOAA ISD station list,A3,0,-
+20,ESP_AN_Sevilla.AP.083910_TMYx.2009-2023,ESP,Sevilla,Sevilla,31.0,34,34,NOAA ISD station list,B4,0,-
+20,ESP_AR_Huesca-Pirineos.AP.080940_TMYx.2009-2023,ESP,Huesca,Huesca-Pirineos,554.0,554,554,NOAA ISD station list,D2,0,-
+20,ESP_AR_Teruel.082350_TMYx.2009-2023,ESP,Teruel,Teruel,902.0,902,902,NOAA ISD station list,D2,0,-
+20,ESP_AR_Zaragoza.AP.081600_TMYx.2009-2023,ESP,Zaragoza,Zaragoza Ab,263.0,263,263,NOAA ISD station list,D3,0,-
+20,ESP_AS_Oviedo.080150_TMYx.2009-2023,ESP,Asturias,Oviedo,339.0,339,339,NOAA ISD station list,D1,0,-
+20,ESP_IB_Palma.083010_TMYx.2009-2023,ESP,Balears Illes,Palma De Mallorca Cmt,6.0,6,6,NOAA ISD station list,B3,0,-
+20,ESP_CN_Las.Palmas-Gran.Canaria.AP-Canary.Islands.600300_TMYx.2009-2023,ESP,Palmas Las,Gran Canaria,23.8,24,24,NOAA ISD station list,alpha3,0,-
+20,ESP_CN_Santa.Cruz.De.Tenerife-Canary.Islands.600200_TMYx.2009-2023,ESP,Santa Cruz de Tenerife,Sta. Cruz De Tenerife,36.0,36,36,NOAA ISD station list,alpha3,0,-
+20,ESP_CB_Santander.080230_TMYx.2009-2023,ESP,Cantabria,Santander,59.0,59,59,NOAA ISD station list,C1,0,-
+20,ESP_CL_Avila.082100_TMYx.2009-2023,ESP,Avila,Avila,1132.0,1132,1132,NOAA ISD station list,E1,0,-
+20,ESP_CL_Burgos.AP.080750_TMYx.2009-2023,ESP,Burgos,Burgos,892.0,898,898,NOAA ISD station list,E1,0,-
+20,ESP_CL_Leon.AP.080550_TMYx.2009-2023,ESP,Leon,Leon,914.0,916,916,NOAA ISD station list,E1,0,-
+20,ESP_CL_Palencia.080710_TMYx,ESP,Palencia,Palencia,750.0,750,750,NOAA ISD station list,D1,0,-
+20,ESP_CL_Salamanca.082010_TMYx.2009-2023,ESP,Salamanca,Salamanca,787.0,787,787,NOAA ISD station list,D2,0,-
+20,ESP_CL_Segovia.082130_TMYx.2009-2023,ESP,Segovia,Segovia,1005.0,1005,1005,NOAA ISD station list,D2,0,-
+20,ESP_CL_Soria.081480_TMYx.2009-2023,ESP,Soria,Soria,1082.0,1082,1082,NOAA ISD station list,E1,0,-
+20,ESP_CL_Valladolid.081410_TMYx.2009-2023,ESP,Valladolid,Valladolid,735.0,735,735,NOAA ISD station list,D2,0,-
+20,ESP_CL_Zamora.081300_TMYx.2009-2023,ESP,Zamora,Zamora,667.0,667,667,NOAA ISD station list,D2,0,-
+20,ESP_CM_Albacete-Los.Llanos.AFB.082800_TMYx.2009-2023,ESP,Albacete,Albacete,704.0,702,702,NOAA ISD station list,D3,0,-
+20,ESP_CM_Ciudad.Real.083480_TMYx.2009-2023,ESP,Ciudad Real,Ciudad Real,629.0,629,629,NOAA ISD station list,D3,0,-
+20,ESP_CM_Cuenca.082310_TMYx.2009-2023,ESP,Cuenca,Cuenca,946.0,946,946,NOAA ISD station list,D2,0,-
+20,ESP_CM_Guadalajara.082260_TMYx.2009-2023,ESP,Guadalajara,Guadalajara,724.0,640,640,NOAA ISD station list,D3,0,-
+20,ESP_CM_Toledo.082720_TMYx.2009-2023,ESP,Toledo,Toledo,516.0,516,516,NOAA ISD station list,D3,1,16 m from the limit of 500 m; on the other side the zone is C4
+20,ESP_CT_Barcelona.081800_TMYx.2009-2023,ESP,Barcelona,Barcelona City,176.0,176,176,NOAA ISD station list,C2,0,-
+20,ESP_CT_Girona-Costa.Brava.AP.081840_TMYx.2009-2023,ESP,Girona,Girona,129.0,143,143,NOAA ISD station list,D2,0,-
+20,ESP_CT_Lleida.081710_TMYx.2009-2023,ESP,Lleida,Lerida,199.0,199,199,NOAA ISD station list,D3,0,-
+20,ESP_CT_Tarragona.081760_TMYx,ESP,Tarragona,Tarragona,64.0,64,64,NOAA ISD station list,B3,0,-
+20,ESP_EX_Badajoz.AP.083300_TMYx.2009-2023,ESP,Badajoz,Talavera La Real / Badajoz,192.0,186,186,NOAA ISD station list,C4,0,-
+20,ESP_EX_Caceres.082610_TMYx.2009-2023,ESP,Caceres,Caceres,391.0,405,405,NOAA ISD station list,C4,0,-
+20,ESP_GA_A.Coruna.080010_TMYx.2009-2023,ESP,Coruna A,La Coruna,67.0,67,67,NOAA ISD station list,C1,0,-
+20,ESP_GA_Lugo-Rozas.AP.080080_TMYx.2009-2023,ESP,Lugo,Lugo/Rozas,446.0,446,446,NOAA ISD station list,D1,0,-
+20,ESP_GA_Orense.080480_TMYx.2009-2023,ESP,Ourense,Orense,147.0,147,147,NOAA ISD station list,C3,1,3 m from the limit of 150 m; on the other side the zone is C2
+20,ESP_GA_Pontevedra.080440_TMYx.2009-2023,ESP,Pontevedra,Pontevedra,108.0,108,108,NOAA ISD station list,C1,0,-
+20,ESP_MD_Madrid.WS.082200_TMYx.2009-2023,ESP,Madrid,Madrid/C. Universitaria,669.0,669,669,NOAA ISD station list,D3,0,-
+20,ESP_MC_Murcia.084300_TMYx.2009-2023,ESP,Murcia,Murcia,62.0,62,62,NOAA ISD station list,B3,0,-
+20,ESP_NC_Pamplona.AP.080850_TMYx.2009-2023,ESP,Navarra,Pamplona,453.0,458,458,NOAA ISD station list,D1,0,-
+20,ESP_RI_Logrono-Agoncillo.AP.080840_TMYx.2009-2023,ESP,Rioja La,Logrono/Agoncillo,363.0,363,363,NOAA ISD station list,D2,0,-
+20,ESP_PV_Bilbao.AP.080250_TMYx.2009-2023,ESP,Bizkaia,Bilbao,39.0,42,42,NOAA ISD station list,C1,0,-
+20,ESP_PV_San.Sebastian-Igueldo.080270_TMYx.2009-2023,ESP,Gipuzkoa,San Sebastian/Igueldo,259.0,259,259,NOAA ISD station list,D1,0,-
+20,ESP_PV_Vitoria.AP.080800_TMYx.2009-2023,ESP,Araba/Alava,Vitoria,512.7,513,513,NOAA ISD station list,D1,0,-
+20,ESP_MC_Alicante.083590_TMYx.2009-2023,ESP,Alicante/Alacant,Alicante,82.0,82,82,NOAA ISD station list,B4,0,-
+20,ESP_VC_Castellon.Almazora.082860_TMYx.2009-2023,ESP,Castellon/Castello,Castellon-Almazora,43.5,44,44,NOAA ISD station list,B3,0,-
+20,ESP_VC_Valencia.Viveros.082850_TMYx.2009-2023,ESP,Valencia/Valencia,Valencia Viveros,11.0,11,11,NOAA ISD station list,B3,0,-
+20,AND_AV_Andorra.la.Vella.AND001_TMYx.2009-2023,AND,-,-,-,-,-,-,E1,0,By analogy: no province of annex B. As the province of Lleida above 600 m
+20,PRT_LB_Lisboa-Geof.085350_TMYx.2009-2023,PRT,-,-,-,-,-,-,B2,0,By analogy: no province of annex B. Winter between Huelva (A) and Alicante or Valencia (B); mild summer
+20,PRT_NO_Porto-Carneiro.AP.085450_TMYx.2009-2023,PRT,-,-,-,-,-,-,C1,0,By analogy: no province of annex B. Close to A Coruna (C1)
+21,ESP_PV_Bilbao.AP.080250_ERA5.2016-2025,ESP,Bizkaia,Bilbao,39.0,42,42,NOAA ISD station list,C1,0,-
+21,ESP_GA_A.Coruna.080010_ERA5.2016-2025,ESP,Coruna A,La Coruna,67.0,67,67,NOAA ISD station list,C1,0,-
+21,ESP_CT_Barcelona.081800_ERA5.2016-2025,ESP,Barcelona,Barcelona City,176.0,176,176,NOAA ISD station list,C2,0,-
+21,ESP_VC_Valencia.Viveros.082850_ERA5.2016-2025,ESP,Valencia/Valencia,Valencia Viveros,11.0,11,11,NOAA ISD station list,B3,0,-
+21,ESP_AN_Sevilla.AP.083910_ERA5.2016-2025,ESP,Sevilla,Sevilla,31.0,34,34,NOAA ISD station list,B4,0,-
+21,ESP_AN_Almeria.AP.084870_ERA5.2016-2025,ESP,Almeria,Almeria,21.0,21,21,NOAA ISD station list,A4,0,-
+21,ESP_CN_Las.Palmas-Gran.Canaria.AP-Canary.Islands.600300_ERA5.2016-2025,ESP,Palmas Las,Gran Canaria,23.8,24,24,NOAA ISD station list,alpha3,0,-
+21,ESP_MD_Madrid.WS.082200_ERA5.2016-2025,ESP,Madrid,Madrid/C. Universitaria,669.0,669,669,NOAA ISD station list,D3,0,-
+21,ESP_AR_Zaragoza.AP.081600_ERA5.2016-2025,ESP,Zaragoza,Zaragoza Ab,263.0,263,263,NOAA ISD station list,D3,0,-
+21,ESP_CL_Burgos.AP.080750_ERA5.2016-2025,ESP,Burgos,Burgos,892.0,898,898,NOAA ISD station list,E1,0,-
+21,PRT_LB_Lisboa-Geof.085350_ERA5.2016-2025,PRT,-,-,-,-,-,-,B2,0,By analogy: no province of annex B. Winter between Huelva (A) and Alicante or Valencia (B); mild summer

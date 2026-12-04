@@ -1,0 +1,110 @@
+# Recent_levels.csv
+# Documentary table: recent levels of other countries
+# -------------------------------------------------------------
+# One row per source typology and recent level. Each element takes
+# the lowest transmittance among the last building of
+# TABULA/EPISCOPE, the regulation in force in 2017 (CTE2013) or 2025
+# (CTE2019) (Recent_requirements.csv) and, in CTE2019, the value of
+# CTE2013. Sweden takes the values of Norway (TEK17) when they are
+# lower. The configuration file 25_Envelope_country_levels.csv of
+# case 20 applies these values.
+# - tabula_building, year_from, year_to: the last building of the
+#   typology and its period
+# - tabula_wall_u, tabula_roof_u, tabula_floor_u, tabula_window_u:
+#   its transmittances
+# - regulation, checked: the regulation taken for the level and how
+#   its values were checked
+# - regulation_wall_u, regulation_roof_u, regulation_floor_u,
+#   regulation_window_u: its transmittances
+# - wall_u, roof_u, floor_u, window_u: the values of the level
+# -------------------------------------------------------------
+source,level,tabula_building,year_from,year_to,tabula_wall_u,tabula_roof_u,tabula_floor_u,tabula_window_u,regulation,checked,regulation_wall_u,regulation_roof_u,regulation_floor_u,regulation_window_u,wall_u,roof_u,floor_u,window_u
+-(text),-(text),-(text),year,year,W/m2K,W/m2K,W/m2K,W/m2K,-(text),-(text),W/m2K,W/m2K,W/m2K,W/m2K,W/m2K,W/m2K,W/m2K,W/m2K
+#
+# Typology AUT
+AUT,CTE2013,AT.N.AB.08.Gen.ReEx,2011,-,0.35,0.20,0.40,1.40,OIB-Richtlinie 6 (2015),verified_primary,0.35,0.20,0.30,1.40,0.35,0.20,0.30,1.40
+AUT,CTE2019,AT.N.AB.08.Gen.ReEx,2011,-,0.35,0.20,0.40,1.40,OIB-Richtlinie 6 (2019),verified_primary,0.35,0.20,0.30,1.40,0.35,0.20,0.30,1.40
+#
+# Typology BEL
+BEL,CTE2013,BE.N.AB.06.Gen.ReEx,2012,-,0.23,0.21,0.22,1.70,EPB of Flanders (from 2016),verified_secondary,0.24,0.24,0.24,1.50,0.23,0.21,0.22,1.50
+BEL,CTE2019,BE.N.AB.06.Gen.ReEx,2012,-,0.23,0.21,0.22,1.70,EPB of Flanders (from 2016),verified_secondary,0.24,0.24,0.24,1.50,0.23,0.21,0.22,1.50
+#
+# Typology BGR
+BGR,CTE2013,BG.N.AB.06.Gen.ReEx,2009,-,0.34,0.18,0.61,1.00,Ordinance No 7 (amendments of 2015),verified_primary,0.28,0.30,0.50,1.40,0.28,0.18,0.50,1.00
+BGR,CTE2019,BG.N.AB.06.Gen.ReEx,2009,-,0.34,0.18,0.61,1.00,Ordinance RD-02-20-3 (2022),verified_primary,0.26,0.30,0.50,1.40,0.26,0.18,0.50,1.00
+#
+# Typology CYP
+CYP,CTE2013,CY.N.MFH.04.Gen.ReEx,2014,-,0.65,0.60,0.65,3.20,Decree KDP 119/2016,verified_secondary,0.40,0.40,0.40,2.90,0.40,0.40,0.40,2.90
+CYP,CTE2019,CY.N.MFH.04.Gen.ReEx,2014,-,0.65,0.60,0.65,3.20,Decree KDP 121/2020 (nearly zero energy building),verified_secondary,0.40,0.40,0.40,2.25,0.40,0.40,0.40,2.25
+#
+# Typology CZE
+CZE,CTE2013,CZ.N.MFH.07.Gen.ReEx,2011,-,0.25,0.20,0.40,1.20,Decree 78/2013 with CSN 73 0540-2:2011,verified_secondary,0.24,0.24,0.48,1.20,0.24,0.20,0.40,1.20
+CZE,CTE2019,CZ.N.MFH.07.Gen.ReEx,2011,-,0.25,0.20,0.40,1.20,Decree 264/2020 with CSN 73 0540-2:2011,verified_secondary,0.21,0.21,0.42,1.05,0.21,0.20,0.40,1.05
+#
+# Typology DEU
+DEU,CTE2013,DE.N.MFH.12.Gen.ReEx,2016,-,0.28,0.20,0.35,1.30,EnEV 2014; reference building,verified_secondary,0.28,0.20,0.35,1.30,0.28,0.20,0.35,1.30
+DEU,CTE2019,DE.N.MFH.12.Gen.ReEx,2016,-,0.28,0.20,0.35,1.30,GEG 2020; annex 1; reference building,verified_primary,0.28,0.20,0.35,1.30,0.28,0.20,0.35,1.30
+#
+# Typology DNK
+DNK,CTE2013,DK.N.AB.10.Gen.ReEx,2011,-,0.18,0.10,0.14,1.05,BR15 and BR18,verified_primary,0.30,0.20,0.40,-,0.18,0.10,0.14,1.05
+DNK,CTE2019,DK.N.AB.10.Gen.ReEx,2011,-,0.18,0.10,0.14,1.05,BR15 and BR18,verified_primary,0.30,0.20,0.40,-,0.18,0.10,0.14,1.05
+#
+# Typology FRA
+FRA,CTE2013,FR.N.AB.10.Gen.ReEx,2013,-,0.24,0.12,0.27,1.40,none: last building of TABULA,-,-,-,-,-,0.24,0.12,0.27,1.40
+FRA,CTE2019,FR.N.AB.10.Gen.ReEx,2013,-,0.24,0.12,0.27,1.40,none: last building of TABULA,-,-,-,-,-,0.24,0.12,0.27,1.40
+#
+# Typology GBR
+GBR,CTE2013,GB.ENG.MFH.08.Gen.ReEx,2010,-,0.28,0.16,0.22,1.85,Approved Document L1A 2013 (England); notional dwelling,verified_primary,0.18,0.13,0.13,1.40,0.18,0.13,0.13,1.40
+GBR,CTE2019,GB.ENG.MFH.08.Gen.ReEx,2010,-,0.28,0.16,0.22,1.85,Approved Document L volume 1 2021 (England); notional dwelling,verified_primary,0.18,0.11,0.13,1.20,0.18,0.11,0.13,1.20
+#
+# Typology GRC_B
+GRC_B,CTE2013,GR.ZoneB.MFH.04.Gen.ReEx,2011,-,0.45,0.45,0.90,3.00,KENAK 2010; zone B,verified_primary,0.50,0.45,0.90,3.00,0.45,0.45,0.90,3.00
+GRC_B,CTE2019,GR.ZoneB.MFH.04.Gen.ReEx,2011,-,0.45,0.45,0.90,3.00,KENAK 2017 (TOTEE 20701-1/2017); zone B,verified_primary,0.45,0.40,0.80,2.60,0.45,0.40,0.80,2.60
+#
+# Typology GRC_C
+GRC_C,CTE2013,GR.ZoneC.MFH.04.Gen.ReEx,2011,-,0.45,0.40,0.90,2.80,KENAK 2010; zone C,verified_primary,0.45,0.40,0.75,2.80,0.45,0.40,0.75,2.80
+GRC_C,CTE2019,GR.ZoneC.MFH.04.Gen.ReEx,2011,-,0.45,0.40,0.90,2.80,KENAK 2017 (TOTEE 20701-1/2017); zone C,verified_primary,0.40,0.35,0.65,2.40,0.40,0.35,0.65,2.40
+#
+# Typology HUN
+HUN,CTE2013,HU.N.AB.05.Gen.ReEx,2006,-,0.22,0.25,0.24,1.50,Decree 7/2006 TNM; annex 1,verified_primary,0.45,0.30,0.50,1.60,0.22,0.25,0.24,1.50
+HUN,CTE2019,HU.N.AB.05.Gen.ReEx,2006,-,0.22,0.25,0.24,1.50,Decree 7/2006 TNM; annex 5 (cost-optimal level; also that of the nearly zero energy building),verified_primary,0.24,0.17,0.26,1.15,0.22,0.17,0.24,1.15
+#
+# Typology IRL
+IRL,CTE2013,IE.N.AB.10.Gen.ReEx,2011,-,0.21,0.16,0.42,1.60,Technical Guidance Document L 2011,verified_secondary,0.21,0.16,0.21,1.60,0.21,0.16,0.21,1.60
+IRL,CTE2019,IE.N.AB.10.Gen.ReEx,2011,-,0.21,0.16,0.42,1.60,Technical Guidance Document L 2019,verified_secondary,0.18,0.16,0.18,1.40,0.18,0.16,0.18,1.40
+#
+# Typology ITA
+ITA,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015; appendix A; reference building; zone E,verified_primary,0.30,0.25,0.30,1.80,0.30,0.25,0.30,1.80
+ITA,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015 and DM 28/10/2025; reference building; zone E,verified_primary,0.26,0.22,0.26,1.40,0.26,0.22,0.26,1.40
+#
+# Typology ITA_D
+ITA_D,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015; appendix A; reference building; zone D,verified_primary,0.34,0.30,0.32,2.00,0.34,0.30,0.32,2.00
+ITA_D,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015 and DM 28/10/2025; reference building; zone D,verified_primary,0.29,0.26,0.29,1.80,0.29,0.26,0.29,1.80
+#
+# Typology ITA_C
+ITA_C,CTE2013,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015; appendix A; reference building; zone C,verified_primary,0.38,0.36,0.40,2.40,0.34,0.30,0.33,2.20
+ITA_C,CTE2019,IT.MidClim.AB.08.Gen.ReEx,2006,-,0.34,0.30,0.33,2.20,DM 26/06/2015 and DM 28/10/2025; reference building; zone C,verified_primary,0.34,0.33,0.38,2.20,0.34,0.30,0.33,2.20
+#
+# Typology NLD
+NLD,CTE2013,NL.N.AB.06.Gen.ReEx,2015,-,0.21,0.16,0.27,1.80,Bouwbesluit 2012 (Rc 4.5; 6.0; 3.5 m2K/W),verified_primary,0.21,0.16,0.26,1.65,0.21,0.16,0.26,1.65
+NLD,CTE2019,NL.N.AB.06.Gen.ReEx,2015,-,0.21,0.16,0.27,1.80,BENG (Rc 4.7; 6.3; 3.7 m2K/W),verified_primary,0.21,0.16,0.25,1.65,0.21,0.16,0.25,1.65
+#
+# Typology NOR
+NOR,CTE2013,NO.N.AB.07.Gen.ReEx,2011,-,0.22,0.14,0.15,1.20,TEK10 revised in 2016 and TEK17; energy measures,verified_primary,0.18,0.13,0.10,0.80,0.18,0.13,0.10,0.80
+NOR,CTE2019,NO.N.AB.07.Gen.ReEx,2011,-,0.22,0.14,0.15,1.20,TEK10 revised in 2016 and TEK17; energy measures,verified_primary,0.18,0.13,0.10,0.80,0.18,0.13,0.10,0.80
+#
+# Typology POL
+POL,CTE2013,PL.N.AB.07.Gen.ReEx,2009,-,0.19,0.50,0.50,1.40,WT 2017,verified_primary,0.23,0.18,0.25,1.10,0.19,0.18,0.25,1.10
+POL,CTE2019,PL.N.AB.07.Gen.ReEx,2009,-,0.19,0.50,0.50,1.40,WT 2021,verified_primary,0.20,0.15,0.25,0.90,0.19,0.15,0.25,0.90
+#
+# Typology SRB
+SRB,CTE2013,RS.N.AB.08.Gen.ReEx,2012,-,0.28,0.15,0.28,1.50,Rulebook on energy efficiency of buildings (61/2011),verified_primary,0.30,0.30,0.30,1.50,0.28,0.15,0.28,1.50
+SRB,CTE2019,RS.N.AB.08.Gen.ReEx,2012,-,0.28,0.15,0.28,1.50,Rulebook on energy efficiency of buildings (61/2011),verified_primary,0.30,0.30,0.30,1.50,0.28,0.15,0.28,1.50
+#
+# Typology SWE
+SWE,CTE2013,SE.N.MFH.05.Gen.ReEx,1996,2005,0.20,0.13,0.22,1.97,TEK10 revised in 2016 and TEK17; energy measures (taken from NOR; answer 63A),verified_primary,0.18,0.13,0.10,0.80,0.18,0.13,0.10,0.80
+SWE,CTE2019,SE.N.MFH.05.Gen.ReEx,1996,2005,0.20,0.13,0.22,1.97,TEK10 revised in 2016 and TEK17; energy measures (taken from NOR; answer 63A),verified_primary,0.18,0.13,0.10,0.80,0.18,0.13,0.10,0.80
+#
+# Typology SVN
+SVN,CTE2013,SI.N.AB.06.Gen.ReEx,2009,-,0.23,0.20,0.13,1.30,PURES 2010 (TSG-1-004:2010),not_found,0.28,0.20,0.35,1.30,0.23,0.20,0.13,1.30
+SVN,CTE2019,SI.N.AB.06.Gen.ReEx,2009,-,0.23,0.20,0.13,1.30,PURES 2022 (TSG-1-004:2022),verified_secondary,0.18,0.15,0.35,1.00,0.18,0.15,0.13,1.00

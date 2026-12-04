@@ -1,0 +1,84 @@
+# 13_Occupancy.csv
+# Configuration file: stochastic occupancy of the apartments and retail
+# -------------------------------------------------------------
+# The occupancy of every apartment and of the retail unit is drawn
+# at random, as a Markov chain at the time step of the model, and
+# written to the model as Schedule:File objects.
+# - random_seed: seed of the random draws. The same seed gives the
+#   same occupancy.
+# - calendar_year: the year of the calendar (weekdays, holidays,
+#   vacations). It shall not be a leap year, and the holidays of
+#   14_Calendar.csv shall belong to it.
+# - time_step_minutes: the time step of the profiles. It shall be
+#   the time step of the model (Timestep object).
+# Households
+# - empty_fraction: share of the apartments that are empty. The
+#   number of empty apartments is rounded to the nearest integer.
+# - telework_fraction: share of the workers that telework.
+# - telework_days_per_week: telework days of each teleworker per
+#   week, drawn among the working days of the week.
+# Vacations (whole household away)
+# - vacation_days: calendar days of vacation of each household.
+# - summer_block_min_fraction, summer_block_max_fraction: range of
+#   the share of the vacation days taken as one block of
+#   consecutive days in the summer window of 14_Calendar.csv.
+# - summer_weight_jun ... summer_weight_sep: weight of each month
+#   when the start of the summer block is drawn.
+# - chunk_min_days, chunk_max_days: length of the other blocks of
+#   vacation days.
+# - base_day_weight: weight of an ordinary day when the start of
+#   another block is drawn.
+# - holiday_day_weight: extra weight of a day within
+#   holiday_reach_days days of a holiday.
+# - festive_day_weight: extra weight of a day in the Christmas or
+#   Easter periods of 14_Calendar.csv.
+# Markov chain of the occupants
+# - persistence_away_minutes, persistence_public_minutes,
+#   persistence_private_minutes: mean time that an occupant keeps
+#   a state before a new one is drawn from the presence targets.
+# Retail unit
+# - retail_levels: number of occupancy levels of the retail unit,
+#   from 0 to its full design occupancy.
+# - retail_persistence_minutes: mean time that the retail unit
+#   keeps an occupancy level.
+# - retail_closed_on_holidays: 1 if the retail unit closes on the
+#   holidays of 14_Calendar.csv.
+# - retail_zone: the zone of the retail unit in the model.
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# General
+random_seed,2023,-(count)
+calendar_year,2023,year
+time_step_minutes,10,min
+#
+# Households
+empty_fraction,0.10,-(fraction)
+telework_fraction,0.30,-(fraction)
+telework_days_per_week,2,day
+#
+# Vacations
+vacation_days,28,day
+summer_block_min_fraction,0.50,-(fraction)
+summer_block_max_fraction,0.75,-(fraction)
+summer_weight_jun,0.10,-
+summer_weight_jul,0.35,-
+summer_weight_aug,0.45,-
+summer_weight_sep,0.10,-
+chunk_min_days,1,day
+chunk_max_days,5,day
+base_day_weight,1,-
+holiday_day_weight,4,-
+holiday_reach_days,2,day
+festive_day_weight,3,-
+#
+# Markov chain of the occupants
+persistence_away_minutes,60,min
+persistence_public_minutes,30,min
+persistence_private_minutes,60,min
+#
+# Retail unit
+retail_levels,10,-(count)
+retail_persistence_minutes,30,min
+retail_closed_on_holidays,1,-(boolean 0/1)
+retail_zone,Retail,-(text)

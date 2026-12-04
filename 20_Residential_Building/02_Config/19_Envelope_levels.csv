@@ -1,0 +1,96 @@
+# 19_Envelope_levels.csv
+# Configuration file: Spanish new-build levels of the envelope
+# -------------------------------------------------------------
+# One row per level and winter zone of the CTE. The levels before
+# the CTE have the same values in every zone.
+# - level: the new-build level of the envelope
+# - zone: the winter zone of the CTE (alpha, A to E)
+# - facade_set, roof_set, floor_garage_set: the layer set of each
+#   element (17_Envelope_layers.csv). The roof is the ceiling of the
+#   top floor, under the ventilated attic; the floor is the one over
+#   the garage. The floor between the retail unit and the apartments
+#   keeps the layers of the model in every level.
+# - facade_insulation, roof_insulation, floor_garage_insulation: the
+#   thickness of the adjustable insulation layer of each set: the
+#   smallest whole number of centimetres whose transmittance does
+#   not exceed that of the rule
+# - facade_bridge: the increase of the thermal transmittance of the
+#   facade that stands for its thermal bridges. It is written as an
+#   equivalent conductivity of the layer of largest resistance, so
+#   the thicknesses do not change.
+# - facade_finish: render_old (render of an uninsulated wall),
+#   etics_render (render of an external insulation system) or
+#   ventilated (cladding over a ventilated cavity, as in the model)
+# - window: the window of the catalogue (18_Envelope_windows.csv)
+# - opaque_permeability, window_permeability: the air flow
+#   coefficients at 100 Pa of the opaque part and of the windows,
+#   from which the infiltration is computed (DB-HE, annex H)
+# - ventilation: natural (airing through the windows),
+#   mechanical_constant (constant flow) or model (that of the model,
+#   unchanged)
+# - ventilation_flow: the outdoor air of the apartments, per floor
+#   area; - when it is that of the model. The natural airing (0.19)
+#   gives 0.63 air changes per hour together with the infiltration
+#   of the oldest windows (29 and 100 m3/h.m2) over the clear height
+#   of 2.4 m; the mechanical flow (0.48) is 48 l/s per apartment of
+#   100 m2 (DB-HS3 of 2006: three bedrooms, two bathrooms and a
+#   kitchen).
+# -------------------------------------------------------------
+level,zone,facade_set,facade_insulation,facade_bridge,facade_finish,roof_set,roof_insulation,floor_garage_set,floor_garage_insulation,window,opaque_permeability,window_permeability,ventilation,ventilation_flow
+-(text),-(text),-(text),cm,W/m2K,-(text),-(text),cm,-(text),cm,-(text),m3/h.m2,m3/h.m2,-(text),l/s.m2
+#
+# Before 1940
+PRE1940,alpha,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+PRE1940,A,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+PRE1940,B,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+PRE1940,C,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+PRE1940,D,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+PRE1940,E,facade_solid,0,0.2,render_old,roof_vault,0,floor_vault,0,wood_single,29,100,natural,0.19
+#
+# 1940 to 1959
+1940_1959,alpha,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+1940_1959,A,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+1940_1959,B,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+1940_1959,C,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+1940_1959,D,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+1940_1959,E,facade_half_foot,0,0.25,render_old,roof_slab,0,floor_slab,0,wood_single,29,100,natural,0.19
+#
+# 1960 to 1979
+1960_1979,alpha,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+1960_1979,A,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+1960_1979,B,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+1960_1979,C,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+1960_1979,D,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+1960_1979,E,facade_cavity,0,0.3,render_old,roof_slab,0,floor_slab,0,metal_single,29,100,natural,0.19
+#
+# NBE-CT-79 (1980 to 2006)
+NBE79,alpha,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+NBE79,A,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+NBE79,B,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+NBE79,C,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+NBE79,D,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+NBE79,E,facade_etics_double,4,0.25,etics_render,roof_slab_insulated,4,floor_slab_insulated,2,metal_tb4_double_6,29,50,natural,0.19
+#
+# CTE 2006 (2007 to 2013)
+CTE2006,alpha,facade_etics_model,2,0.25,etics_render,roof_model,6,floor_model,4,metal_double_6,29,50,mechanical_constant,0.48
+CTE2006,A,facade_etics_model,2,0.25,etics_render,roof_model,6,floor_model,4,metal_double_6,29,50,mechanical_constant,0.48
+CTE2006,B,facade_etics_model,3,0.25,etics_render,roof_model,7,floor_model,4,metal_double_6,29,50,mechanical_constant,0.48
+CTE2006,C,facade_etics_model,4,0.25,etics_render,roof_model,8,floor_model,4,metal_tb4_double_6,29,27,mechanical_constant,0.48
+CTE2006,D,facade_etics_model,4,0.25,etics_render,roof_model,8,floor_model,4,metal_tb12_double_12,29,27,mechanical_constant,0.48
+CTE2006,E,facade_etics_model,5,0.25,etics_render,roof_model,9,floor_model,4,pvc2_double_12,29,27,mechanical_constant,0.48
+#
+# CTE 2013 (2014 to 2019)
+CTE2013,alpha,facade_etics_model,2,0.25,etics_render,roof_model,6,floor_model,4,metal_double_6,29,50,mechanical_constant,0.48
+CTE2013,A,facade_etics_model,6,0.25,etics_render,roof_model,7,floor_model,4,pvc2_double_12,29,50,mechanical_constant,0.48
+CTE2013,B,facade_etics_model,8,0.25,etics_render,roof_model,10,floor_model,5,pvc3_lowe_12,29,50,mechanical_constant,0.48
+CTE2013,C,facade_etics_model,12,0.25,etics_render,roof_model,15,floor_model,7,pvc3_lowe_15,29,27,mechanical_constant,0.48
+CTE2013,D,facade_etics_model,13,0.25,etics_render,roof_model,15,floor_model,7,pvc3_lowe03_15,29,27,mechanical_constant,0.48
+CTE2013,E,facade_etics_model,14,0.25,etics_render,roof_model,18,floor_model,8,pvc3_lowe03_15,29,27,mechanical_constant,0.48
+#
+# CTE 2019 (from 2020)
+CTE2019,alpha,facade_ventilated_model,5,0.05,ventilated,roof_model,6,floor_model,1,pvc2_double_12,16,27,model,-
+CTE2019,A,facade_ventilated_model,5,0.05,ventilated,roof_model,7,floor_model,1,pvc2_double_12,16,27,model,-
+CTE2019,B,facade_ventilated_model,8,0.05,ventilated,roof_model,10,floor_model,2,pvc3_lowe_12,16,27,model,-
+CTE2019,C,facade_ventilated_model,10,0.05,ventilated,roof_model,15,floor_model,4,pvc3_lowe_12,16,9,model,-
+CTE2019,D,facade_ventilated_model,11,0.05,ventilated,roof_model,15,floor_model,4,pvc3_lowe03_15,16,9,model,-
+CTE2019,E,facade_ventilated_model,14,0.05,ventilated,roof_model,18,floor_model,4,pvc5_lowe03_argon,16,9,model,-

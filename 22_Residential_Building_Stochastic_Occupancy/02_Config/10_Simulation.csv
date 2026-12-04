@@ -1,0 +1,41 @@
+# 10_Simulation.csv
+# Configuration file: simulation of the model with EnergyPlus
+# -------------------------------------------------------------
+# - energyplus_executable: the EnergyPlus program. A name alone
+#   (energyplus) is looked for in the PATH of the system; a full
+#   path names the program itself.
+# - energyplus_version: the version that the model is written for.
+#   The Version object of the model shall start with it.
+# - parallel_runs: the simulations that run at the same time, one
+#   per weather file. On Windows they always run one by one.
+# - keep_raw_output: 1 to keep every file that EnergyPlus writes;
+#   0 to remove them once the series and the summary are saved.
+# - reference_year: the year given to the typical year of the
+#   weather files, to build the time of the series. It shall not
+#   be a leap year, as the weather files hold 365 days.
+# - weather_extensions: the extensions a weather file may have,
+#   separated by spaces, in order of preference. EnergyPlus reads
+#   only weather files that are not compressed (.epw).
+# - retail_pattern: regular expression of the keys of EnergyPlus
+#   (zones and ideal loads systems) of the retail unit, compared
+#   without regard to case. The annual summary is given separately
+#   for these keys (retail) and for the others (residential).
+# -------------------------------------------------------------
+parameter,value,unit
+#
+# EnergyPlus
+energyplus_executable,energyplus,-(text)
+energyplus_version,26.1,-(text)
+#
+# Runs
+parallel_runs,4,-(count)
+keep_raw_output,0,-(boolean 0/1)
+#
+# Time of the series
+reference_year,2023,year
+#
+# Weather files
+weather_extensions,.epw,-(text)
+#
+# Annual summary
+retail_pattern,^RETAIL,-(text)

@@ -1,0 +1,39 @@
+# 11_Weather_selection.csv
+# Configuration file: weather files the model is simulated with
+# -------------------------------------------------------------
+# One row per weather file of several real years. Each file is
+# copied by the user into 11_Weather_Files/02_Multi_Year/, in a
+# folder of its own (<folder>/<folder>.epw.gz) or directly in that
+# folder, compressed with gzip (.epw.gz) or not (.epw). The
+# ten-year ERA5 files (2016 to 2025) of the repository
+# SIM_Reference_Climate have these names; the file of Bilbao is
+# kept in this repository as an example. Any other file that
+# holds the years of the simulation can be added as a new row.
+# - folder: the name of the weather file, without extension
+# - run: 1 to simulate the model with this weather file, 0 not to.
+#   A file with run = 1 must be in the folder of multi-year
+#   weather files. Each run of three years at hourly output writes
+#   about 210 MB of results.
+# -------------------------------------------------------------
+folder,run
+-(text),-(boolean 0/1)
+ESP_PV_Bilbao.AP.080250_ERA5.2016-2025,1
+ESP_GA_A.Coruna.080010_ERA5.2016-2025,0
+ESP_CT_Barcelona.081800_ERA5.2016-2025,0
+ESP_VC_Valencia.Viveros.082850_ERA5.2016-2025,0
+ESP_AN_Sevilla.AP.083910_ERA5.2016-2025,0
+ESP_AN_Almeria.AP.084870_ERA5.2016-2025,0
+ESP_CN_Las.Palmas-Gran.Canaria.AP-Canary.Islands.600300_ERA5.2016-2025,0
+ESP_MD_Madrid.WS.082200_ERA5.2016-2025,0
+ESP_AR_Zaragoza.AP.081600_ERA5.2016-2025,0
+ESP_CL_Burgos.AP.080750_ERA5.2016-2025,0
+PRT_LB_Lisboa-Geof.085350_ERA5.2016-2025,0
+GRC_AT_Athinai-Hellinikon.Olympic.Complex.167160_ERA5.2016-2025,0
+ITA_LZ_Roma-Ciampino.AP.162390_ERA5.2016-2025,0
+FRA_IF_Paris.MontSouris.071560_ERA5.2016-2025,0
+GBR_ENG_London-Heathrow.Intl.AP.037720_ERA5.2016-2025,0
+DEU_BY_Munich.AP.108700_ERA5.2016-2025,0
+POL_MZ_Okecie-Warszawa-Chopina.Intl.AP.123750_ERA5.2016-2025,0
+ROU_B_Bucharest.154220_ERA5.2016-2025,0
+FIN_US_Helsinki-Kaisaniemi.029780_ERA5.2016-2025,0
+ISL_HO_Reykjavik.041300_ERA5.2016-2025,0

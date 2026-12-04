@@ -1,0 +1,170 @@
+# 11_Weather_selection.csv
+# Configuration file: weather files the model is simulated with
+# -------------------------------------------------------------
+# One row per typical-year weather file. Each file is copied by
+# the user into 11_Weather_Files/01_Typical_Years/, in a folder of
+# its own (<folder>/<folder>.epw) or directly as <folder>.epw.
+# The repository SIM_Reference_Climate writes the files with
+# these names. Any other typical year can be added as a new row.
+# - folder: the name of the weather file, without extension
+# - run: 1 to simulate the model with this weather file, 0 not to.
+#   A file with run = 1 must be in the folder of typical-year
+#   weather files. Each run writes several hundred MB of results.
+# -------------------------------------------------------------
+folder,run
+-(text),-(boolean 0/1)
+#
+# SWEC typical years
+ESP_Albacete.082800_SWEC,0
+ESP_Alicante.083600_SWEC,0
+ESP_Almeria.084870_SWEC,0
+ESP_Avila.082100_SWEC,0
+ESP_Badajoz.083300_SWEC,0
+ESP_Barcelona.081810_SWEC,0
+ESP_Bilbao.08250_SWEC,1
+ESP_Burgos.080750_SWEC,0
+ESP_Caceres.082610_SWEC,0
+ESP_Castellon.082860_SWEC,0
+ESP_Ceuta.603200_SWEC,0
+ESP_Cordoba.084100_SWEC,0
+ESP_Cuenca.082310_SWEC,0
+ESP_Gerona.081840_SWEC,0
+ESP_Granada.084190_SWEC,0
+ESP_Guadalajara.082260_SWEC,0
+ESP_Huelva.083830_SWEC,0
+ESP_Huesca.080940_SWEC,0
+ESP_Jaen.084170_SWEC,0
+ESP_La.Coruna.080010_SWEC,0
+ESP_Las.Palmas.600300_SWEC,0
+ESP_Leon.080550_SWEC,0
+ESP_Lerida.081710_SWEC,0
+ESP_Logrono.080840_SWEC,0
+ESP_Lugo.080080_SWEC,0
+ESP_Madrid.082210_SWEC,0
+ESP_Malaga.084820_SWEC,0
+ESP_Melilla.603380_SWEC,0
+ESP_Murcia.084300_SWEC,0
+ESP_Orense.080480_SWEC,0
+ESP_Oviedo.080150_SWEC,0
+ESP_Palencia.080720_SWEC,0
+ESP_Palma.083060_SWEC,0
+ESP_Pamplona.080850_SWEC,0
+ESP_Pontevedra.080440_SWEC,0
+ESP_Salamanca.082020_SWEC,0
+ESP_San.Sebastian.080270_SWEC,0
+ESP_Santander.080230_SWEC,0
+ESP_Segovia.082130_SWEC,0
+ESP_Sevilla.083910_SWEC,0
+ESP_Soria.081480_SWEC,0
+ESP_Tarragona.081760_SWEC,0
+ESP_Tenerife.600200_SWEC,0
+ESP_Teruel.082350_SWEC,0
+ESP_Toledo.082720_SWEC,0
+ESP_Valencia.082840_SWEC,0
+ESP_Valladolid.081410_SWEC,0
+ESP_Vitoria.080800_SWEC,0
+ESP_Zamora.081300_SWEC,0
+ESP_Zaragoza.081600_SWEC,0
+#
+# TMYx typical years
+ESP_AN_Almeria.AP.084870_TMYx.2009-2023,0
+ESP_AN_Cadiz.Obs.084520_TMYx.2009-2023,0
+ESP_AN_Cordoba.AP.084100_TMYx.2009-2023,0
+ESP_AN_Granada-Armilla.AFB.080144_TMYx.2009-2023,0
+ESP_AN_Huelva.083830_TMYx.2009-2023,0
+ESP_AN_Jaen.084170_TMYx.2009-2023,0
+ESP_AN_Malaga.AP.084820_TMYx.2009-2023,0
+ESP_AN_Sevilla.AP.083910_TMYx.2009-2023,0
+ESP_AR_Huesca-Pirineos.AP.080940_TMYx.2009-2023,0
+ESP_AR_Teruel.082350_TMYx.2009-2023,0
+ESP_AR_Zaragoza.AP.081600_TMYx.2009-2023,0
+ESP_AS_Oviedo.080150_TMYx.2009-2023,0
+ESP_IB_Palma.083010_TMYx.2009-2023,0
+ESP_CN_Las.Palmas-Gran.Canaria.AP-Canary.Islands.600300_TMYx.2009-2023,0
+ESP_CN_Santa.Cruz.De.Tenerife-Canary.Islands.600200_TMYx.2009-2023,0
+ESP_CB_Santander.080230_TMYx.2009-2023,0
+ESP_CL_Avila.082100_TMYx.2009-2023,0
+ESP_CL_Burgos.AP.080750_TMYx.2009-2023,0
+ESP_CL_Leon.AP.080550_TMYx.2009-2023,0
+ESP_CL_Palencia.080710_TMYx,0
+ESP_CL_Salamanca.082010_TMYx.2009-2023,0
+ESP_CL_Segovia.082130_TMYx.2009-2023,0
+ESP_CL_Soria.081480_TMYx.2009-2023,0
+ESP_CL_Valladolid.081410_TMYx.2009-2023,0
+ESP_CL_Zamora.081300_TMYx.2009-2023,0
+ESP_CM_Albacete-Los.Llanos.AFB.082800_TMYx.2009-2023,0
+ESP_CM_Ciudad.Real.083480_TMYx.2009-2023,0
+ESP_CM_Cuenca.082310_TMYx.2009-2023,0
+ESP_CM_Guadalajara.082260_TMYx.2009-2023,0
+ESP_CM_Toledo.082720_TMYx.2009-2023,0
+ESP_CT_Barcelona.081800_TMYx.2009-2023,0
+ESP_CT_Girona-Costa.Brava.AP.081840_TMYx.2009-2023,0
+ESP_CT_Lleida.081710_TMYx.2009-2023,0
+ESP_CT_Tarragona.081760_TMYx,0
+ESP_EX_Badajoz.AP.083300_TMYx.2009-2023,0
+ESP_EX_Caceres.082610_TMYx.2009-2023,0
+ESP_GA_A.Coruna.080010_TMYx.2009-2023,0
+ESP_GA_Lugo-Rozas.AP.080080_TMYx.2009-2023,0
+ESP_GA_Orense.080480_TMYx.2009-2023,0
+ESP_GA_Pontevedra.080440_TMYx.2009-2023,0
+ESP_MD_Madrid.WS.082200_TMYx.2009-2023,0
+ESP_MC_Murcia.084300_TMYx.2009-2023,0
+ESP_NC_Pamplona.AP.080850_TMYx.2009-2023,0
+ESP_RI_Logrono-Agoncillo.AP.080840_TMYx.2009-2023,0
+ESP_PV_Bilbao.AP.080250_TMYx.2009-2023,0
+ESP_PV_San.Sebastian-Igueldo.080270_TMYx.2009-2023,0
+ESP_PV_Vitoria.AP.080800_TMYx.2009-2023,0
+ESP_MC_Alicante.083590_TMYx.2009-2023,0
+ESP_VC_Castellon.Almazora.082860_TMYx.2009-2023,0
+ESP_VC_Valencia.Viveros.082850_TMYx.2009-2023,0
+ALB_TI_Tirana-Rinas.Intl.AP.136150_TMYx.2009-2023,0
+AND_AV_Andorra.la.Vella.AND001_TMYx.2009-2023,0
+AUT_WI_Wien-Hohe.Warte.110350_TMYx.2009-2023,0
+BEL_VLG_Uccle.064470_TMYx.2009-2023,0
+BIH_BF_Sarajevo.Bjelave.146540_TMYx.2009-2023,0
+BGR_SF_Sofia.Intl.AP.156140_TMYx.2009-2023,0
+HRV_GZ_Zagreb-Maksimir.142400_TMYx.2009-2023,0
+CYP_NI_Nicosia.Aglantzia.176070_TMYx.2009-2023,0
+CZE_PM_Praha-Ruzyne.AP.115180_TMYx.2009-2023,0
+DNK_HS_Copenhagen-Kastrup.AP.061800_TMYx.2009-2023,0
+EST_HA_Tallinn.AP.260380_TMYx.2009-2023,0
+FIN_US_Helsinki-Kaisaniemi.029780_TMYx.2009-2023,0
+FRA_IF_Paris.MontSouris.071560_TMYx.2009-2023,0
+FRA_AR_Lyon-Bron.AP.074800_TMYx.2009-2023,0
+FRA_PR_Marseille.Provence.AP.076500_TMYx.2009-2023,0
+DEU_BE_Berlin-Tegel.AP.103820_TMYx.2009-2023,0
+DEU_HH_Hamburg-Schmidt.AP.101470_TMYx.2009-2023,0
+DEU_BY_Munich.AP.108700_TMYx.2009-2023,0
+DEU_HE_Frankfurt.AP.106370_TMYx.2009-2023,0
+GRC_AT_Athinai-Hellinikon.Olympic.Complex.167160_TMYx.2009-2023,0
+HUN_CEN_Budapest-Pestszentlorinc.128430_TMYx.2009-2023,0
+ISL_HO_Reykjavik.041300_TMYx.2009-2023,0
+IRL_EM_Dublin.AP.039690_TMYx.2009-2023,0
+ITA_LZ_Roma-Ciampino.AP.162390_TMYx.2009-2023,0
+ITA_LM_Milano-Linate.AP.160800_TMYx.2009-2023,0
+ITA_CM_Napoli-Capodichino.AP.162890_TMYx.2009-2023,0
+LVA_PR_Riga.264220_TMYx.2009-2023,0
+LTU_VL_Vilnius.Intl.AP.267300_TMYx.2009-2023,0
+LUX_LU_Luxembourg.Intl.AP.065900_TMYx.2009-2023,0
+MLT_SO_Luqa-Malta.Intl.AP.165970_TMYx.2009-2023,0
+MNE_PG_Podgorica.AP.134620_TMYx.2009-2023,0
+NLD_NH_Amsterdam-Schipol.AP.062400_TMYx.2009-2023,0
+NLD_ZH_Rotterdam.The.Hague.AP.063440_TMYx.2009-2023,0
+MKD_SKR_Skopje.Intl.AP.135860_TMYx.2009-2023,0
+NOR_OS_Oslo.Blindern.014920_TMYx.2009-2023,0
+POL_MZ_Okecie-Warszawa-Chopina.Intl.AP.123750_TMYx.2009-2023,0
+POL_MA_Krakow-Balice-Jana.Pawla.II.Intl.AP.125660_TMYx.2009-2023,0
+PRT_LB_Lisboa-Geof.085350_TMYx.2009-2023,0
+PRT_NO_Porto-Carneiro.AP.085450_TMYx.2009-2023,0
+ROU_B_Bucharest.154220_TMYx.2009-2023,0
+SRB_BGR_Belgrade.132740_TMYx.2009-2023,0
+SVK_BL_Bratislava-Stefanik.AP.118160_TMYx.2009-2023,0
+SVN_LJ_Ljubljana-Bezigrad.140150_TMYx.2009-2023,0
+SWE_ST_Stockholm.024850_TMYx.2009-2023,0
+CHE_BE_Bern.Zollikofen.066310_TMYx.2009-2023,0
+CHE_ZH_Zurich.Fluntern.066600_TMYx.2009-2023,0
+CHE_GE_Geneva.Intl.AP.067000_TMYx.2009-2023,0
+GBR_ENG_London-Heathrow.Intl.AP.037720_TMYx.2009-2023,0
+GBR_ENG_Manchester.AP.033340_TMYx.2009-2023,0
+GBR_ENG_Birmingham.AP.035340_TMYx.2009-2023,0
+GBR_SCT_Edinburgh.AP.031600_TMYx.2009-2023,0

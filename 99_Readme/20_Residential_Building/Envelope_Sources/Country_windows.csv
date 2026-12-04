@@ -1,0 +1,212 @@
+# Country_windows.csv
+# Documentary table: windows of other countries
+# -------------------------------------------------------------
+# One row per source typology and level: the window with the largest
+# area of the building of TABULA. The values that the model takes are
+# in the configuration file 25_Envelope_country_levels.csv of case
+# 20.
+# - description, frame, panes, low_e, gas: as TABULA gives them
+#   (number of panes, number of panes with a low emissivity coating
+#   and gas between them); - when it does not
+# - window_u, g_glass, shgc: as in 25_Envelope_country_levels.csv
+# -------------------------------------------------------------
+source,level,tabula_window,description,frame,panes,low_e,gas,window_u,g_glass,shgc
+-(text),-(text),-(text),-(text),-(text),-(count),-(count),-(text),W/m2K,-,-
+#
+# Typology AUT
+AUT,PRE1940,AT.Window.ReEx.02.02,single glazing box-type windows,wood,2,-,-,2.20,0.65,0.55
+AUT,1940_1959,AT.Window.ReEx.03.01,composite window with wooden frames,wood,2,-,-,2.30,0.65,0.55
+AUT,1960_1979,AT.Window.ReEx.04.02,wooden or synthetic composite window  with double glazing,wood,2,-,-,2.60,0.65,0.55
+AUT,NBE79,AT.Window.ReEx.06.01,synthetic windows with with double glazing,plastic,2,-,-,1.40,0.65,0.55
+AUT,CTE2006,AT.Window.ReEx.07.01,synthetic windows with insulating glass,plastic,2,1,-,1.40,0.65,0.55
+AUT,CTE2013,AT.Window.ReEx.07.01,synthetic windows with insulating glass,plastic,2,1,-,1.40,0.65,0.55
+AUT,CTE2019,AT.Window.ReEx.07.01,synthetic windows with insulating glass,plastic,2,1,-,1.40,0.65,0.55
+#
+# Typology BEL
+BEL,PRE1940,BE.Window.ReEx.01.01,one pane in a wooden frame,wood,1,-,-,5.00,0.87,0.73
+BEL,1940_1959,BE.Window.ReEx.01.01,one pane in a wooden frame,wood,1,-,-,5.00,0.87,0.73
+BEL,1960_1979,BE.Window.ReEx.01.01,one pane in a wooden frame,wood,1,-,-,5.00,0.87,0.73
+BEL,NBE79,BE.Window.ReEx.03.04,dual-pane; aluminium frame with thermal disjunction,metal,2,-,-,3.50,0.75,0.63
+BEL,CTE2006,BE.Window.ReEx.04.02,dual-pane with low-e layer and inert gas filling; aluminium frame with insulation layer,metal,2,1,inert gas,2.00,0.60,0.51
+BEL,CTE2013,BE.Window.ReEx.04.03,dual-pane with low-e layer and inert gas filling; plastic frame,plastic,2,1,inert gas,1.50,0.60,0.51
+BEL,CTE2019,BE.Window.ReEx.04.03,dual-pane with low-e layer and inert gas filling; plastic frame,plastic,2,1,inert gas,1.50,0.60,0.51
+#
+# Typology BGR
+BGR,PRE1940,BG.Window.ReEx.01.01,Wooden window with single glazing,wood,1,-,-,5.88,0.85,0.71
+BGR,1940_1959,BG.Window.ReEx.02.01,Box-type window: two single panes in wooden frames,wood,2,-,-,2.32,0.75,0.63
+BGR,1960_1979,BG.Window.ReEx.05.04,Plastic window with dual-pane glazing,plastic,2,-,-,2.60,0.75,0.63
+BGR,NBE79,BG.Window.ReEx.05.04,Plastic window with dual-pane glazing,plastic,2,-,-,2.60,0.75,0.63
+BGR,CTE2006,BG.Window.ReEx.06.01,Plastic window with triple-pane low-e glazing,plastic,3,2,-,1.00,0.70,0.59
+BGR,CTE2013,BG.Window.ReEx.06.01,Plastic window with triple-pane low-e glazing,plastic,3,2,-,1.00,0.70,0.59
+BGR,CTE2019,BG.Window.ReEx.06.01,Plastic window with triple-pane low-e glazing,plastic,3,2,-,1.00,0.70,0.59
+#
+# Typology CYP
+CYP,PRE1940,CY.Window.ReEx.01.02,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+CYP,1940_1959,CY.Window.ReEx.01.02,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+CYP,1960_1979,CY.Window.ReEx.01.02,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+CYP,NBE79,CY.Window.ReEx.01.02,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+CYP,CTE2006,CY.Window.ReEx.03.06,Double glazed (4mm); metal frame; no thermal break,metal,2,-,-,3.20,0.51,0.44
+CYP,CTE2013,CY.Window.ReEx.03.06,Double glazed (4mm); metal frame; no thermal break,metal,2,-,-,2.90,0.51,0.44
+CYP,CTE2019,CY.Window.ReEx.03.06,Double glazed (4mm); metal frame; no thermal break,metal,2,-,-,2.25,0.51,0.44
+#
+# Typology CZE
+CZE,PRE1940,CZ.Window.ReEx.01.01,Secondary glazing 2 frames; distance between  frames 150-200 mm,wood,-,-,-,2.70,0.75,0.63
+CZE,1940_1959,CZ.Window.ReEx.03.01,Double frame casement window with 2 panes; 50 mm distance between panes,wood,2,-,no gas,2.80,0.75,0.63
+CZE,1960_1979,CZ.Window.ReEx.04.01,Double frame casement window with 2 panes; 50 mm distance between panes,wood,2,-,no gas,2.80,0.75,0.63
+CZE,NBE79,CZ.Window.ReEx.05.05,Double frame casement window with 2 panes; 50 mm distance between panes,wood,2,-,no gas,2.80,0.75,0.63
+CZE,CTE2006,CZ.Window.ReEx.06.01,Single frame woodden with double glazing,wood,2,-,inert gas,1.40,0.50,0.43
+CZE,CTE2013,CZ.Window.ReEx.07.01,Wooden frame window with double glazing PLANITHERM XN glass coating (4/16/4 - Position 3) filled with Argon. Uw=1.2,wood,2,1,Argon,1.20,0.65,0.55
+CZE,CTE2019,CZ.Window.ReEx.07.01,Wooden frame window with double glazing PLANITHERM XN glass coating (4/16/4 - Position 3) filled with Argon. Uw=1.2,wood,2,1,Argon,1.05,0.65,0.55
+#
+# Typology DEU
+DEU,PRE1940,DE.Window.ReEx.06.03,dual-pane in plastic frame,plastic,2,-,-,3.00,0.75,0.63
+DEU,1940_1959,DE.Window.ReEx.06.03,dual-pane in plastic frame,plastic,2,-,-,3.00,0.75,0.63
+DEU,1960_1979,DE.Window.ReEx.06.03,dual-pane in plastic frame,plastic,2,-,-,3.00,0.75,0.63
+DEU,NBE79,DE.Window.ReEx.06.03,dual-pane in plastic frame,plastic,2,-,-,3.00,0.75,0.63
+DEU,CTE2006,DE.Window.ReEx.11.01,dual-pane with low-e layer and inert gas filling; wooden frame,wood,2,1,inert gas,1.30,0.60,0.51
+DEU,CTE2013,DE.Window.ReEx.11.01,dual-pane with low-e layer and inert gas filling; wooden frame,wood,2,1,inert gas,1.30,0.60,0.51
+DEU,CTE2019,DE.Window.ReEx.11.01,dual-pane with low-e layer and inert gas filling; wooden frame,wood,2,1,inert gas,1.30,0.60,0.51
+#
+# Typology DNK
+DNK,PRE1940,DK.Window.ReEx.05.32,Side hung window; 2 or more sections; wood profiles; double glazing,wood,2,-,-,2.70,0.76,0.64
+DNK,1940_1959,DK.Window.ReEx.05.22,Side/Top hung window; wood profiles; double glazing,wood,2,-,-,2.80,0.76,0.64
+DNK,1960_1979,DK.Window.ReEx.05.32,Side hung window; 2 or more sections; wood profiles; double glazing,wood,2,-,-,2.70,0.76,0.64
+DNK,NBE79,DK.Window.ReEx.05.32,Side hung window; 2 or more sections; wood profiles; double glazing,wood,2,-,-,2.70,0.76,0.64
+DNK,CTE2006,DK.Window.ReEx.07.33,Side hung window; 2 or more sections; wood profiles; double energy glazing,wood,2,1,-,1.60,0.63,0.53
+DNK,CTE2013,DK.Window.ReEx.10.07,Typical low-energy window with triple glazing,wood/metal,3,2,Argon,1.05,0.35,0.31
+DNK,CTE2019,DK.Window.ReEx.10.07,Typical low-energy window with triple glazing,wood/metal,3,2,Argon,1.05,0.35,0.31
+#
+# Typology FRA
+FRA,PRE1940,FR.Window.ReEx.05.01,Menuiserie bois avec double vitrage; 4/6/4; air,wood,2,0,-,2.80,0.75,0.63
+FRA,1940_1959,FR.Window.ReEx.06.01,Menuiserie bois ou PVC avec double vitrage; 4/12/4; air,plastic,2,0,-,2.60,0.76,0.64
+FRA,1960_1979,FR.Window.ReEx.06.01,Menuiserie bois ou PVC avec double vitrage; 4/12/4; air,plastic,2,0,-,2.60,0.76,0.64
+FRA,NBE79,FR.Window.ReEx.06.02,Menuiserie métallique avec double vitrage; 4/12/4; air,metal,2,0,-,3.30,0.76,0.64
+FRA,CTE2006,FR.Window.ReEx.08.01,Menuiserie avec double vitrage; 4/12/4; couche faible émissivité; argon; warm ege,metal,2,1,Argon,1.60,0.63,0.53
+FRA,CTE2013,FR.Window.ReEx.09.01,Menuiserie bois ou PVC avec double vitrage; 4/12/4; couche faible émissivité; argon; warm ege,plastic,2,1,Argon,1.40,0.63,0.53
+FRA,CTE2019,FR.Window.ReEx.09.01,Menuiserie bois ou PVC avec double vitrage; 4/12/4; couche faible émissivité; argon; warm ege,plastic,2,1,Argon,1.40,0.63,0.53
+#
+# Typology GBR
+GBR,PRE1940,GB.Window.ReEx.01.01,softwood frames and windows:casement,wood,1,-,-,4.80,0.85,0.71
+GBR,1940_1959,GB.Window.ReEx.01.01,softwood frames and windows:casement,wood,1,-,-,4.80,0.85,0.71
+GBR,1960_1979,GB.Window.ReEx.04.02,pvcu windows (pre 2002),pvc,2,-,-,3.10,0.76,0.64
+GBR,NBE79,GB.Window.ReEx.04.02,pvcu windows (pre 2002),pvc,2,-,-,3.10,0.76,0.64
+GBR,CTE2006,GB.Window.ReEx.07.03,pvcu windows (pre 2002),pvc,2,-,-,1.85,0.72,0.61
+GBR,CTE2013,GB.Window.ReEx.07.03,pvcu windows (pre 2002),pvc,2,-,-,1.40,0.72,0.61
+GBR,CTE2019,GB.Window.ReEx.07.03,pvcu windows (pre 2002),pvc,2,-,-,1.20,0.72,0.61
+#
+# Typology GRC_B
+GRC_B,PRE1940,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_B,1940_1959,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_B,1960_1979,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_B,NBE79,GR.Window.ReEx.01.01,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+GRC_B,CTE2006,GR.Window.ReEx.02.07,Double glazed (12mm); metal frame; no thermal break,metal,2,-,-,4.10,0.51,0.44
+GRC_B,CTE2013,GR.Window.ReEx.04.02,Double glazed low -e; synthetic frame; according to KENAK (Zone B),plastic,2,1,-,3.00,0.55,0.47
+GRC_B,CTE2019,GR.Window.ReEx.04.02,Double glazed low -e; synthetic frame; according to KENAK (Zone B),plastic,2,1,-,2.60,0.55,0.47
+#
+# Typology GRC_C
+GRC_C,PRE1940,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_C,1940_1959,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_C,1960_1979,GR.Window.ReEx.01.02,Single glazed; wooden or synthetic  frame with no thermal break,-,1,-,-,4.70,0.58,0.49
+GRC_C,NBE79,GR.Window.ReEx.01.01,Single glazed; metal frame with no thermal break,metal,1,-,-,6.10,0.58,0.49
+GRC_C,CTE2006,GR.Window.ReEx.02.07,Double glazed (12mm); metal frame; no thermal break,metal,2,-,-,4.10,0.51,0.44
+GRC_C,CTE2013,GR.Window.ReEx.04.03,Double glazed low -e; synthetic frame; according to KENAK (Zone C),plastic,2,1,-,2.80,0.55,0.47
+GRC_C,CTE2019,GR.Window.ReEx.04.03,Double glazed low -e; synthetic frame; according to KENAK (Zone C),plastic,2,1,-,2.40,0.55,0.47
+#
+# Typology HUN
+HUN,PRE1940,HU.Window.ReEx.01.01,Box-type wooden window with single glazing,wood,2,-,-,3.50,0.75,0.63
+HUN,1940_1959,HU.Window.ReEx.02.01,Double-pane wooden casement window,wood,1,-,-,2.50,0.75,0.63
+HUN,1960_1979,HU.Window.ReEx.02.01,Double-pane wooden casement window,wood,1,-,-,2.50,0.75,0.63
+HUN,NBE79,HU.Window.ReEx.04.01,Wooden window; double-glazed,wood,1,1,-,2.00,0.65,0.55
+HUN,CTE2006,HU.Window.ReEx.05.01,Window; double-glazed; low-e coating; Argon gas filled,wood,1,1,argon,1.50,0.65,0.55
+HUN,CTE2013,HU.Window.ReEx.05.01,Window; double-glazed; low-e coating; Argon gas filled,wood,1,1,argon,1.50,0.65,0.55
+HUN,CTE2019,HU.Window.ReEx.05.01,Window; double-glazed; low-e coating; Argon gas filled,wood,1,1,argon,1.15,0.65,0.55
+#
+# Typology IRL
+IRL,PRE1940,IE.Window.ReEx.01.01,Single glazed; metal no thermal break,metal,1,-,-,5.70,0.87,0.73
+IRL,1940_1959,IE.Window.ReEx.01.01,Single glazed; metal no thermal break,metal,1,-,-,5.70,0.87,0.73
+IRL,1960_1979,IE.Window.ReEx.01.01,Single glazed; metal no thermal break,metal,1,-,-,5.70,0.87,0.73
+IRL,NBE79,IE.Window.ReEx.01.02,Single glazed; wood or PVC,plastic,1,-,-,4.80,0.85,0.71
+IRL,CTE2006,IE.Window.ReEx.09.01,Double-glazed;(low-E en=0.15 hard coat) air filled with 16mm gap;Wood /PVC,plastic,2,1,inert gas,2.00,0.72,0.61
+IRL,CTE2013,IE.Window.ReEx.10.01,Double-glazed;argon filled (low-E en=0.1 soft coat) air filled with 16mm gap;Wood /PVC,plastic,2,1,inert gas,1.60,0.63,0.53
+IRL,CTE2019,IE.Window.ReEx.10.01,Double-glazed;argon filled (low-E en=0.1 soft coat) air filled with 16mm gap;Wood /PVC,plastic,2,1,inert gas,1.40,0.63,0.53
+#
+# Typology ITA
+ITA,PRE1940,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA,1940_1959,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA,1960_1979,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA,NBE79,IT.Window.ReEx.07.01,Double glass; air filled; metal frame with thermal break,metal,2,-,-,3.40,0.75,0.63
+ITA,CTE2006,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.20,0.67,0.57
+ITA,CTE2013,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,1.80,0.67,0.57
+ITA,CTE2019,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,1.40,0.67,0.57
+#
+# Typology NLD
+NLD,PRE1940,NL.Window.ReEx.01.02,double glass,plastic,-,-,-,2.90,0.70,0.59
+NLD,1940_1959,NL.Window.ReEx.01.02,double glass,plastic,-,-,-,2.90,0.70,0.59
+NLD,1960_1979,NL.Window.ReEx.01.02,double glass,plastic,-,-,-,2.90,0.70,0.59
+NLD,NBE79,NL.Window.ReEx.01.03,insulation glass,plastic,-,-,-,1.80,0.60,0.51
+NLD,CTE2006,NL.Window.ReEx.01.03,insulation glass,plastic,-,-,-,1.80,0.60,0.51
+NLD,CTE2013,NL.Window.ReEx.01.03,insulation glass,plastic,-,-,-,1.65,0.60,0.51
+NLD,CTE2019,NL.Window.ReEx.01.03,insulation glass,plastic,-,-,-,1.65,0.60,0.51
+#
+# Typology NOR
+NOR,PRE1940,NO.Window.ReEx.04.03,-,wood,2,-,-,2.20,0.76,0.64
+NOR,1940_1959,NO.Window.ReEx.04.03,-,wood,2,-,-,2.20,0.76,0.64
+NOR,1960_1979,NO.Window.ReEx.01.03,-,-,-,-,-,2.50,0.76,0.64
+NOR,NBE79,NO.Window.ReAv.05.10,TEK87 Window,wood,2,1,Air,2.40,0.76,0.64
+NOR,CTE2006,NO.Window.ReAv.07.11,Passive house Window,wood,3,2,Argon / Krypton,0.80,0.50,0.43
+NOR,CTE2013,NO.Window.ReAv.07.10,TEK10 Window,wood,3,2,Argon / Krypton,0.80,0.54,0.46
+NOR,CTE2019,NO.Window.ReAv.07.10,TEK10 Window,wood,3,2,Argon / Krypton,0.80,0.54,0.46
+#
+# Typology POL
+POL,PRE1940,PL.Window.ReEx.01.01,single glazed; wood frame,wood,1,-,-,5.00,0.85,0.71
+POL,1940_1959,PL.Window.ReEx.02.02,French window,-,2,-,-,2.60,0.75,0.63
+POL,1960_1979,PL.Window.ReEx.03.01,French window,-,2,-,-,2.60,0.75,0.63
+POL,NBE79,PL.Window.ReEx.05.02,plastic frame; glass unit (one cell),plastic,2,-,-,1.60,0.77,0.65
+POL,CTE2006,PL.Window.ReEx.07.02,plastic frame; glass unit (one cell),plastic,2,-,-,1.40,0.77,0.65
+POL,CTE2013,PL.Window.ReEx.07.02,plastic frame; glass unit (one cell),plastic,2,-,-,1.10,0.77,0.65
+POL,CTE2019,PL.Window.ReEx.07.02,plastic frame; glass unit (one cell),plastic,2,-,-,0.90,0.77,0.65
+#
+# Typology SRB
+SRB,PRE1940,RS.Window.ReEx.01.02,Wooden; double frame; double sash (wide box) with single glazing,wood,2,-,-,3.50,0.80,0.67
+SRB,1940_1959,RS.Window.ReEx.03.01,Wooden; double frame; double sash  with single glazing,wood,2,-,-,3.50,0.80,0.67
+SRB,1960_1979,RS.Window.ReEx.03.01,Wooden; double frame; double sash  with single glazing,wood,2,-,-,3.50,0.80,0.67
+SRB,NBE79,RS.Window.ReEx.01.03,wooden double glazed,wood,2,-,-,3.00,0.80,0.67
+SRB,CTE2006,RS.Window.ReEx.01.03,wooden double glazed,wood,2,-,-,3.00,0.80,0.67
+SRB,CTE2013,RS.Window.ReEx.08.02,plastic frame; double insulating glass; inert gas filling,-,-,-,-,1.50,0.65,0.55
+SRB,CTE2019,RS.Window.ReEx.08.02,plastic frame; double insulating glass; inert gas filling,-,-,-,-,1.50,0.65,0.55
+#
+# Typology SWE
+SWE,PRE1940,SE.Window.ReEx.01.02,Window,-,-,-,-,2.22,0.80,0.67
+SWE,1940_1959,SE.Window.ReEx.01.02,Window,-,-,-,-,2.22,0.80,0.67
+SWE,1960_1979,SE.Window.ReEx.02.02,Window,-,-,-,-,2.22,0.80,0.67
+SWE,NBE79,SE.Window.ReEx.04.02,Window,-,-,-,-,1.80,0.70,0.59
+SWE,CTE2006,SE.Window.ReEx.05.02,Window,-,-,-,-,1.97,0.70,0.59
+SWE,CTE2013,SE.Window.ReEx.05.02,Window,-,-,-,-,0.80,0.70,0.59
+SWE,CTE2019,SE.Window.ReEx.05.02,Window,-,-,-,-,0.80,0.70,0.59
+#
+# Typology SVN
+SVN,PRE1940,SI.Window.ReEx.02.01,Wooden Window 2P,wood,2,-,-,2.80,0.60,0.51
+SVN,1940_1959,SI.Window.ReEx.02.01,Wooden Window 2P,wood,2,-,-,2.80,0.60,0.51
+SVN,1960_1979,SI.Window.ReEx.02.01,Wooden Window 2P,wood,2,-,-,2.80,0.60,0.51
+SVN,NBE79,SI.Window.ReEx.02.01,Wooden Window 2P,wood,2,-,-,2.80,0.60,0.51
+SVN,CTE2006,SI.Window.ReEx.05.03,Alu Window with 2P low e and gas,metal,2,1,inert gas,1.30,0.60,0.51
+SVN,CTE2013,SI.Window.ReEx.05.03,Alu Window with 2P low e and gas,metal,2,1,inert gas,1.30,0.60,0.51
+SVN,CTE2019,SI.Window.ReEx.05.03,Alu Window with 2P low e and gas,metal,2,1,inert gas,1.00,0.60,0.51
+#
+# Typology ITA_D
+ITA_D,PRE1940,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_D,1940_1959,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_D,1960_1979,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_D,NBE79,IT.Window.ReEx.07.01,Double glass; air filled; metal frame with thermal break,metal,2,-,-,3.40,0.75,0.63
+ITA_D,CTE2006,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.20,0.67,0.57
+ITA_D,CTE2013,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.00,0.67,0.57
+ITA_D,CTE2019,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,1.80,0.67,0.57
+#
+# Typology ITA_C
+ITA_C,PRE1940,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_C,1940_1959,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_C,1960_1979,IT.Window.ReEx.01.01,Single glass; wood frame,wood,1,-,-,4.90,0.85,0.71
+ITA_C,NBE79,IT.Window.ReEx.07.01,Double glass; air filled; metal frame with thermal break,metal,2,-,-,3.40,0.75,0.63
+ITA_C,CTE2006,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.20,0.67,0.57
+ITA_C,CTE2013,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.20,0.67,0.57
+ITA_C,CTE2019,IT.Window.ReEx.07.02,Low-e double glass; air or other gas filled; wood frame,wood,2,1,-,2.20,0.67,0.57
